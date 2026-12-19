@@ -1,0 +1,43 @@
+name: Günlük BIST Fiyat ve Kur Güncellemesi
+
+on:
+  schedule:
+    # Hafta içi 13:05 (TSİ = 10:05 UTC) gün ortası ve 18:20 (TSİ = 15:20 UTC) BIST kapanış sonrası
+    - cron: '5 10 * * 1-5'
+    - cron: '20 15 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bist-prices
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 59 GYO hissesi ve USD/TRY kurunu güncelle
+        run: node update_prices.js
+
+      - name: Değişiklik varsa kaydet ve yayınla
+        run: |
+          if git diff --quiet data.json; then
+            echo "Fiyatlarda değişiklik yok, commit atlandı."
+            exit 0
+          fi
+          git config user.name "GYO Masası Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          TARIH=$(TZ='Europe/Istanbul' date '+%d.%m.%Y %H:%M')
+          git commit -m "Otomatik BIST güncellemesi: ${TARIH} TSİ"
+          git push
