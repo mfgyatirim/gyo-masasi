@@ -2151,10 +2151,18 @@ function gorselBul(s, ad) {
 function notZengin(v) {
   const n = String(v.not || ''); if (!n) return v;
   if (!v.m2) {
-    const mBin = n.match(/(?:GLA|kiralanabilir)[^.;,]*?(\d+(?:[.,]\d+)?)\s*bin\s*m²/i);
-    const mTam = n.match(/(?:GLA|kiralanabilir)[^.;,]*?(\d{1,3}(?:\.\d{3})+)\s*m²/i);
-    if (mBin) v.m2 = Math.round(parseFloat(mBin[1].replace(',', '.')) * 1000);
+    const mAvOf = n.match(/AVM\s+(\d+(?:[.,]\d+)?)\s*bin\s*m²\s*\+\s*ofis\s+(\d+(?:[.,]\d+)?)\s*bin\s*m²/i);
+    const mKap = n.match(/kapalı\s+alan\s+(\d{1,3}(?:\.\d{3})+)(?:,\d+)?\s*m²/i);
+    const mBin = n.match(/(?:GLA|kiralanabilir|yaklaşık)[^.;,]*?(\d+(?:[.,]\d+)?)\s*bin\s*m²/i);
+    const mTam = n.match(/(?:GLA|kiralanabilir|ofis ve ticari(?: alan)?)[^.;]*?(\d{1,3}(?:\.\d{3})+)(?:,\d+)?\s*m²/i);
+    if (mAvOf) v.m2 = Math.round((parseFloat(mAvOf[1].replace(',', '.')) + parseFloat(mAvOf[2].replace(',', '.'))) * 1000);
+    else if (mKap) v.m2 = parseInt(mKap[1].replace(/\./g, ''), 10);
+    else if (mBin) v.m2 = Math.round(parseFloat(mBin[1].replace(',', '.')) * 1000);
     else if (mTam) v.m2 = parseInt(mTam[1].replace(/\./g, ''), 10);
+  }
+  if (!v.oda) {
+    const mo = n.match(/\b(\d{2,4})\s*oda\b/i);
+    if (mo) v.oda = parseInt(mo[1], 10);
   }
   if (v.dol == null) {
     const md = n.match(/doluluk[^.;,%]*?%(\d+(?:[.,]\d+)?)/i) || n.match(/%(\d+(?:[.,]\d+)?)\s*doluluk/i);
@@ -2167,7 +2175,7 @@ function varliklar(s) {
   const V = (s.varlik?.varliklar || []).filter(v => v.deger > 0 || v.gelir > 0 || v.yillik_kira > 0);
   if (V.length) A.push({ kay: 'varlık dosyası (finansal rapor, faaliyet raporu, değerleme raporları)', zengin: 2, L: V.map(v => ({ ad: v.ad, tur: normTur(v.tur), konum: v.konum, m2: v.kiralanabilir_m2, oda: v.oda_sayisi, adr: v.adr, adrB: v.adr_birim, dol: v.doluluk_yuzde, dolT: v.doluluk_tarihi, gelir: v.gelir, gelirD: v.gelir_donemi, kira: v.yillik_kira, deger: v.deger, degerT: v.deger_tarihi, kiraci: v.kiraci_operator, not: v.not })) });
   const Y = (s.derin?.yag_dokumu || []).filter(y => y.gercege_uygun_deger > 0);
-  if (Y.length) A.push({ kay: 'değerleme raporları (derin inceleme)', zengin: 1, L: Y.map(y => notZengin({ ad: y.varlik, tur: normTur(y.tur), konum: y.konum, dol: y.doluluk, kira: y.yillik_kira, deger: y.gercege_uygun_deger, degerT: y.degerleme_tarihi, sirket: y.degerleme_sirketi, pay: y.pay_orani, not: y.not })) });
+  if (Y.length) A.push({ kay: 'değerleme raporları (derin inceleme)', zengin: 1, L: Y.map(y => notZengin({ ad: y.varlik, tur: normTur(y.tur), konum: y.konum, m2: y.kiralanabilir_m2 || null, oda: y.oda_sayisi || null, dol: y.doluluk, dolNot: y.doluluk_not || null, kira: y.yillik_kira, deger: y.gercege_uygun_deger, degerT: y.degerleme_tarihi, sirket: y.degerleme_sirketi, pay: y.pay_orani, not: y.not })) });
   const B = (s.bolum?.yag_listesi || []).filter(x => x.deger > 0);
   if (B.length) A.push({ kay: 'finansal rapor YAG dipnotu', zengin: 0, L: B.map(x => ({ ad: x.ad, tur: null, deger: x.deger })) });
   const top = a => a.L.reduce((t, v) => t + (v.deger || 0), 0);
@@ -3453,7 +3461,7 @@ SAY.kesif.sonra = () => {
             <td><a href="#s-${r.s.kod}" onclick="event.stopPropagation()"><b>${r.s.kod}</b></a></td>
             <td><i class="dot" style="background:${turR(r.v.tur || 'diger')}"></i>${esc(turA(r.v.tur || 'diger'))}</td>
             <td>${r.v.m2 ? nf(r.v.m2) + ' m²' : r.v.oda ? nf(r.v.oda) + ' oda' : '–'}</td>
-            <td>${r.v.dol != null ? '%' + nf(r.v.dol) : '–'}</td>
+            <td>${r.v.dol != null ? (r.v.dolNot ? `<span title="${esc(r.v.dolNot)}" style="border-bottom:1px dotted var(--mut)">~%${nf(r.v.dol, 1)}</span>` : '%' + nf(r.v.dol, r.v.dol % 1 ? 1 : 0)) : '–'}</td>
             <td>${tl(r.gelir)}</td>
             <td><b>${tl(r.v.deger)}</b></td>
             <td class="pos"><b>${yz0(r.gt[0], 1)}</b></td>
