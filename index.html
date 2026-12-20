@@ -615,7 +615,8 @@ nav.sub,nav.sub.tabs{top:55px}
 .eko-mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .eko-mstats>div{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:6px 8px}
 .eko-mstats .ml{font-size:10.5px;color:var(--mut);line-height:1.2}
-.eko-mstats .mv{font-family:"Inter Tight",Inter,sans-serif;font-size:15px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.eko-mstats .mv{font-family:"Inter Tight",Inter,sans-serif;font-size:13.8px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tfrs-tbl th,table.tfrs-tbl td{padding:7px 6px;font-size:12.5px}
 .eko-mchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:2px}
 .eko-pane[hidden]{display:none!important}
 .tfrs-card{margin-top:22px;padding:18px 20px;border-radius:11px;border:1px solid color-mix(in srgb,var(--org) 34%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--org) 6%,var(--card)) 0%,var(--card) 100%)}
@@ -3189,9 +3190,10 @@ function sirket(kod) {
   if (dr) karne.push(['acc', 'Derin KAP analizi']);
   const tf = tfrs15(s);
   if (tf.yuksek) {
+    const ep = Math.round(tf.ertPd * 100), pp = Math.round(tf.ertPasifPay * 100);
     const tfTxt = tf.ertPd >= 0.5
-      ? `📦 TFRS 15: PD'nin %${nf(tf.ertPd * 100)}'i teslim bekliyor`
-      : `📦 TFRS 15: Pasifin %${nf(tf.ertPasifPay * 100)}'i satış avansı`;
+      ? `📦 TFRS 15: PD'nin %${nf(ep)}${ekTR(ep, 'i')} teslim bekliyor`
+      : `📦 TFRS 15: Pasifin %${nf(pp)}${ekTR(pp, 'i')} satış avansı`;
     karne.push(['org', tfTxt, 'data-karne-tfrs="1"']);
   }
   if (s.sehir?.top?.length) {
@@ -3230,12 +3232,12 @@ function sirket(kod) {
         <div><div class="l">Ertelenmiş Gelir (Pasifte)</div><div class="v" style="color:var(--org)">${tl(tf.ert)}</div><div class="d">son çeyrek ${tf.sonDelta != null ? (tf.sonDelta >= 0 ? '+' : '') + tl(tf.sonDelta) : '–'}</div></div>
         <div><div class="l">Piyasa Değerine Oranı</div><div class="v ${tf.ertPd >= 1 ? 'pos' : ''}">%${nf(tf.ertPd * 100, 0)}</div><div class="d">${tf.ertPd >= 1 ? 'PD\'sinden fazla bekleyen gelir!' : 'ert. gelir / piyasa değeri'}</div></div>
         <div><div class="l">Kapsama Süresi</div><div class="v">${tf.kapsama != null ? nf(tf.kapsama, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">mevcut 12A teslim hızıyla</div></div>
-        <div><div class="l">Tahmini Gömülü Brüt Kâr</div><div class="v pos">${tf.gomuluBrut ? tl(tf.gomuluBrut) : '–'}</div><div class="d">${tf.gomuluBrut ? `marj %${nf(tf.marj * 100, 0)} · PD'nin %${nf(gomPd * 100, 0)}'i` : 'brüt marj pozitif değil'}</div></div>
+        <div><div class="l">Tahmini Gömülü Brüt Kâr</div><div class="v pos">${tf.gomuluBrut ? tl(tf.gomuluBrut) : '–'}</div><div class="d">${tf.gomuluBrut ? `marj %${nf(tf.marj * 100, 0)} · PD'nin %${nf(gomPd * 100, 0)}${ekTR(Math.round(gomPd * 100), 'i')}` : 'brüt marj pozitif değil'}</div></div>
       </div>
       <h4 style="margin:12px 0 6px;font-size:13.5px">Pasif Yükümlülük Ayrıştırması (Toplam Yükümlülük: ${tl(tf.pasif)})</h4>
       <div class="stack1" style="height:22px;border-radius:7px;overflow:hidden">${pasSeg.map(([a, v, c]) => `<span style="flex:${v};background:${c}" title="${a}: ${tl(v)} (${yz0(v / pasTop)})"></span>`).join('')}</div>
       <div class="leg" style="margin-top:6px">${pasSeg.map(([a, v, c]) => `<span><i style="background:${c}"></i>${a} <b>${yz0(v / pasTop)}</b></span>`).join('')}</div>
-      <div class="tfrs-note">Pasifteki toplam yükümlülüklerin <b>%${nf(tf.ertPasifPay * 100, 0)}</b>'i (${tl(tf.ert)}) bankaya ödenecek finansal borç değil, müşteriden önden tahsil edilmiş ve teslimde hasılata dönüşecek <b>ertelenmiş satış geliridir</b>. Gerçek finansal borç pasifin <b>%${nf(tf.fborc / pasTop * 100, 0)}</b>'idir (${tl(tf.fborc)}).</div>
+      <div class="tfrs-note">Pasifteki toplam yükümlülüklerin <b>%${nf(tf.ertPasifPay * 100, 0)}</b>${ekTR(Math.round(tf.ertPasifPay * 100), 'i')} (${tl(tf.ert)}) bankaya ödenecek finansal borç değil, müşteriden önden tahsil edilmiş ve teslimde hasılata dönüşecek <b>ertelenmiş satış geliridir</b>. Gerçek finansal borç pasifin <b>%${nf(tf.fborc / pasTop * 100, 0)}</b>${ekTR(Math.round(tf.fborc / pasTop * 100), 'i')}dir (${tl(tf.fborc)}).</div>
       ${divAlert}
       ${tf.cq.length >= 3 ? `<div style="margin-top:16px">
         <h4 style="margin:0 0 4px;font-size:13.5px">Çeyreklik: Muhasebe Hasılatı vs TFRS 15 Ekonomik Satış (Hasılat + Δ Ertelenmiş Gelir)</h4>
@@ -3769,7 +3771,7 @@ SAY.kesif.sonra = () => {
         <button type="button" data-tf="pasif40" class="${tMod === 'pasif40' ? 'on' : ''}">🛡 Pasifin ≥ %40'ı Avans (${pasif40})</button>
         <button type="button" data-tf="sicra" class="${tMod === 'sicra' ? 'on' : ''}">📈 Son Çeyrek Ön Satış Sıçrayan (${allT.filter(x => x.tf.sonDeltaPct != null && x.tf.sonDeltaPct >= 0.10 && x.tf.ert >= 100000).length})</button>
       </div>
-      <div class="scroll"><table><thead><tr><th>Şirket</th><th>İş Modeli</th><th>Ertelenmiş Gelir</th><th>Ert. Gelir / PD</th><th>Pasifteki Payı</th><th>Son Çeyrek Δ</th><th>TFRS 15 12A Ekonomik Satış</th><th>Kapsama</th><th>Gömülü Brüt Kâr</th><th>Stoklar (Maliyet)</th></tr></thead><tbody>
+      <div class="scroll"><table class="tfrs-tbl"><thead><tr><th>Şirket</th><th>Model</th><th>Ert. Gelir</th><th>Ert / PD</th><th>Pasif %</th><th>Son Çeyrek Δ</th><th>TFRS 15 12A Satış</th><th>Kapsama</th><th>Gömülü Brüt Kâr</th><th>Stoklar</th></tr></thead><tbody>
         ${filt.map(({ s, tf }) => `<tr style="cursor:pointer" onclick="location.hash='s-${s.kod}'">
           <td><a href="#s-${s.kod}" onclick="event.stopPropagation()"><b>${s.kod}</b></a><br><span class="sm mut">${esc(s.unvan)}</span></td>
           <td class="sm"><i class="dot" style="background:${MODEL_RENK[modelOf(s)]}"></i>${esc(MODEL_AD[modelOf(s)] || '')}</td>
