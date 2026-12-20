@@ -597,6 +597,40 @@ nav.top .nav-ico:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line)
 nav.top .nav-ico svg{width:15px;height:15px}
 nav.sub,nav.sub.tabs{top:55px}
 @media (max-width:1180px){nav.top a.nav-l{padding:6px 7px;font-size:12.2px}nav.top a.nav-l svg{width:13px;height:13px}nav.top .nav-search kbd{display:none}}
+/* Ekosistem Executive Hub & TFRS 15 Gerçeklik Merceği (v5.2) */
+.eko-qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:14px 0 4px}
+.eko-qcard{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card2);text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+.eko-qcard:hover{border-color:var(--acc);background:var(--card);transform:translateY(-1px)}
+.eko-qico{width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto;background:color-mix(in srgb,var(--qc,var(--acc)) 16%,transparent);color:var(--qc,var(--acc));border:1px solid color-mix(in srgb,var(--qc,var(--acc)) 30%,transparent)}
+.eko-qtxt b{display:block;font-size:13px;color:var(--ink);line-height:1.25}
+.eko-qtxt span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.25}
+.eko-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;margin:14px 0 18px}
+.eko-mcard{border:1px solid var(--line);border-top:3px solid var(--mc,var(--acc));border-radius:10px;background:var(--card2);padding:14px 15px;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s}
+.eko-mcard:hover{border-color:color-mix(in srgb,var(--mc,var(--acc)) 60%,var(--line));box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.eko-mhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.eko-mhd b{font-size:15px;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.eko-mhd .mcnt{font-size:11.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.eko-mbar{height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.eko-mbar i{display:block;height:100%;border-radius:99px;background:var(--mc,var(--acc))}
+.eko-mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eko-mstats>div{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:6px 8px}
+.eko-mstats .ml{font-size:10.5px;color:var(--mut);line-height:1.2}
+.eko-mstats .mv{font-family:"Inter Tight",Inter,sans-serif;font-size:15px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.eko-mchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:2px}
+.eko-pane[hidden]{display:none!important}
+.tfrs-card{margin-top:22px;padding:18px 20px;border-radius:11px;border:1px solid color-mix(in srgb,var(--org) 34%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--org) 6%,var(--card)) 0%,var(--card) 100%)}
+.tfrs-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.tfrs-hd h3{margin:0;font-size:16px;display:inline-flex;align-items:center;gap:7px}
+.tfrs-note{margin:10px 0 0;padding:10px 13px;border-radius:8px;background:var(--card2);border-left:3px solid var(--org);font-size:13px;line-height:1.55;color:var(--ink2)}
+.tfrs-alert{margin:10px 0 12px;padding:10px 13px;border-radius:8px;background:color-mix(in srgb,var(--pos) 10%,var(--card2));border:1px solid color-mix(in srgb,var(--pos) 28%,var(--line));font-size:13px;line-height:1.5;color:var(--ink)}
+.tsim-wrap{margin:16px 0;padding:16px 18px;border-radius:11px;border:1px solid var(--line);background:var(--card2)}
+.tsim-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0 14px}
+.tsim-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.tsim-step{padding:14px 15px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:8px}
+.tsim-step.s1{border-top:3px solid var(--org)}
+.tsim-step.s2{border-top:3px solid var(--pos)}
+.tsim-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:5px 8px;border-radius:6px;background:var(--card2);font-variant-numeric:tabular-nums}
+.tsim-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;width:fit-content}
 </style>
 <script>(()=>{let bek=0;const parseTR=raw=>{const s=String(raw||'').replace(/\u00a0/g,' ').trim();if(!s||s==='–'||s==='-'||s==='—')return null;if(/^≤\s*0/.test(s))return -1e-6;let m;if((m=s.match(/^(\d{2})\.(\d{2})\.(\d{4})/)))return +m[3]*10000+ +m[2]*100+ +m[1];if((m=s.match(/^([1-4])\s*Ç\s*(\d{2,4})/i))){const y=+m[2]<100?2000+ +m[2]:+m[2];return y*10+ +m[1]}if((m=s.match(/^(\d{1,2})\s*A\s*(\d{2,4})/i))){const y=+m[2]<100?2000+ +m[2]:+m[2];return y*100+ +m[1]}const ilk=s.split(/\n/)[0].trim();const mul=/\bmlr\b|\bmilyar\b/i.test(ilk)?1e9:/\bmn\b|\bmilyon\b/i.test(ilk)?1e6:/\bbin\b/i.test(ilk)?1e3:1;const cl=ilk.replace(/−/g,'-').replace(/≈/g,'').replace(/[%$₺*]/g,'').replace(/\b(TL|USD|EUR|mlr|mn|bin|yıl|m²|oda|adet|BB|x)\b/gi,'').trim();const nm=cl.match(/^([+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[+-]?\d+(?:,\d+)?)/);if(nm&&cl.replace(nm[0],'').trim().length<=4){const v=parseFloat(nm[1].replace(/\./g,'').replace(',','.'));if(isFinite(v))return v*mul}return s.toLocaleLowerCase('tr')};const baglaSort=t=>{if(t._srt||t.id==='tbl'||t.id==='rTbl'||t.matches('.hmat,.kxt,.kxsen')||t.closest('#k-kontrol'))return;const ths=t.tHead?.rows?.[0]?.cells,tb=t.tBodies?.[0];if(!ths||!tb||tb.rows.length<2)return;t._srt=1;[...ths].forEach((th,ci)=>{const tx=(th.textContent||'').trim();if(!tx||tx==='⇄'||/▮|PD\/DD 1 yıl/i.test(tx))return;const ornek=[...tb.rows].slice(0,5).map(r=>r.cells[ci]).filter(Boolean);if(ornek.length&&ornek.every(c=>c.querySelector('svg,.kcb,.arl')&&!c.textContent.trim()))return;th.classList.add('srt');if(!th.title)th.title='Sıralamak için tıkla';th.addEventListener('click',()=>{const rows=[...tb.rows];const tops=rows.filter(r=>r.classList.contains('top'));const data=rows.filter(r=>!r.classList.contains('top'));const vals=data.map(r=>({r,v:parseTR(r.cells[ci]?.innerText||r.cells[ci]?.textContent||'')}));const numCnt=vals.filter(x=>typeof x.v==='number').length,strCnt=vals.filter(x=>typeof x.v==='string').length;const isNum=numCnt>=strCnt;const cur=th.classList.contains('desc')?-1:th.classList.contains('asc')?1:0;const dir=cur? -cur : (isNum?-1:1);[...ths].forEach(h=>h.classList.remove('asc','desc'));th.classList.add(dir>0?'asc':'desc');vals.sort((a,b)=>{if(a.v==null&&b.v==null)return 0;if(a.v==null)return 1;if(b.v==null)return -1;if(typeof a.v==='number'&&typeof b.v==='number')return(a.v-b.v)*dir;return String(a.v).localeCompare(String(b.v),'tr')*dir});const frag=document.createDocumentFragment();vals.forEach(x=>frag.appendChild(x.r));tops.forEach(r=>frag.appendChild(r));tb.appendChild(frag)})})};const et=()=>{bek=0;for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}for(const t of document.querySelectorAll('table'))baglaSort(t);for(const sc of document.querySelectorAll('.scroll')){const ov=sc.scrollWidth>sc.clientWidth+8;sc.classList.toggle('can-scroll',ov&&sc.scrollLeft<12);if(!sc._sh){sc._sh=1;sc.addEventListener('scroll',()=>{sc.classList.toggle('can-scroll',sc.scrollWidth>sc.clientWidth+8&&sc.scrollLeft<12)},{passive:true})}}};new MutationObserver(M=>{if(bek)return;for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('table,.scroll')||n.querySelector?.('table,.stack,.scroll'))){bek=requestAnimationFrame(et);return}}).observe(document,{childList:true,subtree:true});addEventListener('resize',()=>{if(!bek)bek=requestAnimationFrame(et)})})()</script>
 </head>
@@ -996,28 +1030,133 @@ function ekosistemAgaci(el, met) {
   agac(el, Object.values(gm), { gf: g => tl(g.v).replace(' TL', '') });
 }
 
+// ---------- TFRS 15 Gerçeklik Motoru & İnteraktif Simülatör ----------
+function tfrs15(s) {
+  const b = s.b || {};
+  const ert = b.ert_gelir || 0;
+  const pasif = Math.max(0, (b.varlik || 0) - (b.top_ozk || 0));
+  const fborc = b.fborc || 0;
+  const ety = b.ety || 0;
+  const digYuk = Math.max(0, pasif - fborc - ety - ert);
+  const ertPasifPay = pasif > 0 ? ert / pasif : 0;
+  const ertPd = s.pd > 0 ? ert / s.pd : 0;
+  const ch = EUR.has(s.kod) ? null : cey(s, 'h');
+  const ttmHas = ch?.ttm || s.g?.has_ttm || s.satis?.ttm_h || 0;
+  const kapsama = ttmHas > 0 && ert > 0 ? ert / ttmHas : (s.satis?.bekleyen ?? null);
+  const hamMarj = s.satis?.marj != null ? s.satis.marj : (s.g?.has > 0 && s.g?.brut != null ? s.g.brut / s.g.has : null);
+  const marj = hamMarj != null && isFinite(hamMarj) ? Math.max(-0.5, Math.min(0.85, hamMarj)) : null;
+  const gomuluBrut = (ert > 0 && marj != null && marj > 0.02) ? ert * marj : null;
+  const cqRaw = (s.ceyrek || []).slice().sort((a, b2) => qSira(a.d) - qSira(b2.d));
+  const cq = cqRaw.map((r, i) => {
+    const prev = i > 0 ? cqRaw[i - 1] : null;
+    const dErt = (prev && prev.ertg != null && r.ertg != null) ? (r.ertg - prev.ertg) : 0;
+    const ekoSatis = (r.h != null) ? (r.h + dErt) : null;
+    return { ...r, dErt, ekoSatis };
+  });
+  const son = cq[cq.length - 1] || null;
+  const onc = cq[cq.length - 2] || null;
+  const sonDelta = son ? son.dErt : null;
+  const sonDeltaPct = (son && onc && onc.ertg > 0 && son.ertg != null) ? (son.ertg / onc.ertg - 1) : null;
+  const q4Prev = cq.length >= 5 ? cq[cq.length - 5] : null;
+  const ttmDeltaErt = (son && q4Prev && son.ertg != null && q4Prev.ertg != null) ? (son.ertg - q4Prev.ertg) : 0;
+  const ttmEkoSatis = ttmHas > 0 ? (ttmHas + ttmDeltaErt) : null;
+  const onemli = ert > 0 && (ertPd >= 0.12 || ertPasifPay >= 0.15 || modelOf(s) === 'konut');
+  const yuksek = ert > 0 && (ertPd >= 0.50 || ertPasifPay >= 0.35);
+  return { ert, pasif, fborc, ety, digYuk, ertPasifPay, ertPd, ttmHas, kapsama, marj, gomuluBrut, cq, son, onc, sonDelta, sonDeltaPct, ttmDeltaErt, ttmEkoSatis, onemli, yuksek };
+}
+
+function tfrsSimHtml(idPrefix = 'tsim') {
+  return `<div class="tsim-wrap" id="${idPrefix}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+      <div><h3 style="margin:0">📦 TFRS 15 Nasıl Çalışır? (İnteraktif 2 Adımlı Akış)</h3><p class="sm mut" style="margin:2px 0 0">Konut GYO'larında neden ön satışta kâr sıfır görünür, pasifte "borç" şişer ve teslim çeyreğinde hasılat bir anda patlar?</p></div>
+      <span class="tag">Canlı Bilanço & Gelir Tablosu Simülatörü</span>
+    </div>
+    <div class="tsim-ctrls">
+      <div class="wsl"><div class="wsh"><span>Ön Satış Fiyatı (KDV hariç)</span><b id="${idPrefix}-pv">10,0 mn TL</b></div><input id="${idPrefix}-p" type="range" min="4" max="40" step="0.5" value="10"></div>
+      <div class="wsl"><div class="wsh"><span>İnşaat Maliyeti (Stokta bekleyen)</span><b id="${idPrefix}-cv">6,0 mn TL</b></div><input id="${idPrefix}-c" type="range" min="2" max="30" step="0.5" value="6"></div>
+    </div>
+    <div class="tsim-steps" id="${idPrefix}-out"></div>
+  </div>`;
+}
+function tfrsSimBagla(root, idPrefix = 'tsim') {
+  const el = root?.querySelector('#' + idPrefix) || document.getElementById(idPrefix);
+  if (!el) return;
+  const ip = el.querySelector('#' + idPrefix + '-p'), ic = el.querySelector('#' + idPrefix + '-c');
+  const pv = el.querySelector('#' + idPrefix + '-pv'), cv = el.querySelector('#' + idPrefix + '-cv');
+  const out = el.querySelector('#' + idPrefix + '-out');
+  const draw = () => {
+    const p = +ip.value, c = Math.min(+ic.value, p - 0.5);
+    if (+ic.value !== c) ic.value = c;
+    const kar = p - c, marj = kar / p;
+    pv.textContent = tl(p * 1000);
+    cv.textContent = tl(c * 1000);
+    out.innerHTML = `
+      <div class="tsim-step s1">
+        <span class="tsim-badge" style="background:color-mix(in srgb,var(--org) 18%,transparent);color:var(--org)">ADIM 1 · Ön Satış & Tahsilat Anı (İnşaat Sürerken)</span>
+        <div class="tsim-row"><span>Aktif → Nakit / Alacak</span><b class="pos">+${tl(p * 1000)}</b></div>
+        <div class="tsim-row"><span>Aktif → Stoklar (Maliyetle)</span><b>+${tl(c * 1000)}</b></div>
+        <div class="tsim-row"><span>Pasif → <b>Ertelenmiş Gelir (TFRS 15)</b></span><b style="color:var(--org)">+${tl(p * 1000)}</b></div>
+        <div class="tsim-row" style="border:1px dashed var(--line)"><span>Gelir Tablosu → Hasılat & Kâr</span><b class="mut">0 TL (Henüz yazılmaz!)</b></div>
+        <p class="sm mut" style="margin:2px 0 0">💡 <b>Tuzak:</b> Pasif büyüdüğü için şirket "borçlu", hasılat 0 olduğu için F/K "pahalı" görünür; oysa bu tutar bankaya ödenmeyecek, teslimde hasılata dönecektir.</p>
+      </div>
+      <div class="tsim-step s2">
+        <span class="tsim-badge" style="background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos)">ADIM 2 · Anahtar Teslim / Geçici Kabul Anı</span>
+        <div class="tsim-row"><span>Pasif → Ertelenmiş Gelir (Silinir)</span><b class="mut">−${tl(p * 1000)}</b></div>
+        <div class="tsim-row"><span>Aktif → Stoklar (Maliyete gider)</span><b class="mut">−${tl(c * 1000)}</b></div>
+        <div class="tsim-row"><span>Gelir Tablosu → <b>Hasılat</b></span><b class="pos">+${tl(p * 1000)}</b></div>
+        <div class="tsim-row" style="background:color-mix(in srgb,var(--pos) 12%,var(--card2))"><span>Gelir Tablosu → <b>Brüt Kâr (%${nf(marj * 100, 0)} marj)</b></span><b class="pos">+${tl(kar * 1000)}</b></div>
+        <p class="sm mut" style="margin:2px 0 0">🚀 <b>Sonuç:</b> Teslim çeyreğinde gelir ve kâr aniden sıçrar, pasifteki "sahte borç" bir günde özkaynağa dönüşür.</p>
+      </div>`;
+  };
+  ip.oninput = draw; ic.oninput = draw; draw();
+}
+
 function ekoUst() {
-  // iş modeline göre özet
+  // iş modeline göre özet (görsel kartlar + özet tablo)
   const M = {};
   for (const s of D.sirketler) { const m = modelOf(s); const h = hesap(s), c = EUR.has(s.kod) ? null : cey(s, 'h'); (M[m] = M[m] || { m, L: [] }).L.push({ s, h, c }); }
   const R = Object.values(M).map(g => ({ ...g, pd: g.L.reduce((t, x) => t + x.s.pd, 0), has: g.L.reduce((t, x) => t + (x.c?.ttm || 0), 0), pddd: med(g.L.map(x => x.h.pddd)), isk: med(g.L.map(x => x.h.isk)), buy: med(g.L.map(x => x.c?.ttmB)), ertg: g.L.reduce((t, x) => t + (x.s.b.ert_gelir || 0), 0) })).sort((a, b) => b.pd - a.pd);
   const topPD = R.reduce((t, r) => t + r.pd, 0);
-  $('#ekoModel').innerHTML = `<div class="stack1" style="height:34px;margin:6px 0 4px">${R.map(r => `<span style="flex:${r.pd};background:${MODEL_RENK[r.m]}" title="${MODEL_AD[r.m]}: ${tl(r.pd)} (${yz0(r.pd / topPD)})"></span>`).join('')}</div>
-    <div class="leg">${R.map(r => `<span><i style="background:${MODEL_RENK[r.m]}"></i>${MODEL_AD[r.m]} ${yz0(r.pd / topPD)}</span>`).join('')}</div>
-    <div class="scroll" style="margin-top:10px"><table><thead><tr><th>İş modeli</th><th>Şirket</th><th>Piyasa değeri</th><th>Pay</th><th>Medyan PD/DD</th><th>Medyan NAV isk.</th><th>12 ay hasılat (toplam)</th><th>Medyan 12 ay reel büyüme</th><th>Ertelenmiş gelir</th><th style="text-align:left">Şirketler</th></tr></thead><tbody>
-    ${R.map(r => `<tr><td><i class="dot" style="background:${MODEL_RENK[r.m]}"></i><b>${MODEL_AD[r.m]}</b></td><td>${r.L.length}</td><td>${tl(r.pd)}</td><td>${yz0(r.pd / topPD)}</td><td>${nf(r.pddd, 2)}</td><td class="${r.isk < 0 ? 'neg' : 'pos'}">${yz(r.isk)}</td><td>${tl(r.has)}</td><td class="${r.buy < 0 ? 'neg' : 'pos'}">${yz(r.buy)}</td><td>${tl(r.ertg)}</td><td style="text-align:left;white-space:normal;min-width:260px">${r.L.sort((a, b) => b.s.pd - a.s.pd).map(x => `<a class="kchip" href="#s-${x.s.kod}" title="${esc(x.s.unvan)}">${x.s.kod}${ev10(x.s) ? '*' : ''}</a>`).join(' ')}</td></tr>`).join('')}
-    </tbody></table></div>
-    <p class="sm mut">İş modeli, şirketin gelir ve varlık ağırlığına göre şirket dosyasından alınır; dosyası henüz hazırlanmamış şirketler "Diğer"de görünür. Reel büyüme: Fintables çeyreklik hasılatı, son 4 çeyrek / önceki 4 çeyrek.</p>`;
-  // sektör gelir haritası: bölüm satırları son 12 ay
-  const G = {};
-  for (const s of D.sirketler) {
-    const bd = s.ozel?.bd; let rows = bd ? bd.satirlar.filter(r => r.ltm > 0).map(r => ({ ad: r.ad, tur: normTur(r.tur), v: r.ltm })) : [];
-    if (!rows.length) { const c = cey(s, 'h'); if (c?.ttm > 0 && !EUR.has(s.kod)) rows = [{ ad: 'Toplam hasılat', tur: normTur(modelOf(s) === 'avm' ? 'AVM' : modelOf(s)), v: c.ttm }]; }
-    for (const r of rows) { (G[r.tur] = G[r.tur] || { ad: turA(r.tur), renk: turR(r.tur), v: 0, items: [] }); G[r.tur].v += r.v; G[r.tur].items.push({ ad: s.kod, v: r.v, renk: `color-mix(in oklab, ${turR(r.tur)} 78%, var(--card))`, href: '#s-' + s.kod, alt: tl(r.v).replace(' TL', ''), t: `<b>${s.kod}</b> · ${esc(r.ad)}<br>Son 12 ay: ${tl(r.v)}` }); }
+  if ($('#ekoModel')) {
+    $('#ekoModel').innerHTML = `<div class="stack1" style="height:26px;margin:4px 0 6px;border-radius:8px;overflow:hidden">${R.map(r => `<span style="flex:${r.pd};background:${MODEL_RENK[r.m]}" title="${MODEL_AD[r.m]}: ${tl(r.pd)} (${yz0(r.pd / topPD)})"></span>`).join('')}</div>
+      <div class="leg" style="margin-bottom:14px">${R.map(r => `<span><i style="background:${MODEL_RENK[r.m]}"></i>${MODEL_AD[r.m]} <b>${yz0(r.pd / topPD)}</b></span>`).join('')}</div>
+      <div class="eko-mgrid">${R.map(r => {
+        const pay = r.pd / topPD;
+        const topChips = r.L.slice().sort((a, b) => b.s.pd - a.s.pd);
+        return `<div class="eko-mcard" style="--mc:${MODEL_RENK[r.m]}">
+          <div class="eko-mhd"><b><i class="dot" style="background:${MODEL_RENK[r.m]}"></i>${esc(MODEL_AD[r.m])}</b><span class="mcnt">${r.L.length} şirket · ${yz0(pay)}</span></div>
+          <div class="eko-mbar"><i style="width:${Math.max(4, pay * 100)}%"></i></div>
+          <div class="eko-mstats">
+            <div><div class="ml">Piyasa değeri</div><div class="mv">${tl(r.pd)}</div></div>
+            <div><div class="ml">Medyan NAV isk.</div><div class="mv ${r.isk < 0 ? 'neg' : 'pos'}">${yz(r.isk)}</div></div>
+            <div><div class="ml">Medyan PD/DD</div><div class="mv">${nf(r.pddd, 2)}</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mut)">
+            <span>12A hasılat: <b style="color:var(--ink2)">${tl(r.has)}</b></span>
+            <span>Reel: <b class="${r.buy < 0 ? 'neg' : 'pos'}">${r.buy != null ? yz(r.buy) : '–'}</b></span>
+          </div>
+          ${r.ertg > 500000 ? `<div style="font-size:11.5px;color:var(--org);background:color-mix(in srgb,var(--org) 10%,transparent);border-radius:6px;padding:4px 8px">📦 TFRS 15 bekleyen gelir: <b>${tl(r.ertg)}</b></div>` : ''}
+          <div class="eko-mchips">${topChips.slice(0, 7).map(x => `<a class="kchip" href="#s-${x.s.kod}" title="${esc(x.s.unvan)} · PD ${tl(x.s.pd)}">${x.s.kod}${ev10(x.s) ? '*' : ''}</a>`).join('')}${topChips.length > 7 ? `<span class="mut sm" style="padding:2px 4px">+${topChips.length - 7}</span>` : ''}</div>
+        </div>`;
+      }).join('')}</div>
+      <details style="margin-top:8px"><summary class="sm" style="cursor:pointer;color:var(--acc);font-weight:500">Ayrıntılı iş modeli karşılaştırma tablosunu aç (${R.length} kategori)</summary>
+        <div class="scroll" style="margin-top:10px"><table><thead><tr><th>İş modeli</th><th>Şirket</th><th>Piyasa değeri</th><th>Pay</th><th>Medyan PD/DD</th><th>Medyan NAV isk.</th><th>12A hasılat</th><th>Medyan 12A reel</th><th>Ertelenmiş gelir</th><th style="text-align:left">Şirketler</th></tr></thead><tbody>
+        ${R.map(r => `<tr><td><i class="dot" style="background:${MODEL_RENK[r.m]}"></i><b>${MODEL_AD[r.m]}</b></td><td>${r.L.length}</td><td>${tl(r.pd)}</td><td>${yz0(r.pd / topPD)}</td><td>${nf(r.pddd, 2)}</td><td class="${r.isk < 0 ? 'neg' : 'pos'}">${yz(r.isk)}</td><td>${tl(r.has)}</td><td class="${r.buy < 0 ? 'neg' : 'pos'}">${yz(r.buy)}</td><td>${tl(r.ertg)}</td><td style="text-align:left;white-space:normal;min-width:240px">${r.L.sort((a, b) => b.s.pd - a.s.pd).map(x => `<a class="kchip" href="#s-${x.s.kod}" title="${esc(x.s.unvan)}">${x.s.kod}${ev10(x.s) ? '*' : ''}</a>`).join(' ')}</td></tr>`).join('')}
+        </tbody></table></div>
+      </details>`;
   }
-  const GL = Object.values(G).sort((a, b) => b.v - a.v), gt = GL.reduce((t, g) => t + g.v, 0);
-  $('#ghLeg').innerHTML = GL.map(g => `<span><i style="background:${g.renk}"></i>${g.ad} ${tl(g.v)} (${yz0(g.v / gt)})</span>`).join('');
-  agac($('#ghMap'), GL, { gf: g => yz0(g.v / gt) });
+  // sektör gelir haritası: bölüm satırları son 12 ay
+  if ($('#ghMap')) {
+    const G = {};
+    for (const s of D.sirketler) {
+      const bd = s.ozel?.bd; let rows = bd ? bd.satirlar.filter(r => r.ltm > 0).map(r => ({ ad: r.ad, tur: normTur(r.tur), v: r.ltm })) : [];
+      if (!rows.length) { const c = cey(s, 'h'); if (c?.ttm > 0 && !EUR.has(s.kod)) rows = [{ ad: 'Toplam hasılat', tur: normTur(modelOf(s) === 'avm' ? 'AVM' : modelOf(s)), v: c.ttm }]; }
+      for (const r of rows) { (G[r.tur] = G[r.tur] || { ad: turA(r.tur), renk: turR(r.tur), v: 0, items: [] }); G[r.tur].v += r.v; G[r.tur].items.push({ ad: s.kod, v: r.v, renk: `color-mix(in oklab, ${turR(r.tur)} 78%, var(--card))`, href: '#s-' + s.kod, alt: tl(r.v).replace(' TL', ''), t: `<b>${s.kod}</b> · ${esc(r.ad)}<br>Son 12 ay: ${tl(r.v)}` }); }
+    }
+    const GL = Object.values(G).sort((a, b) => b.v - a.v), gt = GL.reduce((t, g) => t + g.v, 0);
+    $('#ghLeg').innerHTML = GL.map(g => `<span><i style="background:${g.renk}"></i>${g.ad} ${tl(g.v)} (${yz0(g.v / gt)})</span>`).join('');
+    agac($('#ghMap'), GL, { gf: g => yz0(g.v / gt) });
+  }
 }
 
 // ---------- sayfalar ----------
@@ -1181,6 +1320,7 @@ SAY.genel = () => {
     ${top5Html}
     <div class="kesif-strip">
       <a class="kesif-pill" href="#kesif/avm">★ En Yüksek Kira Getirili 20 AVM & Ofis →</a>
+      <a class="kesif-pill" href="#kesif/tfrs15">📦 TFRS 15 & Bekleyen Hasılat Radarı →</a>
       <a class="kesif-pill" href="#kesif/konut2026">🏗 2026'da Teslimi Başlayan Konut Projeleri →</a>
       <a class="kesif-pill" href="#kesif/hesap">⚖ Kira vs Mevduat Amortisman Hesaplayıcı →</a>
       <a class="kesif-pill" href="#harita">⌖ Türkiye & İstanbul Portföy Haritası →</a>
@@ -1353,64 +1493,127 @@ SAY.genel.sonra = () => {
 
 };
 
-SAY.ekosistem = () => `
+SAY.ekosistem = () => {
+  const topPD = D.sirketler.reduce((t, s) => t + (s.pd || 0), 0);
+  const topHas = D.sirketler.reduce((t, s) => t + (EUR.has(s.kod) ? 0 : (cey(s, 'h')?.ttm || 0)), 0);
+  const topErt = D.sirketler.reduce((t, s) => t + (s.b?.ert_gelir || 0), 0);
+  const ertSay = D.sirketler.filter(s => (s.b?.ert_gelir || 0) > 0).length;
+  const kiraL = D.sirketler.filter(s => s.kira && s.kira.pay >= 0.5 && s.kira.carpan > 0);
+  const medKira = med(kiraL.map(s => s.kira.carpan));
+  const medEksp = med(kiraL.map(s => s.kira.ekspertiz));
+  const akTab = S.ektab || 'modeller';
+  const eGiz = id => (!S.ektum && akTab !== id) ? ' hidden' : '';
+  const EK_TABS = [
+    ['modeller', 'İş Modelleri & Gelir', String(new Set(D.sirketler.map(modelOf)).size)],
+    ['kira', 'Kira Çarpanları', String(D.sirketler.filter(s => s.kira && s.kira.pay >= 0.3).length)],
+    ['konut', 'Konut & TFRS 15', String(D.sirketler.filter(s => s.satis || modelOf(s) === 'konut').length)],
+    ['varlik', 'Varlıklar & Kâr Kalitesi', ''],
+    ['buyume', 'Reel Büyüme', '']
+  ];
+  return `
   <section class="band"><div class="in">
-    <div class="bas"><h1>GYO ekosistemi: kim ne iş yapıyor, para nereden geliyor?</h1><a class="mini" href="#kesif/avm" style="text-decoration:none;border-color:var(--acc);color:var(--acc)">★ AVM & 2026 Konut Keşif Merkezi →</a></div>
-    <p class="lead">Borsadaki ${D.sirketler.length} gayrimenkul şirketinin iş modeline göre dağılımı: değerleme, büyüme, gelir kaynakları ve operasyon. İş modeli şirketin gelir ve varlık ağırlığına göre KAP raporlarından belirlendi.</p>
-    <div class="kesif-strip" style="margin:0 0 14px">
-      <a class="kesif-pill" href="#kesif/avm">★ En Yüksek Kira Getirili 20 AVM & Ofis</a>
-      <a class="kesif-pill" href="#kesif/konut2026">🏗 2026 Teslim Konut Projeleri</a>
-      <a class="kesif-pill" href="#kesif/hesap">⚖ Kira vs Mevduat Hesaplayıcı</a>
+    <div class="bas"><h1>GYO Ekosistemi</h1><span class="mut sm">${D.sirketler.length} şirket · iş modelleri, kira/satış çarpanları, TFRS 15 ve reel büyüme</span></div>
+    <p class="lead">Sektörün tüm fotoğrafı tek ekranda kalabalık oluşturmadan 5 odak sekmesinde toplanır. Üstteki keşif kartlarıyla en yüksek getirili AVM'lere veya TFRS 15 bekleyen hasılat radarına doğrudan geçebilirsiniz.</p>
+    <div class="figs" style="margin:14px 0">
+      <div><div class="l">Sektör Piyasa Değeri</div><div class="v big">${tl(topPD)}</div><div class="d">${D.sirketler.length} şirket toplamı</div></div>
+      <div><div class="l">12A Sektör Hasılatı</div><div class="v">${tl(topHas)}</div><div class="d">TMS 29 güncel TL</div></div>
+      <div><div class="l">Kira Ağırlıklı Medyan ${jrg('FD / kira')}</div><div class="v">${medKira ? nf(medKira, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">ekspertiz medyanı ${medEksp ? nf(medEksp, 1) + ' yıl' : '–'}</div></div>
+      <div><div class="l">${jrg('TFRS 15')} Bekleyen Gelir</div><div class="v" style="color:var(--org)">${tl(topErt)}</div><div class="d">${ertSay} şirketin pasifinde teslim bekliyor</div></div>
     </div>
-    <div id="ekoModel"></div>
-  </div></section>
-  <section class="band alt" id="kiraCarpan"><div class="in">
-    <h2>Kaç yıllık kirasına fiyatlanıyor?</h2>
-    <p class="lead">Firma değeri (piyasa değeri + net borç + azınlık payları) / son 12 ay kira geliri. Çubuk piyasanın ödediği yıl; çizgi değerleme raporlarının ima ettiği yıl (YAG / kira). Çubuk çizginin ne kadar solundaysa piyasa ekspertize o kadar az ödüyor.</p>
-    <div id="kcTbl"></div>
-    <details class="yontem"><summary>Nasıl hesaplandı</summary><p class="sm">Firma değeri = piyasa değeri + net borç (finansal borç − nakit − finansal yatırımlar − teyitli uzun vadeli nakit benzerleri, ör. TRGYO Eurobond) + azınlık payları. Kira geliri: bölüm raporlamasındaki kiralama satırlarının son 12 ayı, bugünkü TL'yle: AVM, ofis, lojistik, ticari ve "kira" satırları, AVM'lerde ortak alan / masraf katılım / otopark gelirleri dahil; konut ve bina satışı, enerji ve otel işletme geliri hariç (otel şirketlerinde otel geliri dahil). Konsolidasyon ve iş ortaklığı düzeltmeleri kira payı oranında dağıtılır. Bölüm dipnotunda 12 ay yoksa son dönem kira payı × Fintables son 4 çeyrek hasılatı (≈ işaretli). Karma şirketlerde FD satış işini de içerdiği için çarpan kira işini olduğundan pahalı gösterir; şirket sayfasında stok ve iştirakler düşülmüş çarpan da verilir. Kira getirisi = kira bölümlerinin son 12 ay brüt kârı / firma değeri. Oteller: kiraya verilmiş otellerde (AKFGY, MRGYO, ALGYO, SVGYO) gelir kira ya da ciro payı kirası; şirketin kendi işlettiği otellerde (KZGYO, <sup>i</sup> ile işaretli) gelir otel cirosudur, bu yüzden bu şirketleri kira getirisi (brüt kâr / FD) üzerinden kıyaslamak daha doğru. MRGYO tutarları nominal TL (fonksiyonel para birimi avro, enflasyon düzeltmesi yok).</p></details>
-  </div></section>
-  <section class="band" id="satisCarpan"><div class="in">
-    <h2>Konut ve proje geliştiriciler: kaç yıllık satışına fiyatlanıyor?</h2>
-    <p class="lead">Firma değeri (piyasa değeri + net borç + azınlık payları) / son 12 ay hasılat. Konutta hasılat teslimde yazıldığı için yanında brüt kâr, ertelenmiş gelir (satılmış, teslim bekleyen iş) ve stok da var. Kapsam: iş modeli konut olanlar ile kira payı %30'un altında ve stoku firma değerinin %15'inden büyük şirketler.</p>
-    <div id="stTbl"></div>
-  </div></section>
-  <section class="band" id="gelirHarita"><div class="in">
-    <h2>Sektörün son 12 aylık geliri nereden geliyor?</h2>
-    <p class="lead">Her şirketin bölüm raporlaması (yoksa hasılat dipnotu) son 12 aya çevrilip türlerine göre toplandı. Kutu büyüklüğü gelir; renk gelir türü. Kutuya tıklayınca şirket sayfası açılır.</p>
-    <div class="leg" id="ghLeg"></div>
-    <div id="ghMap" class="tmap" style="height:420px"></div>
-  </div></section>
-  <section class="band" id="varliklar"><div class="in">
-    <h2>Borsadaki gayrimenkuller: varlık bazında gelir</h2>
-    <p class="lead">KAP finansal raporlarındaki "bölümlere göre raporlama" dipnotundan; bölüm tablosu vermeyen ofis ve otel şirketlerinde hasılat/YAG dipnotu ve faaliyet raporundaki bina bazında kira tablosundan. Çubuk dönem gelirini, sağdaki oran (varsa) brüt kâr marjını gösteriyor; dönem her satırda yazılı. Bölüm toplamı hasılatla tutmayan şirketlerin bölüm tablosu alınmadı.</p>
-    <div class="chips" id="turf"></div>
-    <div id="vlist"></div>
+    <div class="eko-qgrid">
+      <a class="eko-qcard" href="#kesif/avm" style="--qc:var(--blue)"><span class="eko-qico">★</span><div class="eko-qtxt"><b>Top 20 AVM & Ofis</b><span>En yüksek kira getirili ticari varlıklar</span></div></a>
+      <a class="eko-qcard" href="#kesif/tfrs15" style="--qc:var(--org)"><span class="eko-qico">📦</span><div class="eko-qtxt"><b>TFRS 15 & Bekleyen Hasılat</b><span>${tl(topErt)} teslim bekleyen ön satış radarı</span></div></a>
+      <a class="eko-qcard" href="#kesif/konut2026" style="--qc:var(--aqua)"><span class="eko-qico">🏗</span><div class="eko-qtxt"><b>2026 Teslim Konutları</b><span>Kalan stok, satış ve teslim takvimi</span></div></a>
+      <a class="eko-qcard" href="#kesif/hesap" style="--qc:var(--pos)"><span class="eko-qico">⚖</span><div class="eko-qtxt"><b>Kira vs Mevduat Hesaplayıcı</b><span>İskontolu AVM/ofis amortisman süresi</span></div></a>
+    </div>
   </div></section>
 
-  <section class="band alt"><div class="in">
-    <h2>Kâr nereden geliyor: kira mı, değerleme mi?</h2>
-    <p class="lead">Dipnotlardaki yatırım amaçlı gayrimenkul (YAG) değer değişimi ile brüt kâr yan yana. Değer değişimi nakit değildir. GYO'larda %50 dağıtım tabanı yasal (VUK) kârla sınırlı olduğu için değerleme kârı temettüye dönüşmez.</p>
-    <div class="leg"><span><i style="background:var(--blue)"></i>Brüt kâr (faaliyet)</span><span><i style="background:var(--org)"></i>YAG değer değişimi (değerleme)</span></div>
-    <div id="karKal"></div>
-  </div></section>
+  <nav class="sub tabs" id="ekonav" role="tablist"><div class="in">
+    ${EK_TABS.map(([id, ad, roz]) => `<button type="button" class="tab${!S.ektum && akTab === id ? ' on' : ''}" role="tab" aria-selected="${!S.ektum && akTab === id}" data-ektab="${id}">${ad}${roz ? `<i>${roz}</i>` : ''}</button>`).join('')}
+    <button type="button" class="tab-all${S.ektum ? ' on' : ''}" id="eko-tum" title="Tüm 5 bölümü tek sayfada alt alta göster">⊞ Tek sayfa</button>
+  </div></nav>
 
-  <section class="band" id="buyume"><div class="in">
-    <h2>Reel büyüme: kim gerçekten büyüyor?</h2>
-    <p class="lead">Fintables'ın tarihsel çeyrekleri her şirketin son raporundaki satın alma gücüne endeksli; büyüme oranları enflasyondan arındırılmış, reel. Konut geliştiricilerinde hasılat teslim çeyreğinde sıçradığı için (TFRS 15) varsayılan görünüm son 4 çeyreğin toplamını önceki 4 çeyrekle karşılaştırır. Önceki dönemi sıfır ya da negatif olanlar ve MRGYO (fonksiyonel para birimi euro) listede yok.</p>
-    <div class="chips" id="bsec"></div>
-    <div class="figs" id="bfig"></div>
-    <div id="blist"></div>
-  </div></section>
+  <div class="eko-pane" data-epane="modeller"${eGiz('modeller')}>
+    <section class="band"><div class="in">
+      <div class="bas"><h2>İş modellerine göre sektör dağılımı</h2><span class="mut sm">Kartlardaki hisse kodlarına tıklayarak şirket sayfasına gidin</span></div>
+      <div id="ekoModel"></div>
+    </div></section>
+    <section class="band alt" id="gelirHarita"><div class="in">
+      <h2>Sektörün son 12 aylık geliri nereden geliyor?</h2>
+      <p class="lead">Her şirketin bölüm raporlaması (yoksa hasılat dipnotu) son 12 aya çevrilip gelir türüne göre toplandı. Kutu alanı gelir büyüklüğü, renk gelir türü.</p>
+      <div class="leg" id="ghLeg"></div>
+      <div id="ghMap" class="tmap" style="height:400px"></div>
+    </div></section>
+  </div>
 
-  <section class="band alt" id="konut"><div class="in">
-    <h2>Konutçular: kim kaç konut sattı, ne kadarı hasılata dönmedi?</h2>
-    <p class="lead">Şirketlerin faaliyet raporu ve yatırımcı sunumlarında açıkladığı satış ve teslim adetleri; ertelenmiş gelir ve stok bilançodan. TFRS 15 gereği satılan konut teslim edilene kadar hasılata yazılmaz: ertelenmiş gelir, satılmış ama henüz gelir tablosuna girmemiş işi gösterir. Açıklanmayan rakamlar boş bırakıldı.</p>
-    <div id="konutTbl"></div>
-  </div></section>
+  <div class="eko-pane" data-epane="kira"${eGiz('kira')}>
+    <section class="band" id="kiraCarpan"><div class="in">
+      <div class="bas"><h2>Kaç yıllık kirasına fiyatlanıyor?</h2><a class="mini" href="#kesif/hesap" style="text-decoration:none">⚖ Kira vs Mevduat Hesapla →</a></div>
+      <p class="lead">Firma değeri (piyasa değeri + net borç + azınlık payları) / son 12 ay kira geliri. Mavi çubuk piyasanın ödediği yıl; dikey çizgi değerleme raporlarının ima ettiği yıl (YAG / kira). Çubuk çizginin ne kadar solundaysa piyasa ekspertize o kadar az ödüyor.</p>
+      <div id="kcTbl"></div>
+      <details class="yontem"><summary>Nasıl hesaplandı</summary><p class="sm">Firma değeri = piyasa değeri + net borç (finansal borç − nakit − finansal yatırımlar − teyitli uzun vadeli nakit benzerleri, ör. TRGYO Eurobond) + azınlık payları. Kira geliri: bölüm raporlamasındaki kiralama satırlarının son 12 ayı, bugünkü TL'yle: AVM, ofis, lojistik, ticari ve "kira" satırları, AVM'lerde ortak alan / masraf katılım / otopark gelirleri dahil; konut ve bina satışı, enerji ve otel işletme geliri hariç (otel şirketlerinde otel geliri dahil). Kira getirisi = kira bölümlerinin son 12 ay brüt kârı / firma değeri. MRGYO tutarları nominal TL (fonksiyonel para birimi avro, enflasyon düzeltmesi yok).</p></details>
+    </div></section>
+  </div>
 
-    <footer class="band"><div class="in">Veri: Fintables ve ForInvest (fiyat, pay adedi, bilanço, gelir tablosu, PD/DD geçmişi; iki kaynakta karşılaştırıldı) · KAP finansal rapor dipnotları (bölüm raporlaması) · şirket faaliyet raporları ve SPK portföy tabloları (derin incelenen ${D.sirketler.filter(x => x.derin).length} şirket). Hazırlanma: ${esc(D.olusturma)}. Yatırım tavsiyesi değildir. <button class="mini" data-sozluk="1" title="Finansal kısaltmalar ve terimler sözlüğü">? Terimler</button> <button class="mini" id="cevrimdisi" title="Bütün site ve veriler tek bir HTML dosyasında; internet olmadan açılır, e-postayla paylaşılabilir">Çevrimdışı kopya indir</button></div></footer>`;
+  <div class="eko-pane" data-epane="konut"${eGiz('konut')}>
+    <section class="band" id="satisCarpan"><div class="in">
+      <div class="bas"><h2>Konut & proje geliştiriciler: satış çarpanları ve TFRS 15</h2><a class="mini" href="#kesif/tfrs15" style="text-decoration:none;border-color:var(--org);color:var(--org)">📦 Tam TFRS 15 Radarını Aç →</a></div>
+      <p class="lead">Konutta hasılat sözleşmede değil teslimde yazıldığı için (TFRS 15) sadece 12A hasılata bakmak yanıltıcı olur; tabloda yanında <b>ertelenmiş gelir</b> (teslim bekleyen ön satış) ve <b>stok</b> çarpanı birlikte verilir.</p>
+      <div id="stTbl"></div>
+    </div></section>
+    <section class="band alt" id="konut"><div class="in">
+      <h2>Ertelenmiş gelir vs 12A hasılat & konut satış adetleri</h2>
+      <p class="lead">Turuncu çubuk pasifte bekleyen ön satış avansını (ertelenmiş gelir), mavi çubuk son 12 ayda teslim edilip gelir tablosuna giren hasılatı gösterir.</p>
+      <div id="konutTbl"></div>
+    </div></section>
+  </div>
+
+  <div class="eko-pane" data-epane="varlik"${eGiz('varlik')}>
+    <section class="band" id="varliklar"><div class="in">
+      <div class="bas"><h2>Borsadaki gayrimenkuller: varlık bazında gelir</h2><a class="mini" href="#kesif/avm" style="text-decoration:none">★ Top 20 AVM & Ofis →</a></div>
+      <p class="lead">KAP finansal raporlarındaki "bölümlere göre raporlama" dipnotundan ve bina bazlı kira tablolarından. Çubuk dönem gelirini, sağdaki oran brüt kâr marjını gösterir.</p>
+      <div class="chips" id="turf"></div>
+      <div id="vlist"></div>
+    </div></section>
+    <section class="band alt"><div class="in">
+      <h2>Kâr kalitesi: faaliyet kârı mı, kâğıt üstü değerleme mi?</h2>
+      <p class="lead">Dipnotlardaki yatırım amaçlı gayrimenkul (YAG) değer değişimi ile faaliyet brüt kârı yan yana. Değerleme artışı nakit değildir ve GYO'larda VUK kârı yaratmadığı için temettüye dönüşmez.</p>
+      <div class="leg"><span><i style="background:var(--blue)"></i>Brüt kâr (nakit üreten faaliyet)</span><span><i style="background:var(--org)"></i>YAG değer değişimi (kâğıt üstü değerleme)</span></div>
+      <div id="karKal"></div>
+    </div></section>
+  </div>
+
+  <div class="eko-pane" data-epane="buyume"${eGiz('buyume')}>
+    <section class="band" id="buyume"><div class="in">
+      <h2>Reel büyüme: kim enflasyonun üstünde gerçekten büyüyor?</h2>
+      <p class="lead">Fintables'ın tarihsel çeyrekleri her şirketin son raporundaki satın alma gücüne endeksli; büyüme oranları enflasyondan arındırılmış, reel. Konut geliştiricilerinde teslim çeyreği sıçramalarını yumuşatmak için varsayılan görünüm son 4 çeyreği önceki 4 çeyrekle karşılaştırır.</p>
+      <div class="chips" id="bsec"></div>
+      <div class="figs" id="bfig"></div>
+      <div id="blist"></div>
+    </div></section>
+  </div>
+
+  <footer class="band"><div class="in">Veri: Fintables ve ForInvest · KAP finansal rapor dipnotları · SPK değerleme raporları (derin incelenen ${D.sirketler.filter(x => x.derin).length} şirket). Yatırım tavsiyesi değildir. <button class="mini" data-sozluk="1" title="Finansal kısaltmalar ve terimler sözlüğü">? Terimler</button> <button class="mini" id="cevrimdisi" title="Bütün site ve veriler tek bir HTML dosyasında">Çevrimdışı kopya indir</button></div></footer>`;
+};
 SAY.ekosistem.sonra = () => {
+  const ekoNav = $('#ekonav');
+  if (ekoNav) {
+    const syncEk = () => {
+      const ak = S.ektab || 'modeller';
+      ekoNav.querySelectorAll('button[data-ektab]').forEach(b => {
+        const on = !S.ektum && b.dataset.ektab === ak;
+        b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
+      });
+      $('#eko-tum')?.classList.toggle('on', !!S.ektum);
+      document.querySelectorAll('.eko-pane').forEach(p => { p.hidden = !S.ektum && p.dataset.epane !== ak; });
+      if ((S.ektum || ak === 'modeller') && $('#ghMap') && $('#ghMap').clientWidth > 0) ekoUst();
+    };
+    ekoNav.onclick = e => {
+      const tb = e.target.closest('button[data-ektab]');
+      if (tb) { S.ektum = false; S.ektab = tb.dataset.ektab; kaydet(); syncEk(); return; }
+      if (e.target.closest('#eko-tum')) { S.ektum = !S.ektum; kaydet(); syncEk(); }
+    };
+  }
   ekoUst();
   kiraTablo($('#kcTbl')); satisTablo($('#stTbl'));
   // varlık listesi
@@ -1486,6 +1689,7 @@ SAY.karsilastirma = () => `
       <button type="button" data-st="derin_nn" class="${S.tfl.st === 'derin_nn' ? 'on' : ''}">Derin iskontolu + Net nakit</button>
       <button type="button" data-st="tem_kira" class="${S.tfl.st === 'tem_kira' ? 'on' : ''}">Temettü ödeyen kira GYO</button>
       <button type="button" data-st="teslim_konut" class="${S.tfl.st === 'teslim_konut' ? 'on' : ''}">Teslim dalgasındaki konutçular</button>
+      <button type="button" data-st="tfrs_yuksek" class="${S.tfl.st === 'tfrs_yuksek' ? 'on' : ''}">📦 TFRS 15 Yüksek Bekleyen Gelir (Ert/PD ≥ %50)</button>
       <button type="button" data-st="dip20" class="${S.tfl.st === 'dip20' ? 'on' : ''}">Tarihi en ucuz %20</button>
       <button type="button" data-st="dusuk_borc_avm" class="${S.tfl.st === 'dusuk_borc_avm' ? 'on' : ''}">Düşük borçlu AVM & Ofis</button>
     </div>
@@ -1517,6 +1721,7 @@ SAY.karsilastirma.sonra = () => {
     if (f.st === 'derin_nn' && !(h.isk != null && h.isk <= -0.35 && s.b.nb < 0)) return false;
     if (f.st === 'tem_kira' && !((s.tem?.verim || 0) >= 0.02 && ['avm', 'ofis', 'lojistik', 'otel'].includes(m))) return false;
     if (f.st === 'teslim_konut' && !(m === 'konut' && ((s.b.stok > 0 && s.b.ert_gelir / s.b.stok >= 0.1) || (!EUR.has(s.kod) && (cey(s, 'h')?.ttmB || 0) > 0)))) return false;
+    if (f.st === 'tfrs_yuksek' && !(s.pd > 0 && (s.b.ert_gelir || 0) / s.pd >= 0.50)) return false;
     if (f.st === 'dip20' && !(h.pctl != null && h.pctl <= 0.2)) return false;
     if (f.st === 'dusuk_borc_avm' && !(['avm', 'ofis'].includes(m) && (s.b.nb / s.pd) < 0.5)) return false;
     if (f.g === 'gyo' && !s.gyo) return false; if (f.g === 'disi' && s.gyo) return false; if (f.m && m !== f.m) return false;
@@ -1880,6 +2085,8 @@ SAY.mevzuat = () => {
     <div class="bas"><h1>GYO Mevzuatı & Kritik Kurallar</h1><button class="mini" data-sozluk="1">? Finansal Terimler Sözlüğü</button></div>
     <p class="lead">Portföy yöneticisi gözüyle GYO kuralları: her kuralın fiyatı, NAV'ı ve nakit akışını nasıl etkilediği. Önemli gördüğünüz satırları veya cümleleri <b>Fosforlu Kalem</b> ile kalıcı olarak vurgulayabilirsiniz.</p>
     <div class="mev-cards">${kartlar.map(([cls, t, v, p]) => `<div class="mev-c ${cls}"><div class="t">${esc(t)}</div><div class="v">${esc(v)}</div><p>${esc(p)}</p></div>`).join('')}</div>
+    ${tfrsSimHtml('mevTsim')}
+    <div style="margin:-6px 0 14px;display:flex;justify-content:flex-end"><a class="mini" href="#kesif/tfrs15" style="text-decoration:none;border-color:var(--org);color:var(--org)">📦 54 Şirketlik Canlı TFRS 15 Bekleyen Hasılat Radarını Aç →</a></div>
     <div class="mev-bar" id="mevBar">
       <input id="mevAra" placeholder="Mevzuatta ara: temettü, %30, arsa…" autocomplete="off">
       <button type="button" class="mini" id="mevPen" title="Açıkken herhangi bir paragrafa, maddeye veya tablo satırına tıklayarak vurgulayın">🖍 Fosforlu Kalem</button>
@@ -1905,6 +2112,7 @@ SAY.mevzuat = () => {
   </div></section>`;
 };
 SAY.mevzuat.sonra = () => {
+  tfrsSimBagla(document, 'mevTsim');
   const body = $('#mevBody'); if (!body) return;
   let penOn = false, renk = 'y', onlyOn = false;
   // Her blok öğeye kararlı bir kimlik ata
@@ -2979,6 +3187,13 @@ function sirket(kod) {
   else if ((s.tem?.verim || 0) > 0) karne.push(['', `Temettü ${yz0(s.tem.verim, 1)}`]);
   else karne.push(['', 'Temettü yok']);
   if (dr) karne.push(['acc', 'Derin KAP analizi']);
+  const tf = tfrs15(s);
+  if (tf.yuksek) {
+    const tfTxt = tf.ertPd >= 0.5
+      ? `📦 TFRS 15: PD'nin %${nf(tf.ertPd * 100)}'i teslim bekliyor`
+      : `📦 TFRS 15: Pasifin %${nf(tf.ertPasifPay * 100)}'i satış avansı`;
+    karne.push(['org', tfTxt, 'data-karne-tfrs="1"']);
+  }
   if (s.sehir?.top?.length) {
     const shL = s.sehir.top.filter(c => c.pay >= 0.1).slice(0, 2);
     const shTxt = shL.length === 1 && shL[0].pay >= 0.85
@@ -2986,7 +3201,49 @@ function sirket(kod) {
       : `📍 ${shL.map(c => `${c.il.replace('Yurtdışı (', '').replace(')', '')} %${Math.round(c.pay * 100)}`).join(' · ')}`;
     karne.push(['', shTxt, 'data-karne-map="1"']);
   }
-  const karneHtml = `<div class="karne">${karne.map(([c, txt, attr]) => attr ? `<button type="button" class="kb ${c}" style="cursor:pointer" ${attr} title="Portföy haritasına git">${esc(txt)}</button>` : `<span class="kb ${c}">${esc(txt)}</span>`).join('')}</div>`;
+  const karneHtml = `<div class="karne">${karne.map(([c, txt, attr]) => attr ? `<button type="button" class="kb ${c}" style="cursor:pointer" ${attr} title="${attr.includes('tfrs') ? 'TFRS 15 Gerçeklik Merceğine git' : 'Portföy haritasına git'}">${esc(txt)}</button>` : `<span class="kb ${c}">${esc(txt)}</span>`).join('')}</div>`;
+
+  // TFRS 15 Gerçeklik Merceği (Şirket sayfası)
+  let tfrsPanelHtml = '';
+  if (tf.onemli) {
+    const pasSeg = [
+      ['Finansal borç (bankaya ödenecek)', tf.fborc, 'var(--red)'],
+      ['Ertelenmiş gelir — TFRS 15 (teslim bekleyen satış)', tf.ert, 'var(--org)'],
+      ['Ertelenmiş vergi (ETY)', tf.ety, 'var(--gold)'],
+      ['Diğer yükümlülükler', tf.digYuk, 'var(--gri)']
+    ].filter(x => x[1] > 0);
+    const pasTop = pasSeg.reduce((t, x) => t + x[1], 0) || 1;
+    let divAlert = '';
+    if (tf.son && tf.onc && tf.son.h != null && tf.onc.h > 0 && tf.son.h < tf.onc.h * 0.9 && tf.sonDelta > 0) {
+      divAlert = `<div class="tfrs-alert">💡 <b>TFRS 15 Ayrışma Sinyali (${qAd(tf.son.d)}):</b> Muhasebe hasılatı çeyreklik <b>${tl(tf.onc.h)} → ${tl(tf.son.h)}</b> görünse de ertelenmiş gelir aynı çeyrekte <b>+${tl(tf.sonDelta)}</b> arttı — yani teslim bekleyen ön satışlar dahil <b>ekonomik satış hızı ${tl(tf.son.ekoSatis)}</b> düzeyinde gerçekleşti.</div>`;
+    } else if (tf.son && tf.sonDelta > 0.05 * s.pd) {
+      divAlert = `<div class="tfrs-alert">📈 <b>Ön Satış Birikimi (${qAd(tf.son.d)}):</b> Son çeyrekte ertelenmiş gelir <b>+${tl(tf.sonDelta)}</b>${tf.sonDeltaPct != null ? ` (${yz(tf.sonDeltaPct)})` : ''} büyüdü; teslim edildikçe hasılata yansıyacak.</div>`;
+    }
+    const gomPd = tf.gomuluBrut && s.pd > 0 ? tf.gomuluBrut / s.pd : null;
+    tfrsPanelHtml = `<div class="tfrs-card" id="k-tfrs15">
+      <div class="tfrs-hd">
+        <h3>📦 TFRS 15 Gerçeklik Merceği: Gerçek Borç vs Teslim Bekleyen Gelir</h3>
+        <a class="mini" href="#kesif/tfrs15" style="text-decoration:none;border-color:var(--org);color:var(--org)">Sektör TFRS 15 Radarı →</a>
+      </div>
+      <p class="sm mut" style="margin:0 0 12px">TFRS 15'e göre ön satışı yapılan konutlar anahtar teslimine kadar gelir tablosuna yazılmaz, pasifte <b>Ertelenmiş Gelir</b> olarak tutulur.</p>
+      <div class="figs" style="margin:8px 0 12px">
+        <div><div class="l">Ertelenmiş Gelir (Pasifte)</div><div class="v" style="color:var(--org)">${tl(tf.ert)}</div><div class="d">son çeyrek ${tf.sonDelta != null ? (tf.sonDelta >= 0 ? '+' : '') + tl(tf.sonDelta) : '–'}</div></div>
+        <div><div class="l">Piyasa Değerine Oranı</div><div class="v ${tf.ertPd >= 1 ? 'pos' : ''}">%${nf(tf.ertPd * 100, 0)}</div><div class="d">${tf.ertPd >= 1 ? 'PD\'sinden fazla bekleyen gelir!' : 'ert. gelir / piyasa değeri'}</div></div>
+        <div><div class="l">Kapsama Süresi</div><div class="v">${tf.kapsama != null ? nf(tf.kapsama, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">mevcut 12A teslim hızıyla</div></div>
+        <div><div class="l">Tahmini Gömülü Brüt Kâr</div><div class="v pos">${tf.gomuluBrut ? tl(tf.gomuluBrut) : '–'}</div><div class="d">${tf.gomuluBrut ? `marj %${nf(tf.marj * 100, 0)} · PD'nin %${nf(gomPd * 100, 0)}'i` : 'brüt marj pozitif değil'}</div></div>
+      </div>
+      <h4 style="margin:12px 0 6px;font-size:13.5px">Pasif Yükümlülük Ayrıştırması (Toplam Yükümlülük: ${tl(tf.pasif)})</h4>
+      <div class="stack1" style="height:22px;border-radius:7px;overflow:hidden">${pasSeg.map(([a, v, c]) => `<span style="flex:${v};background:${c}" title="${a}: ${tl(v)} (${yz0(v / pasTop)})"></span>`).join('')}</div>
+      <div class="leg" style="margin-top:6px">${pasSeg.map(([a, v, c]) => `<span><i style="background:${c}"></i>${a} <b>${yz0(v / pasTop)}</b></span>`).join('')}</div>
+      <div class="tfrs-note">Pasifteki toplam yükümlülüklerin <b>%${nf(tf.ertPasifPay * 100, 0)}</b>'i (${tl(tf.ert)}) bankaya ödenecek finansal borç değil, müşteriden önden tahsil edilmiş ve teslimde hasılata dönüşecek <b>ertelenmiş satış geliridir</b>. Gerçek finansal borç pasifin <b>%${nf(tf.fborc / pasTop * 100, 0)}</b>'idir (${tl(tf.fborc)}).</div>
+      ${divAlert}
+      ${tf.cq.length >= 3 ? `<div style="margin-top:16px">
+        <h4 style="margin:0 0 4px;font-size:13.5px">Çeyreklik: Muhasebe Hasılatı vs TFRS 15 Ekonomik Satış (Hasılat + Δ Ertelenmiş Gelir)</h4>
+        <div class="leg"><span><i style="background:var(--blue)"></i>Muhasebe Hasılatı (Teslim edilen)</span><span><i style="background:var(--aqua)"></i>TFRS 15 Ekonomik Satış (Hasılat + Δ Ert. Gelir)</span></div>
+        <div class="chart" id="c-tfrs15"></div>
+      </div>` : ''}
+    </div>`;
+  }
   const vderHtml = dr
     ? `<span class="vder derin" title="Derin incelenen ${derinSay} şirketten biri: SPK değerleme raporları, stok ekspertiz farkı, proje/satış dökümü ve uzun analist notu dahil. Son rapor: ${esc(s.donem)} (${tarihTR(s.yayin)}).">● Derin analiz (${derinSay}/${D.sirketler.length}) · ${esc(s.donem)}</span>`
     : `<span class="vder temel" title="Temel bilanço kapsamındaki ${D.sirketler.length - derinSay} şirketten biri: Fintables & ForInvest bilanço, çeyreklik gelir ve KAP dipnot verileri mevcut; stok ekspertiz farkı ve uzun analist notu henüz eklenmedi. Son rapor: ${esc(s.donem)} (${tarihTR(s.yayin)}).">○ Temel bilanço (${D.sirketler.length - derinSay}/${D.sirketler.length}) · ${esc(s.donem)}</span>`;
@@ -3085,6 +3342,7 @@ function sirket(kod) {
         </div>
       </div>
       <div id="whatif" class="whatif"></div>
+      ${tfrsPanelHtml}
     </div></section>
   </div>
 
@@ -3303,6 +3561,20 @@ function sirketSonra(kod) {
   if ($('#c-ceyrek')) sutun($('#c-ceyrek'), { x: CQ.map(r => qAd(r.d)), seri: [{ ad: 'Hasılat', v: CQ.map(r => r.h), renk: 'var(--blue)' }, { ad: 'Brüt kâr', v: CQ.map(r => r.b), renk: 'var(--org)' }], h: 280,
     ek: i => { const r = CQ[i], p = CQ.find(x => qSira(x.d) === qSira(r.d) - 4); return p && p.h > 0 && r.h != null ? `<br><span class="mut">Hasılat yıllık reel: ${yz(r.h / p.h - 1)}</span>` : ''; } });
   if ($('#c-ertg')) { const E = (s.ceyrek || []).slice().sort((a, b) => qSira(a.d) - qSira(b.d)); cizgi($('#c-ertg'), { x: E.map(r => r.d), xa: qAd, xl: qAd, yf: kisa, ml: 62, h: 260, seri: [{ ad: 'Ertelenmiş gelir', v: E.map(r => r.ertg), renk: 'var(--org)', w: 2.5 }, { ad: 'Stoklar', v: E.map(r => r.stok), renk: 'var(--aqua)', w: 2.5 }] }); }
+  if ($('#c-tfrs15')) {
+    const tfC = tfrs15(s).cq.slice(-8);
+    if (tfC.length >= 2) {
+      sutun($('#c-tfrs15'), {
+        x: tfC.map(r => qAd(r.d)),
+        seri: [
+          { ad: 'Muhasebe Hasılatı', v: tfC.map(r => r.h), renk: 'var(--blue)' },
+          { ad: 'TFRS 15 Ekonomik Satış', v: tfC.map(r => r.ekoSatis), renk: 'var(--aqua)' }
+        ],
+        h: 250,
+        ek: i => { const r = tfC[i]; return `<br><span class="mut">Δ Ert. Gelir: ${r.dErt >= 0 ? '+' : ''}${tl(r.dErt)} · Dönem Sonu Ert. Gelir: ${tl(r.ertg)}</span>`; }
+      });
+    }
+  }
   grafikleriYenile();
 }
 
@@ -3417,6 +3689,7 @@ SAY.kesif = () => `<section class="band"><div class="in">
   <p class="lead">Tüm Borsa İstanbul gayrimenkul şirketleri arasında en yüksek kira getirili AVM & ofisleri, 2026'da teslimi başlayan konut projelerini ve kira vs mevduat amortismanını tek ekranda inceleyin.</p>
   <div class="chips" id="kesTab">
     <button type="button" data-kt="avm" class="${(S.ktab || 'avm') === 'avm' ? 'on' : ''}">★ En Yüksek Kira Getirili 20 AVM & Ofis</button>
+    <button type="button" data-kt="tfrs15" class="${S.ktab === 'tfrs15' ? 'on' : ''}">📦 TFRS 15 & Bekleyen Hasılat Radarı</button>
     <button type="button" data-kt="konut2026" class="${S.ktab === 'konut2026' ? 'on' : ''}">🏗 2026'da Teslimi Başlayan Konut Projeleri</button>
     <button type="button" data-kt="hesap" class="${S.ktab === 'hesap' ? 'on' : ''}">⚖ Kira vs Mevduat Hesaplayıcı</button>
   </div>
@@ -3470,6 +3743,50 @@ SAY.kesif.sonra = () => {
       </tbody></table></div>`;
       body.querySelectorAll('[data-af]').forEach(b => { b.onclick = () => { S.kAvmTur = b.dataset.af; ciz(); }; });
       body.querySelectorAll('[data-ka]').forEach(tr => { tr.onclick = () => { const r = top20[+tr.dataset.ka]; if (r) varlikModalAc(r.s, r.v, r.topV); }; });
+    } else if (tab === 'tfrs15') {
+      const tMod = S.kTfrsF || 'hepsi';
+      const allT = D.sirketler.map(s => ({ s, tf: tfrs15(s) })).filter(x => x.tf.ert > 0).sort((a, b) => b.tf.ertPd - a.tf.ertPd);
+      const topErt = allT.reduce((a, x) => a + x.tf.ert, 0);
+      const pdUstu = allT.filter(x => x.tf.ertPd >= 1).length;
+      const pasif40 = allT.filter(x => x.tf.ertPasifPay >= 0.40).length;
+      const topGom = allT.reduce((a, x) => a + (x.tf.gomuluBrut || 0), 0);
+      const filt = allT.filter(x => {
+        if (tMod === 'hepsi') return x.tf.ert >= 50000;
+        if (tMod === 'pd100') return x.tf.ertPd >= 1;
+        if (tMod === 'pasif40') return x.tf.ertPasifPay >= 0.40;
+        if (tMod === 'sicra') return x.tf.sonDeltaPct != null && x.tf.sonDeltaPct >= 0.10 && x.tf.ert >= 100000;
+        return true;
+      });
+      body.innerHTML = `<div class="figs" style="margin:0 0 14px">
+        <div><div class="l">Sektör Toplam Ertelenmiş Gelir</div><div class="v" style="color:var(--org)">${tl(topErt)}</div><div class="d">${allT.length} şirketin pasifinde teslim bekliyor</div></div>
+        <div><div class="l">PD'sinden Fazla Bekleyen Gelir</div><div class="v pos">${pdUstu} <span class="mut" style="font-size:.5em">şirket</span></div><div class="d">Ert. Gelir / Piyasa Değeri ≥ %100</div></div>
+        <div><div class="l">Sahte Borçluluk İllüzyonu</div><div class="v">${pasif40} <span class="mut" style="font-size:.5em">şirket</span></div><div class="d">Pasif yükümlülüklerin ≥ %40'ı satış avansı</div></div>
+        <div><div class="l">Tahmini Gömülü Brüt Kâr</div><div class="v pos">${tl(topGom)}</div><div class="d">mevcut brüt marjlarla teslim kârı potansiyeli</div></div>
+      </div>
+      <div class="pfil" id="kTfrsF">
+        <button type="button" data-tf="hepsi" class="${tMod === 'hepsi' ? 'on' : ''}">Önemliler (${allT.filter(x => x.tf.ert >= 50000).length})</button>
+        <button type="button" data-tf="pd100" class="${tMod === 'pd100' ? 'on' : ''}">🔥 PD'sinden Fazla — Ert/PD ≥ %100 (${pdUstu})</button>
+        <button type="button" data-tf="pasif40" class="${tMod === 'pasif40' ? 'on' : ''}">🛡 Pasifin ≥ %40'ı Avans (${pasif40})</button>
+        <button type="button" data-tf="sicra" class="${tMod === 'sicra' ? 'on' : ''}">📈 Son Çeyrek Ön Satış Sıçrayan (${allT.filter(x => x.tf.sonDeltaPct != null && x.tf.sonDeltaPct >= 0.10 && x.tf.ert >= 100000).length})</button>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Şirket</th><th>İş Modeli</th><th>Ertelenmiş Gelir</th><th>Ert. Gelir / PD</th><th>Pasifteki Payı</th><th>Son Çeyrek Δ</th><th>TFRS 15 12A Ekonomik Satış</th><th>Kapsama</th><th>Gömülü Brüt Kâr</th><th>Stoklar (Maliyet)</th></tr></thead><tbody>
+        ${filt.map(({ s, tf }) => `<tr style="cursor:pointer" onclick="location.hash='s-${s.kod}'">
+          <td><a href="#s-${s.kod}" onclick="event.stopPropagation()"><b>${s.kod}</b></a><br><span class="sm mut">${esc(s.unvan)}</span></td>
+          <td class="sm"><i class="dot" style="background:${MODEL_RENK[modelOf(s)]}"></i>${esc(MODEL_AD[modelOf(s)] || '')}</td>
+          <td><b style="color:var(--org)">${tl(tf.ert)}</b></td>
+          <td class="${tf.ertPd >= 1 ? 'pos' : ''}"><b>%${nf(tf.ertPd * 100, 0)}</b></td>
+          <td><b>%${nf(tf.ertPasifPay * 100, 0)}</b></td>
+          <td class="${tf.sonDelta > 0 ? 'pos' : tf.sonDelta < 0 ? 'neg' : 'mut'}">${tf.sonDelta != null ? (tf.sonDelta >= 0 ? '+' : '') + tl(tf.sonDelta) + (tf.sonDeltaPct != null ? `<br><span class="sm">${yz(tf.sonDeltaPct)}</span>` : '') : '–'}</td>
+          <td>${tf.ttmEkoSatis != null ? `<b>${tl(tf.ttmEkoSatis)}</b><br><span class="sm mut">muh. ${tl(tf.ttmHas)}</span>` : '–'}</td>
+          <td>${tf.kapsama != null ? nf(tf.kapsama, 1) + ' yıl' : '–'}</td>
+          <td class="pos">${tf.gomuluBrut ? '<b>' + tl(tf.gomuluBrut) + '</b><br><span class="sm mut">marj %' + nf(tf.marj * 100, 0) + '</span>' : '<span class="mut">–</span>'}</td>
+          <td>${s.b.stok > 0 ? tl(s.b.stok) : '–'}</td>
+        </tr>`).join('')}
+      </tbody></table></div>
+      <p class="sm mut" style="margin-top:8px">Satıra tıklayınca ilgili şirketin sayfası açılır. <b>TFRS 15 Ekonomik Satış</b> = Son 12 ay muhasebe hasılatı + son 12 aydaki ertelenmiş gelir net değişimi. <b>Gömülü Brüt Kâr</b> = Ertelenmiş gelir × şirketin cari brüt kâr marjı.</p>
+      <details style="margin-top:14px"><summary class="sm" style="cursor:pointer;color:var(--acc);font-weight:600">📦 TFRS 15 Nasıl Çalışır? (İnteraktif 2 Adımlı Bilanço Simülatörünü Aç)</summary>${tfrsSimHtml('kesTsim')}</details>`;
+      body.querySelectorAll('[data-tf]').forEach(b => { b.onclick = () => { S.kTfrsF = b.dataset.tf; ciz(); }; });
+      tfrsSimBagla(body, 'kesTsim');
     } else if (tab === 'konut2026') {
       const fMod = S.kKonF || 'y2026';
       const qAra = (S.kKonQ || '').toLocaleLowerCase('tr');
@@ -3959,6 +4276,12 @@ async function basla() {
       S.hmCity = shb.dataset.shgit.replace(/^Yurtdışı \(|\)$/g, '');
       location.hash = 'harita';
       return;
+    }
+    if (e.target.closest('[data-karne-tfrs]')) {
+      e.preventDefault();
+      const tb = document.querySelector('#altnav button[data-tab="degerleme"]');
+      if (tb) tb.click();
+      setTimeout(() => document.getElementById('k-tfrs15')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 140);
     }
     if (e.target.closest('[data-karne-map]')) {
       e.preventDefault();
