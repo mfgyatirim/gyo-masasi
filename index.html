@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet.css">
 <style>
 :root{color-scheme:light;--bg:#f4f4f1;--card:#ffffff;--card2:#f8f8f6;--bg2:#ffffff;--bg3:#ffffff;--line:#e2e2dc;--line2:#ececea;--ink:#191919;--ink2:#3f3f3f;--mut:#6b6b6b;--acc:#1b64be;--acc2:#cce3fd;--rose:#1b64be;--dusk:#9aa3ad;--blue:#257de0;--gold:#e09a00;--aqua:#00a884;--vio:#1d3f8f;--org:#f47230;--grn:#008a17;--red:#dc3c3d;--mag:#8a9a00;--k1:#257de0;--k2:#e09a00;--k3:#00a884;--k4:#a0520f;--gri:#b9b9b4;--pos:#0a7a1f;--navbg:rgba(255,255,255,.95);--subbg:rgba(244,244,241,.96);--hover:rgba(27,100,190,.07);--tipbg:#fff;--grid:#e9e9e6;--zero:#8a8a8a;--warnbg:#fff7e6;--chipbg:#e8f1fc;--chipink:#0d3d78;--tmneg:#d64545;--tmpoz:#1f9d55;--tmnot:#c9ccd1;--tmbos:#e4e5e7;--tmink:#111;--shadow:0 4px 16px rgba(0,0,0,.12)}
 [data-tema=koyu]{color-scheme:dark;--bg:#0f1114;--card:#171a1f;--card2:#1d2127;--bg2:#171a1f;--bg3:#1d2127;--line:#2a2f37;--line2:#232830;--ink:#eceef1;--ink2:#c4c9d0;--mut:#8b939e;--acc:#4c9bf0;--acc2:#1c3554;--rose:#4c9bf0;--dusk:#7d8794;--blue:#4c9bf0;--gold:#f2b632;--aqua:#22c3a0;--vio:#7aa7d6;--org:#f5844c;--grn:#3fbf5a;--red:#f06363;--mag:#b5c43a;--k1:#4c9bf0;--k2:#c48a00;--k3:#17a589;--k4:#a8481a;--gri:#5d6570;--pos:#46c96f;--navbg:rgba(15,17,20,.94);--subbg:rgba(15,17,20,.94);--hover:rgba(76,155,240,.09);--tipbg:#22272e;--grid:#262b33;--zero:#6b7480;--warnbg:#2a2414;--chipbg:#1c3554;--chipink:#cfe3fb;--tmneg:#c43b3b;--tmpoz:#1e8a4a;--tmnot:#3a4049;--tmbos:#2a2f37;--tmink:#fff;--shadow:0 6px 22px rgba(0,0,0,.5)}
@@ -327,37 +328,89 @@ nav.top a.pill{padding:4px 7px;font-size:12px;min-height:32px}
 .p7{background:#0b7285}.p8{background:#6741d9}
 .ikon{min-width:34px;min-height:34px;font-size:15px;flex:0 0 auto}
 #tbl th:nth-child(2),#tbl td:nth-child(2){text-align:left}
-/* İnteraktif Portföy Haritası v2 */
-.gmap-sum{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--card2);font-size:13px}
+/* İnteraktif Gerçek Portföy Haritası v3 (Leaflet + CartoDB / Uydu) */
+.gmap-sum{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:9px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-size:13px}
 .gmap-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.gmap-split{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;align-items:stretch}
-@media(max-width:960px){.gmap-split{grid-template-columns:1fr}}
-.gmap-wrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card2);min-height:320px}
-.gmap-svg{display:block;width:100%;height:auto;touch-action:none}
-.gmap-svg.pan-on{cursor:grab}.gmap-svg.pan-on:active{cursor:grabbing}
-.gmap-sea{fill:color-mix(in srgb,var(--blue) 9%,var(--bg))}
-.gmap-land{fill:color-mix(in srgb,var(--card) 85%,var(--line));stroke:var(--line);stroke-width:1.1}
-.gmap-lake{fill:color-mix(in srgb,var(--blue) 18%,var(--bg));stroke:var(--line);stroke-width:.7}
-.gmap-lbl circle{fill:var(--mut);opacity:.55}.gmap-lbl text{font:600 10px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-.gmap-water-lbl{font:600 10px Inter,sans-serif;fill:var(--mut);opacity:.45;letter-spacing:.12em;pointer-events:none}
-.gmap-pin{stroke:var(--card);stroke-width:1.6;cursor:pointer;opacity:.92;transition:opacity .15s,stroke-width .15s}
-.gmap-cl:hover .gmap-pin{opacity:1;stroke:var(--ink);stroke-width:2.5}
-.gmap-cnt{fill:#fff;font:700 10px Inter,sans-serif;pointer-events:none;user-select:none}
-.gmap-zctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;z-index:3}
-.gmap-zctl button{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font:600 15px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center}
+.gmap-qbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.gmap-qchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.gmap-qchip{border:1px solid var(--line);background:var(--card2);color:var(--ink2);font:600 11.5px Inter,sans-serif;padding:4px 9px;border-radius:999px;cursor:pointer;transition:all .14s}
+.gmap-qchip:hover{border-color:var(--acc);color:var(--acc)}
+.gmap-qchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gmap-split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:stretch}
+@media(max-width:980px){.gmap-split{grid-template-columns:1fr}}
+.gmap-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d131d;height:540px;min-height:460px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+@media(max-width:980px){.gmap-wrap{height:420px;min-height:360px}}
+.gmap-canvas{width:100%;height:100%;z-index:1;background:transparent}
+.gmap-canvas .leaflet-control-attribution{background:color-mix(in srgb,var(--card) 78%,transparent)!important;color:var(--mut)!important;font-size:10px!important;padding:1px 6px!important;border-top-left-radius:6px;backdrop-filter:blur(6px)}
+.gmap-canvas .leaflet-control-attribution a{color:var(--ink2)!important}
+.gmap-flt-tr{position:absolute;top:12px;right:12px;z-index:450;display:flex;align-items:center;gap:6px}
+.gmap-style-seg{display:inline-flex;padding:2px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,.28)}
+.gmap-style-seg button{border:0;background:transparent;color:var(--ink2);font:600 11.5px Inter,sans-serif;padding:5px 10px;border-radius:7px;cursor:pointer;transition:all .14s}
+.gmap-style-seg button:hover{color:var(--ink)}
+.gmap-style-seg button.on{background:var(--acc);color:#fff}
+.gmap-ico-btn{width:31px;height:31px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink);font:600 15px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .14s}
+.gmap-ico-btn:hover{border-color:var(--acc);color:var(--acc)}
+.gmap-zctl{position:absolute;right:12px;bottom:28px;display:flex;flex-direction:column;gap:4px;z-index:450}
+.gmap-zctl button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink);font:600 16px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.26);transition:all .14s}
 .gmap-zctl button:hover{border-color:var(--acc);color:var(--acc)}
-.gmap-side{border:1px solid var(--line);border-radius:10px;background:var(--card2);display:flex;flex-direction:column;max-height:430px;overflow:hidden}
-.gmap-shd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
-.gmap-slist{overflow-y:auto;flex:1;padding:4px}
-.gmap-sitem{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:7px 8px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;transition:background .12s}
+.gmap-hint-bl{position:absolute;left:12px;bottom:10px;z-index:450;padding:3px 9px;border-radius:999px;font:500 11px Inter,sans-serif;color:var(--ink2);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(8px);pointer-events:none}
+.gmap-mwrap{background:transparent!important;border:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible!important}
+.gmap-dot{border-radius:50%;border:2px solid rgba(255,255,255,.92);cursor:pointer;transition:transform .16s ease,filter .16s ease;position:relative}
+.gmap-dot::after{content:"";position:absolute;inset:28%;border-radius:50%;background:rgba(255,255,255,.45)}
+.gmap-dot:hover{transform:scale(1.26);filter:brightness(1.12)}
+.gmap-orb{border-radius:50%;border:2px solid rgba(255,255,255,.88);display:grid;place-items:center;cursor:pointer;transition:transform .16s ease,filter .16s ease;flex-shrink:0}
+.gmap-orb b{color:#fff;font:700 12px/1 Inter,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55);font-variant-numeric:tabular-nums}
+.gmap-orb:hover{transform:scale(1.12);filter:brightness(1.12)}
+.gmap-csub{margin-top:3px;padding:1px 6px;border-radius:999px;background:rgba(13,17,23,.84);border:1px solid rgba(255,255,255,.16);color:#f1f5f9;font:600 10px/1.3 Inter,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none}
+.leaflet-tooltip.gmap-ltip{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:11px!important;padding:0!important;box-shadow:0 14px 36px rgba(0,0,0,.46)!important;pointer-events:none}
+.leaflet-tooltip-top.gmap-ltip::before{border-top-color:var(--line)!important}
+.gmap-pop{display:flex;gap:10px;padding:9px 10px;max-width:295px;min-width:205px;white-space:normal}
+.gmap-pop-cl{max-width:270px}
+.gmap-pop-img{width:76px;height:66px;border-radius:7px;object-fit:cover;flex:0 0 76px;border:1px solid var(--line)}
+.gmap-pop-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.32}
+.gmap-pop-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.gmap-pop-tur{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--mut)}
+.gmap-pop-tur i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.gmap-pop-body>b{font-size:12.5px;line-height:1.28;color:var(--ink)}
+.gmap-pop-loc{font-size:11px;color:var(--mut)}
+.gmap-pop-val{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;margin-top:1px}
+.gmap-pop-val b{color:var(--acc)}
+.gmap-pop-val span{color:var(--pos);font-weight:600;font-size:11px}
+.gmap-pop-list{display:flex;flex-direction:column;gap:2px;font-size:11.2px;color:var(--ink2);margin:2px 0}
+.gmap-pop-list em{font-style:normal;color:var(--mut);font-size:10.5px;margin-left:3px}
+.gmap-pop-cta{font-size:10.5px;color:var(--acc);font-weight:600;margin-top:2px}
+.gmap-side{border:1px solid var(--line);border-radius:12px;background:var(--card2);display:flex;flex-direction:column;height:540px;overflow:hidden}
+@media(max-width:980px){.gmap-side{height:auto;max-height:420px}}
+.gmap-shd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13px}
+.gmap-ssearch{padding:8px 10px;border-bottom:1px solid var(--line2);background:color-mix(in srgb,var(--card) 50%,var(--card2))}
+.gmap-ssearch input{width:100%;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:12.5px Inter,sans-serif;outline:none}
+.gmap-ssearch input:focus{border-color:var(--acc)}
+.gmap-slist{overflow-y:auto;flex:1;padding:6px}
+.gmap-sitem{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 9px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;transition:background .12s}
 .gmap-sitem:hover{background:var(--card)}
-.gmap-sthumb{width:44px;height:32px;border-radius:5px;object-fit:cover;flex:0 0 44px;border:1px solid var(--line)}
+.gmap-ilrow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gmap-ilpct{font:700 11.5px Inter,sans-serif;color:var(--ink2);font-variant-numeric:tabular-nums}
+.gmap-barw{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:5px}
+.gmap-barw i{display:block;height:100%;border-radius:999px;opacity:.9}
+.gmap-acard{display:flex;align-items:center;gap:4px;border-radius:8px;padding:2px;transition:background .12s}
+.gmap-acard:hover{background:var(--card)}
+.gmap-acard-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;padding:6px 7px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.gmap-afly{flex:0 0 28px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--card2);color:var(--mut);cursor:pointer;display:grid;place-items:center;font-size:13px;margin-right:4px;transition:all .12s}
+.gmap-afly:hover{border-color:var(--acc);color:var(--acc);background:var(--card)}
+.gmap-sthumb{width:48px;height:38px;border-radius:6px;object-fit:cover;flex:0 0 48px;border:1px solid var(--line)}
 .gmap-sdot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 .gmap-stxt{min-width:0;flex:1}
 .gmap-stxt b{display:block;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gmap-stxt small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.gmap-aval{display:flex;gap:6px;align-items:center;margin-top:2px;font-size:11px}
+.gmap-aval b{display:inline;color:var(--acc);font-size:11.5px}
+.gmap-aval span{color:var(--pos);font-weight:600}
 .gmap-skod{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc);margin-right:2px}
 .gmap-abroad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.gmap-ab-det{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:8px 12px}
+.gmap-ab-det summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font-size:12.5px}
+.gmap-ab-det summary::-webkit-details-marker{display:none}
+.gmap-ab-det[open] .gmap-abroad{margin-top:9px;padding-top:9px;border-top:1px solid var(--line2)}
 /* Temsili kategori görseli rozeti, Terim ipucu, Şirket Karnesi, Komut Paleti, Kişisel Not, Top-5 */
 .vbadge-tem{position:absolute;left:9px;bottom:9px;background:rgba(14,17,22,.76);backdrop-filter:blur(5px);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.16);font-size:10.5px;font-weight:500;padding:2px 8px;border-radius:999px;letter-spacing:.01em;pointer-events:none}
 abbr.jrg{border-bottom:1px dotted var(--mut);cursor:help;text-decoration:none}
@@ -757,6 +810,7 @@ const parseTR=raw=>{const s=String(raw||'').replace(/\u00a0/g,' ').trim();if(!s|
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<script src="lib/leaflet.js"></script>
 <script src="geo.js"></script>
 <script>
 {
@@ -3671,15 +3725,24 @@ function sirketSonra(kod) {
 }
 
 // ---------- Sektör Haritası (#harita) ----------
-SAY.harita = () => `<section class="band"><div class="in">
-  <div class="bas"><h1>Türkiye & İstanbul GYO Portföy Haritası</h1><span class="tag">${D.sirketler.length} şirket</span></div>
-  <p class="lead">Borsa İstanbul'daki tüm GYO'ların AVM, ofis, otel, konut projesi, lojistik depo ve arsaları konum bazında. Noktalara tıklayarak doğrudan fotoğraf, ekspertiz ve stok kartını açabilirsiniz.</p>
-  <div class="tfil" style="margin:0 0 12px">
-    <label>Şirket filtrele <select id="hmSirket"><option value="">Tüm şirketler (${D.sirketler.length})</option>${D.sirketler.slice().sort((a, b) => a.kod.localeCompare(b.kod)).map(s => `<option value="${s.kod}" ${S.hmKod === s.kod ? 'selected' : ''}>${s.kod} — ${esc(s.unvan)}</option>`).join('')}</select></label>
-    <span class="mut sm" id="hmOzet"></span>
+SAY.harita = () => {
+  const oneCikan = ['EKGYO', 'TRGYO', 'RGYAS', 'SNGYO', 'RYGYO', 'ISGYO', 'HLGYO', 'AKFGY'].filter(k => byKod[k]);
+  return `<section class="band"><div class="in">
+  <div class="bas"><h1>Türkiye & Dünya GYO Portföy Haritası</h1><span class="tag">${D.sirketler.length} şirket</span></div>
+  <p class="lead">Borsa İstanbul'daki tüm GYO'ların AVM, ofis, otel, konut projesi, lojistik depo ve arsaları gerçek harita ve uydu görünümü üzerinde. Noktalara tıklayarak doğrudan fotoğraf, ekspertiz ve stok kartını açabilirsiniz.</p>
+  <div class="gmap-qbar">
+    <div class="tfil" style="margin:0">
+      <label>Şirket <select id="hmSirket"><option value="">Tüm şirketler (${D.sirketler.length})</option>${D.sirketler.slice().sort((a, b) => a.kod.localeCompare(b.kod)).map(s => `<option value="${s.kod}" ${S.hmKod === s.kod ? 'selected' : ''}>${s.kod} — ${esc(s.unvan)}</option>`).join('')}</select></label>
+      <span class="mut sm" id="hmOzet"></span>
+    </div>
+    <div class="gmap-qchips" id="hmQuick">
+      <button type="button" class="gmap-qchip ${!S.hmKod ? 'on' : ''}" data-qk="">Tümü</button>
+      ${oneCikan.map(k => `<button type="button" class="gmap-qchip ${S.hmKod === k ? 'on' : ''}" data-qk="${k}">${k}</button>`).join('')}
+    </div>
   </div>
   <div id="c-sektor-harita"></div>
 </div></section>`;
+};
 SAY.harita.sonra = () => {
   if (!window.GYO_GEO) return;
   const ciz = () => {
@@ -3699,6 +3762,8 @@ SAY.harita.sonra = () => {
     }
     const trN = pins.filter(x => !x.geo.abroad).length, abN = pins.length - trN;
     $('#hmOzet').textContent = `${pins.length} konum (${trN} Türkiye, ${abN} yurtdışı)`;
+    $('#hmQuick')?.querySelectorAll('[data-qk]').forEach(b => b.classList.toggle('on', b.dataset.qk === kSec));
+    if ($('#hmSirket')) $('#hmSirket').value = kSec;
     GYO_GEO.renderMap($('#c-sektor-harita'), pins, {
       turR, turA, tl, yz0, esc, defaultView: kSec ? null : 'tr', focusCity: S.hmCity || null,
       onClick: it => { if (it.tip === 'v') varlikModalAc(it.s, it.raw, it.topV); else projeModalAc(it.s, it.raw); }
@@ -3707,6 +3772,9 @@ SAY.harita.sonra = () => {
   };
   ciz();
   $('#hmSirket').onchange = () => { S.hmKod = $('#hmSirket').value; kaydet(); ciz(); };
+  $('#hmQuick')?.querySelectorAll('[data-qk]').forEach(b => {
+    b.onclick = () => { S.hmKod = b.dataset.qk; kaydet(); ciz(); };
+  });
 };
 
 // ---------- Kira Getirisi vs Alternatif Getiri (Mevduat/Faiz) Hesaplayıcı ----------

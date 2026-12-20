@@ -1,56 +1,65 @@
-// GYO Masası — Çevrimdışı Türkiye, İstanbul, Ankara & Ege İnteraktif Portföy Haritası (v2)
+// GYO Masası — İnteraktif Gerçek Harita Motoru (v3 · Leaflet + CartoDB / Uydu + Akıllı Kümeleme)
 (function (global) {
   'use strict';
 
   const IST_ILCE = {
-    'beşiktaş': [41.043, 29.007], 'dikilitaş': [41.053, 29.002], 'levent': [41.082, 29.012], 'etiler': [41.081, 29.033], 'akmerkez': [41.077, 29.027],
-    'şişli': [41.060, 28.987], 'bomonti': [41.057, 28.981], 'nişantaşı': [41.051, 28.994], 'mecidiyeköy': [41.066, 28.996],
-    'beyoğlu': [41.036, 28.977], 'karaköy': [41.023, 28.976], 'galata': [41.026, 28.974], 'fındıklı': [41.032, 28.989], 'tahir han': [41.024, 28.976], 'galatasaray': [41.033, 28.978],
-    'kağıthane': [41.082, 28.972], 'sarıyer': [41.167, 29.057], 'maslak': [41.112, 29.020], 'istinye': [41.115, 29.055], 'zekeriyaköy': [41.201, 29.028], 'ayazağa': [41.116, 28.994],
+    'beşiktaş': [41.043, 29.007], 'dikilitaş': [41.053, 29.002], 'levent': [41.082, 29.012], 'etiler': [41.081, 29.033], 'akmerkez': [41.077, 29.027], 'zorlu': [41.067, 29.017], 'kanyon': [41.078, 29.011],
+    'şişli': [41.060, 28.987], 'bomonti': [41.057, 28.981], 'nişantaşı': [41.051, 28.994], 'mecidiyeköy': [41.066, 28.996], 'torun center': [41.065, 28.999],
+    'beyoğlu': [41.036, 28.977], 'karaköy': [41.023, 28.976], 'galata': [41.026, 28.974], 'fındıklı': [41.032, 28.989], 'tahir han': [41.024, 28.976], 'galatasaray': [41.033, 28.978], 'taksim': [41.037, 28.985],
+    'kağıthane': [41.082, 28.972], 'vadistanbul': [41.106, 28.988], 'skyland': [41.105, 28.991],
+    'sarıyer': [41.167, 29.057], 'maslak': [41.112, 29.020], 'istinye': [41.115, 29.055], 'zekeriyaköy': [41.201, 29.028], 'ayazağa': [41.116, 28.994],
     'eyüpsultan': [41.050, 28.933], 'eyüp': [41.050, 28.933], 'flatofis': [41.046, 28.937], 'göktürk': [41.179, 28.888], 'kemerburgaz': [41.158, 28.912], 'hasdal': [41.095, 28.948], '5. levent': [41.088, 28.935],
-    'fatih': [41.018, 28.949], 'yedikule': [40.994, 28.923], 'zeytinburnu': [40.994, 28.904], 'bayrampaşa': [41.045, 28.902], 'gaziosmanpaşa': [41.065, 28.913],
+    'fatih': [41.018, 28.949], 'yedikule': [40.994, 28.923], 'zeytinburnu': [40.994, 28.904], 'büyükyalı': [40.985, 28.902], 'bayrampaşa': [41.045, 28.902], 'gaziosmanpaşa': [41.065, 28.913],
     'esenler': [41.043, 28.876], 'bağcılar': [41.039, 28.856], 'mahmutbey': [41.056, 28.823], 'güngören': [41.022, 28.872], 'bahçelievler': [41.002, 28.856],
     'bakırköy': [40.980, 28.872], 'ataköy': [40.978, 28.852], 'florya': [40.976, 28.791], 'yeşilköy': [40.962, 28.824],
-    'küçükçekmece': [41.004, 28.780], 'halkalı': [41.035, 28.792], 'atakent': [41.044, 28.783],
-    'başakşehir': [41.097, 28.802], 'deposite': [41.073, 28.798], 'ikitelli': [41.074, 28.795], 'kayaşehir': [41.116, 28.773], 'bahçeşehir': [41.067, 28.685], 'ispartakule': [41.062, 28.715],
-    'avcılar': [40.979, 28.721], 'esenyurt': [41.034, 28.680], 'beylikdüzü': [41.002, 28.641], 'büyükçekmece': [41.020, 28.585], 'hadımköy': [41.158, 28.622], 'arnavutköy': [41.185, 28.740], 'çatalca': [41.143, 28.461], 'silivri': [41.073, 28.246],
-    'üsküdar': [41.025, 29.015], 'altunizade': [41.021, 29.042], 'validebağ': [41.014, 29.043], 'çamlıca': [41.027, 29.068], 'acibadem': [41.003, 29.042], 'acıbadem': [41.003, 29.042],
-    'kadıköy': [40.990, 29.029], 'kozyatağı': [40.972, 29.098], 'erenköy': [40.972, 29.076], 'göztepe': [40.979, 29.062], 'fikirtepe': [40.995, 29.055], 'bağdat': [40.964, 29.072], 'söğütlüçeşme': [40.991, 29.037], 'bostancı': [40.953, 29.095],
-    'ataşehir': [40.983, 29.127], 'finans merkezi': [40.996, 29.109], 'finansşehir': [40.998, 29.115], 'ifm': [40.996, 29.109], 'küçükbakkalköy': [40.981, 29.114], 'şerifali': [41.004, 29.138], 'inkılap': [41.022, 29.112],
+    'küçükçekmece': [41.004, 28.780], 'halkalı': [41.035, 28.792], 'atakent': [41.044, 28.783], 'bosphorus city': [41.048, 28.787],
+    'başakşehir': [41.097, 28.802], 'mall of istanbul': [41.063, 28.807], 'deposite': [41.073, 28.798], 'ikitelli': [41.074, 28.795], 'kayaşehir': [41.116, 28.773], 'bahçeşehir': [41.067, 28.685], 'ispartakule': [41.062, 28.715],
+    'avcılar': [40.979, 28.721], 'esenyurt': [41.034, 28.680], 'torium': [41.006, 28.686], 'akbatı': [41.061, 28.670], 'beylikdüzü': [41.002, 28.641], 'büyükçekmece': [41.020, 28.585], 'hadımköy': [41.158, 28.622], 'arnavutköy': [41.185, 28.740], 'çatalca': [41.143, 28.461], 'silivri': [41.073, 28.246],
+    'üsküdar': [41.025, 29.015], 'altunizade': [41.021, 29.042], 'validebağ': [41.014, 29.043], 'çamlıca': [41.027, 29.068], 'acibadem': [41.003, 29.042], 'acıbadem': [41.003, 29.042], 'akasya': [41.002, 29.054],
+    'kadıköy': [40.990, 29.029], 'kozyatağı': [40.972, 29.098], 'kozzy': [40.969, 29.098], 'erenköy': [40.972, 29.076], 'göztepe': [40.979, 29.062], 'fikirtepe': [40.995, 29.055], 'bağdat': [40.964, 29.072], 'söğütlüçeşme': [40.991, 29.037], 'bostancı': [40.953, 29.095],
+    'ataşehir': [40.983, 29.127], 'finans merkezi': [40.996, 29.109], 'finansşehir': [40.998, 29.115], 'ifm': [40.996, 29.109], 'küçükbakkalköy': [40.981, 29.114], 'şerifali': [41.004, 29.138], 'inkılap': [41.022, 29.112], 'metropol': [40.994, 29.122], 'watergarden': [40.998, 29.099],
     'ümraniye': [41.025, 29.115], 'çakmaklı': [41.018, 29.146], 'çekmeköy': [41.036, 29.176], 'ömerli': [41.095, 29.335],
     'beykoz': [41.134, 29.101], 'paşabahçe': [41.116, 29.095], 'kavacık': [41.092, 29.092], 'riva': [41.222, 29.222],
-    'maltepe': [40.935, 29.155], 'dragos': [40.916, 29.148], 'kartal': [40.890, 29.185], 'sancaktepe': [41.003, 29.231], 'sultanbeyli': [40.967, 29.266],
-    'pendik': [40.879, 29.258], 'pendorya': [40.886, 29.247], 'kurtköy': [40.915, 29.307], 'tuzla': [40.842, 29.301], 'şile': [41.175, 29.613]
+    'maltepe': [40.935, 29.155], 'hilltown küçükyalı': [40.952, 29.116], 'küçükyalı': [40.950, 29.118], 'piazza': [40.916, 29.158], 'dragos': [40.916, 29.148], 'kartal': [40.890, 29.185], 'sancaktepe': [41.003, 29.231], 'sultanbeyli': [40.967, 29.266],
+    'pendik': [40.879, 29.258], 'pendorya': [40.886, 29.247], 'kurtköy': [40.915, 29.307], 'viaport': [40.938, 29.322], 'tuzla': [40.842, 29.301], 'şile': [41.175, 29.613]
   };
 
   const TR_YER = {
-    'istanbul': [41.015, 28.979, 'İstanbul'], 'ankara': [39.933, 32.859, 'Ankara'], 'çankaya': [39.900, 32.860, 'Ankara'], 'oran': [39.847, 32.838, 'Ankara'], 'incek': [39.825, 32.725, 'Ankara'], 'gölbaşı': [39.792, 32.807, 'Ankara'], 'yenimahalle': [39.972, 32.810, 'Ankara'], 'keçiören': [39.985, 32.866, 'Ankara'], 'etimesgut': [39.946, 32.675, 'Ankara'], 'polatlı': [39.584, 32.147, 'Ankara'], 'kızılcahamam': [40.471, 32.650, 'Ankara'], 'esenboğa': [40.128, 32.995, 'Ankara'], 'alacaatlı': [39.865, 32.688, 'Ankara'], 'çukurambar': [39.910, 32.810, 'Ankara'], 'gop': [39.898, 32.868, 'Ankara'], 'güneypark': [39.868, 32.845, 'Ankara'], 'altınoran': [39.855, 32.842, 'Ankara'],
-    'izmir': [38.423, 27.142, 'İzmir'], 'alsancak': [38.438, 27.143, 'İzmir'], 'konak': [38.419, 27.128, 'İzmir'], 'bayraklı': [38.462, 27.167, 'İzmir'], 'karşıyaka': [38.460, 27.110, 'İzmir'], 'bornova': [38.469, 27.216, 'İzmir'], 'urla': [38.323, 26.764, 'İzmir'], 'çeşme': [38.324, 26.303, 'İzmir'], 'alaçatı': [38.281, 26.377, 'İzmir'], 'torbalı': [38.152, 27.362, 'İzmir'], 'gaziemir': [38.322, 27.128, 'İzmir'], 'menemen': [38.607, 27.069, 'İzmir'],
-    'antalya': [36.896, 30.713, 'Antalya'], 'belek': [36.862, 31.055, 'Antalya'], 'serik': [36.916, 31.100, 'Antalya'], 'kemer': [36.597, 30.560, 'Antalya'], 'alanya': [36.544, 31.995, 'Antalya'], 'manavgat': [36.786, 31.443, 'Antalya'], 'lara': [36.854, 30.785, 'Antalya'], 'kundu': [36.857, 30.862, 'Antalya'], 'kepez': [36.937, 30.710, 'Antalya'], 'muratpaşa': [36.884, 30.705, 'Antalya'], 'konyaaltı': [36.865, 30.630, 'Antalya'], 'kaş': [36.201, 29.637, 'Antalya'],
-    'muğla': [37.215, 28.363, 'Muğla'], 'bodrum': [37.034, 27.430, 'Muğla'], 'marmaris': [36.855, 28.274, 'Muğla'], 'fethiye': [36.651, 29.126, 'Muğla'], 'milas': [37.316, 27.784, 'Muğla'], 'datça': [36.726, 27.686, 'Muğla'], 'dalaman': [36.766, 28.802, 'Muğla'], 'ortaca': [36.839, 28.764, 'Muğla'],
-    'bursa': [40.188, 29.061, 'Bursa'], 'nilüfer': [40.214, 28.943, 'Bursa'], 'osmangazi': [40.195, 29.060, 'Bursa'], 'karacabey': [40.214, 28.356, 'Bursa'], 'mudanya': [40.376, 28.882, 'Bursa'], 'inegöl': [40.078, 29.513, 'Bursa'],
-    'kocaeli': [40.765, 29.940, 'Kocaeli'], 'izmit': [40.766, 29.917, 'Kocaeli'], 'gebze': [40.802, 29.430, 'Kocaeli'], 'çayırova': [40.825, 29.373, 'Kocaeli'], 'şekerpınar': [40.858, 29.392, 'Kocaeli'], 'dilovası': [40.785, 29.540, 'Kocaeli'], 'kartepe': [40.753, 30.023, 'Kocaeli'], 'körfez': [40.776, 29.736, 'Kocaeli'], 'derince': [40.756, 29.830, 'Kocaeli'],
-    'adana': [37.000, 35.321, 'Adana'], 'mersin': [36.812, 34.641, 'Mersin'], 'gaziantep': [37.066, 37.383, 'Gaziantep'], 'konya': [37.874, 32.493, 'Konya'], 'kayseri': [38.731, 35.478, 'Kayseri'], 'eskişehir': [39.776, 30.520, 'Eskişehir'],
-    'sakarya': [40.756, 30.378, 'Sakarya'], 'adapazarı': [40.780, 30.403, 'Sakarya'], 'serdivan': [40.762, 30.354, 'Sakarya'], 'sapanca': [40.691, 30.267, 'Sakarya'],
-    'tekirdağ': [40.978, 27.511, 'Tekirdağ'], 'çorlu': [41.159, 27.800, 'Tekirdağ'], 'çerkezköy': [41.285, 27.999, 'Tekirdağ'], 'kapaklı': [41.329, 27.977, 'Tekirdağ'], 'süleymanpaşa': [40.978, 27.511, 'Tekirdağ'],
-    'balıkesir': [39.648, 27.882, 'Balıkesir'], 'edremit': [39.596, 27.024, 'Balıkesir'], 'altınoluk': [39.570, 26.737, 'Balıkesir'], 'ayvalık': [39.319, 26.693, 'Balıkesir'], 'bandırma': [40.352, 27.976, 'Balıkesir'], 'karesi': [39.652, 27.880, 'Balıkesir'],
+    'istanbul': [41.015, 28.979, 'İstanbul'],
+    'ankamall': [39.951, 32.831, 'Ankara'], 'ankara': [39.933, 32.859, 'Ankara'], 'çankaya': [39.900, 32.860, 'Ankara'], 'oran': [39.847, 32.838, 'Ankara'], 'incek': [39.825, 32.725, 'Ankara'], 'gölbaşı': [39.792, 32.807, 'Ankara'], 'yenimahalle': [39.972, 32.810, 'Ankara'], 'keçiören': [39.985, 32.866, 'Ankara'], 'etimesgut': [39.946, 32.675, 'Ankara'], 'polatlı': [39.584, 32.147, 'Ankara'], 'kızılcahamam': [40.471, 32.650, 'Ankara'], 'esenboğa': [40.128, 32.995, 'Ankara'], 'alacaatlı': [39.865, 32.688, 'Ankara'], 'çukurambar': [39.910, 32.810, 'Ankara'], 'gop': [39.898, 32.868, 'Ankara'], 'güneypark': [39.868, 32.845, 'Ankara'], 'altınoran': [39.855, 32.842, 'Ankara'], 'yaşamkent': [39.873, 32.658, 'Ankara'], 'ümitköy': [39.899, 32.705, 'Ankara'], 'mamak': [39.927, 32.918, 'Ankara'], 'sincan': [39.973, 32.581, 'Ankara'], 'akyurt': [40.133, 33.085, 'Ankara'],
+    'izmir': [38.423, 27.142, 'İzmir'], 'alsancak': [38.438, 27.143, 'İzmir'], 'konak': [38.419, 27.128, 'İzmir'], 'bayraklı': [38.462, 27.167, 'İzmir'], 'karşıyaka': [38.460, 27.110, 'İzmir'], 'bornova': [38.469, 27.216, 'İzmir'], 'urla': [38.323, 26.764, 'İzmir'], 'çeşme': [38.324, 26.303, 'İzmir'], 'alaçatı': [38.281, 26.377, 'İzmir'], 'torbalı': [38.152, 27.362, 'İzmir'], 'gaziemir': [38.322, 27.128, 'İzmir'], 'menemen': [38.607, 27.069, 'İzmir'], 'buca': [38.387, 27.176, 'İzmir'], 'narlıdere': [38.397, 26.999, 'İzmir'], 'seferihisar': [38.196, 26.839, 'İzmir'], 'çiğli': [38.497, 27.058, 'İzmir'],
+    'antalya': [36.896, 30.713, 'Antalya'], 'belek': [36.862, 31.055, 'Antalya'], 'serik': [36.916, 31.100, 'Antalya'], 'kemer': [36.597, 30.560, 'Antalya'], 'alanya': [36.544, 31.995, 'Antalya'], 'manavgat': [36.786, 31.443, 'Antalya'], 'lara': [36.854, 30.785, 'Antalya'], 'kundu': [36.857, 30.862, 'Antalya'], 'kepez': [36.937, 30.710, 'Antalya'], 'muratpaşa': [36.884, 30.705, 'Antalya'], 'konyaaltı': [36.865, 30.630, 'Antalya'], 'kaş': [36.201, 29.637, 'Antalya'], 'döşemealtı': [37.022, 30.608, 'Antalya'], 'aksu': [36.947, 30.852, 'Antalya'],
+    'muğla': [37.215, 28.363, 'Muğla'], 'kızılbük': [36.809, 28.234, 'Muğla'], 'bodrum': [37.034, 27.430, 'Muğla'], 'marmaris': [36.855, 28.274, 'Muğla'], 'fethiye': [36.651, 29.126, 'Muğla'], 'milas': [37.316, 27.784, 'Muğla'], 'datça': [36.726, 27.686, 'Muğla'], 'dalaman': [36.766, 28.802, 'Muğla'], 'ortaca': [36.839, 28.764, 'Muğla'], 'köyceğiz': [36.968, 28.688, 'Muğla'], 'ula': [37.104, 28.416, 'Muğla'],
+    'bursa': [40.188, 29.061, 'Bursa'], 'nilüfer': [40.214, 28.943, 'Bursa'], 'osmangazi': [40.195, 29.060, 'Bursa'], 'karacabey': [40.214, 28.356, 'Bursa'], 'mudanya': [40.376, 28.882, 'Bursa'], 'inegöl': [40.078, 29.513, 'Bursa'], 'yıldırım': [40.184, 29.115, 'Bursa'], 'gemlik': [40.432, 29.156, 'Bursa'],
+    'kocaeli': [40.765, 29.940, 'Kocaeli'], 'izmit': [40.766, 29.917, 'Kocaeli'], 'gebze': [40.802, 29.430, 'Kocaeli'], 'çayırova': [40.825, 29.373, 'Kocaeli'], 'şekerpınar': [40.858, 29.392, 'Kocaeli'], 'dilovası': [40.785, 29.540, 'Kocaeli'], 'kartepe': [40.753, 30.023, 'Kocaeli'], 'körfez': [40.776, 29.736, 'Kocaeli'], 'derince': [40.756, 29.830, 'Kocaeli'], 'başiskele': [40.715, 29.930, 'Kocaeli'], 'gölcük': [40.717, 29.818, 'Kocaeli'],
+    'adana': [37.000, 35.321, 'Adana'], 'yüreğir': [36.989, 35.344, 'Adana'], 'seyhan': [36.993, 35.311, 'Adana'], 'çukurova': [37.053, 35.276, 'Adana'],
+    'mersin': [36.812, 34.641, 'Mersin'], 'gaziantep': [37.066, 37.383, 'Gaziantep'], 'konya': [37.874, 32.493, 'Konya'], 'selçuklu': [37.947, 32.492, 'Konya'], 'kayseri': [38.731, 35.478, 'Kayseri'], 'eskişehir': [39.776, 30.520, 'Eskişehir'],
+    'sakarya': [40.756, 30.378, 'Sakarya'], 'adapazarı': [40.780, 30.403, 'Sakarya'], 'serdivan': [40.762, 30.354, 'Sakarya'], 'sapanca': [40.691, 30.267, 'Sakarya'], 'arifiye': [40.714, 30.360, 'Sakarya'],
+    'tekirdağ': [40.978, 27.511, 'Tekirdağ'], 'çorlu': [41.159, 27.800, 'Tekirdağ'], 'çerkezköy': [41.285, 27.999, 'Tekirdağ'], 'kapaklı': [41.329, 27.977, 'Tekirdağ'], 'süleymanpaşa': [40.978, 27.511, 'Tekirdağ'], 'ergene': [41.213, 27.768, 'Tekirdağ'],
+    'balıkesir': [39.648, 27.882, 'Balıkesir'], 'güre': [39.589, 26.866, 'Balıkesir'], 'edremit': [39.596, 27.024, 'Balıkesir'], 'altınoluk': [39.570, 26.737, 'Balıkesir'], 'ayvalık': [39.319, 26.693, 'Balıkesir'], 'bandırma': [40.352, 27.976, 'Balıkesir'], 'karesi': [39.652, 27.880, 'Balıkesir'],
     'manisa': [38.619, 27.428, 'Manisa'], 'turgutlu': [38.495, 27.700, 'Manisa'], 'akhisar': [38.918, 27.836, 'Manisa'], 'şehzadeler': [38.613, 27.432, 'Manisa'], 'yunusemre': [38.625, 27.400, 'Manisa'],
     'denizli': [37.776, 29.086, 'Denizli'], 'aydın': [37.856, 27.841, 'Aydın'], 'kuşadası': [37.857, 27.261, 'Aydın'], 'didim': [37.375, 27.267, 'Aydın'],
-    'samsun': [41.286, 36.330, 'Samsun'], 'trabzon': [41.002, 39.716, 'Trabzon'], 'ordu': [40.986, 37.879, 'Ordu'], 'rize': [41.020, 40.523, 'Rize'], 'giresun': [40.912, 38.389, 'Giresun'],
-    'erzurum': [39.905, 41.265, 'Erzurum'], 'malatya': [38.355, 38.309, 'Malatya'], 'elazığ': [38.674, 39.222, 'Elazığ'], 'diyarbakır': [37.914, 40.230, 'Diyarbakır'], 'şanlıurfa': [37.159, 38.796, 'Şanlıurfa'], 'urfa': [37.159, 38.796, 'Şanlıurfa'],
-    'hatay': [36.202, 36.160, 'Hatay'], 'antakya': [36.202, 36.160, 'Hatay'], 'iskenderun': [36.587, 36.173, 'Hatay'], 'kahramanmaraş': [37.585, 36.937, 'Kahramanmaraş'], 'maraş': [37.585, 36.937, 'Kahramanmaraş'], 'adıyaman': [37.764, 38.278, 'Adıyaman'], 'osmaniye': [37.074, 36.247, 'Osmaniye'], 'kilis': [36.718, 37.121, 'Kilis'],
+    'samsun': [41.286, 36.330, 'Samsun'], 'canik': [41.269, 36.353, 'Samsun'], 'trabzon': [41.002, 39.716, 'Trabzon'], 'ordu': [40.986, 37.879, 'Ordu'], 'rize': [41.020, 40.523, 'Rize'], 'giresun': [40.912, 38.389, 'Giresun'],
+    'erzurum': [39.905, 41.265, 'Erzurum'], 'malatya': [38.355, 38.309, 'Malatya'], 'elazığ': [38.674, 39.222, 'Elazığ'], 'diyarbakır': [37.914, 40.230, 'Diyarbakır'], 'şanlıurfa': [37.159, 38.796, 'Şanlıurfa'], 'eyyübiye': [37.147, 38.792, 'Şanlıurfa'], 'urfa': [37.159, 38.796, 'Şanlıurfa'],
+    'hatay': [36.202, 36.160, 'Hatay'], 'antakya': [36.202, 36.160, 'Hatay'], 'iskenderun': [36.587, 36.173, 'Hatay'], 'kahramanmaraş': [37.585, 36.937, 'Kahramanmaraş'], 'onikişubat': [37.590, 36.901, 'Kahramanmaraş'], 'maraş': [37.585, 36.937, 'Kahramanmaraş'], 'adıyaman': [37.764, 38.278, 'Adıyaman'], 'osmaniye': [37.074, 36.247, 'Osmaniye'], 'kilis': [36.718, 37.121, 'Kilis'],
     'van': [38.501, 43.373, 'Van'], 'mardin': [37.312, 40.735, 'Mardin'], 'batman': [37.881, 41.135, 'Batman'], 'siirt': [37.933, 41.950, 'Siirt'], 'şırnak': [37.516, 42.461, 'Şırnak'], 'hakkari': [37.574, 43.740, 'Hakkâri'], 'ağrı': [39.719, 43.050, 'Ağrı'], 'kars': [40.601, 43.097, 'Kars'], 'iğdır': [39.920, 44.045, 'Iğdır'], 'ardahan': [41.110, 42.702, 'Ardahan'], 'artvin': [41.182, 41.818, 'Artvin'], 'erzincan': [39.750, 39.500, 'Erzincan'], 'bingöl': [38.885, 40.498, 'Bingöl'], 'muş': [38.743, 41.506, 'Muş'], 'bitlis': [38.400, 42.109, 'Bitlis'], 'tunceli': [39.108, 39.548, 'Tunceli'],
     'sivas': [39.747, 37.017, 'Sivas'], 'tokat': [40.316, 36.554, 'Tokat'], 'amasya': [40.650, 35.833, 'Amasya'], 'çorum': [40.550, 34.955, 'Çorum'], 'yozgat': [39.818, 34.814, 'Yozgat'], 'kırıkkale': [39.846, 33.515, 'Kırıkkale'], 'kırşehir': [39.142, 34.170, 'Kırşehir'], 'nevşehir': [38.624, 34.723, 'Nevşehir'], 'aksaray': [38.368, 34.037, 'Aksaray'], 'niğde': [37.966, 34.679, 'Niğde'], 'karaman': [37.175, 33.228, 'Karaman'],
     'afyon': [38.750, 30.556, 'Afyonkarahisar'], 'afyonkarahisar': [38.750, 30.556, 'Afyonkarahisar'], 'emirdağ': [39.019, 31.150, 'Afyonkarahisar'], 'kütahya': [39.416, 29.983, 'Kütahya'], 'uşak': [38.682, 29.408, 'Uşak'], 'isparta': [37.764, 30.556, 'Isparta'], 'burdur': [37.720, 30.290, 'Burdur'],
     'bolu': [40.735, 31.606, 'Bolu'], 'düzce': [40.843, 31.156, 'Düzce'], 'zonguldak': [41.456, 31.798, 'Zonguldak'], 'karabük': [41.206, 32.620, 'Karabük'], 'bartın': [41.634, 32.337, 'Bartın'], 'kastamonu': [41.388, 33.782, 'Kastamonu'], 'sinop': [42.023, 35.153, 'Sinop'], 'çankırı': [40.601, 33.613, 'Çankırı'], 'bilecik': [40.145, 29.979, 'Bilecik'], 'yalova': [40.650, 29.266, 'Yalova'], 'çanakkale': [40.155, 26.414, 'Çanakkale'], 'edirne': [41.677, 26.555, 'Edirne'], 'kırklareli': [41.733, 27.225, 'Kırklareli'], 'lüleburgaz': [41.406, 27.359, 'Kırklareli'], 'gümüşhane': [40.460, 39.481, 'Gümüşhane'], 'bayburt': [40.255, 40.224, 'Bayburt']
   };
 
+  // Yurtdışı gerçek koordinatlarla: artık Avrupa / KKTC / Rusya / ABD varlıkları da haritada!
   const YURTDISI = [
-    ['rusya', 'Rusya'], ['moskova', 'Rusya'], ['samara', 'Rusya'], ['kaliningrad', 'Rusya'], ['yaroslavl', 'Rusya'],
-    ['almanya', 'Almanya'], ['solingen', 'Almanya'], ['grevenbroich', 'Almanya'], ['frankfurt', 'Almanya'], ['berlin', 'Almanya'], ['münih', 'Almanya'], ['düsseldorf', 'Almanya'],
-    ['ispanya', 'İspanya'], ['benalmádena', 'İspanya'], ['mijas', 'İspanya'], ['marbella', 'İspanya'],
-    ['kktc', 'KKTC'], ['girne', 'KKTC'], ['lefkoşa', 'KKTC'], ['kıbrıs', 'KKTC'],
-    ['ingiltere', 'İngiltere'], ['londra', 'İngiltere'], ['abd', 'ABD'], ['amerika', 'ABD'], ['florida', 'ABD'], ['romanya', 'Romanya'], ['bükreş', 'Romanya'], ['hollanda', 'Hollanda'], ['avusturya', 'Avusturya'], ['karadağ', 'Karadağ'], ['gürcistan', 'Gürcistan'], ['çekya', 'Çekya'], ['prag', 'Çekya']
+    ['moskova', 'Rusya', 55.756, 37.617], ['samara', 'Rusya', 53.196, 50.100], ['kaliningrad', 'Rusya', 54.710, 20.452], ['yaroslavl', 'Rusya', 57.626, 39.884], ['rusya', 'Rusya', 55.756, 37.617],
+    ['frankfurt', 'Almanya', 50.111, 8.682], ['solingen', 'Almanya', 51.165, 7.067], ['grevenbroich', 'Almanya', 51.088, 6.588], ['berlin', 'Almanya', 52.520, 13.405], ['münih', 'Almanya', 48.135, 11.582], ['düsseldorf', 'Almanya', 51.228, 6.773], ['almanya', 'Almanya', 51.166, 10.452],
+    ['benalmádena', 'İspanya', 36.599, -4.517], ['mijas', 'İspanya', 36.596, -4.637], ['marbella', 'İspanya', 36.510, -4.882], ['ispanya', 'İspanya', 40.417, -3.704],
+    ['girne', 'KKTC', 35.336, 33.318], ['lefkoşa', 'KKTC', 35.185, 33.382], ['kktc', 'KKTC', 35.240, 33.350], ['kıbrıs', 'KKTC', 35.240, 33.350],
+    ['londra', 'İngiltere', 51.507, -0.128], ['ingiltere', 'İngiltere', 51.507, -0.128],
+    ['florida', 'ABD', 25.762, -80.192], ['miami', 'ABD', 25.762, -80.192], ['abd', 'ABD', 38.907, -77.037], ['amerika', 'ABD', 38.907, -77.037],
+    ['bükreş', 'Romanya', 44.427, 26.103], ['romanya', 'Romanya', 44.427, 26.103],
+    ['hollanda', 'Hollanda', 52.368, 4.904], ['avusturya', 'Avusturya', 48.208, 16.374],
+    ['karadağ', 'Karadağ', 42.430, 19.259], ['gürcistan', 'Gürcistan', 41.715, 44.827],
+    ['prag', 'Çekya', 50.076, 14.438], ['çekya', 'Çekya', 50.076, 14.438]
   ];
 
   const capTR = s => s ? s.charAt(0).toLocaleUpperCase('tr') + s.slice(1) : '';
@@ -58,317 +67,624 @@
     .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
     .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a');
 
+  const hasWord = (raw, kw) => kw.length <= 4
+    ? new RegExp('(?:^|[^a-zçğıöşüâîû])' + kw + '(?:$|[^a-zçğıöşüâîû])').test(raw)
+    : raw.includes(kw);
+
   function geocode(konum, ad) {
     const raw = (String(konum || '') + ' ' + String(ad || '')).toLocaleLowerCase('tr');
     if (!raw.trim()) return null;
-    for (const [kw, ulke] of YURTDISI) {
-      if (raw.includes(kw)) return { abroad: ulke, il: 'Yurtdışı (' + ulke + ')', label: konum || ulke };
+    for (const [kw, ulke, lat, lon] of YURTDISI) {
+      if (hasWord(raw, kw)) return { lat, lon, abroad: ulke, il: 'Yurtdışı (' + ulke + ')', ilce: capTR(kw), label: konum || ulke };
     }
     for (const [k, ll] of Object.entries(IST_ILCE)) {
-      if (raw.includes(k)) return { lat: ll[0], lon: ll[1], ist: true, il: 'İstanbul', ilce: capTR(k), label: konum || ('İstanbul / ' + capTR(k)) };
+      if (hasWord(raw, k)) return { lat: ll[0], lon: ll[1], ist: true, il: 'İstanbul', ilce: capTR(k), label: konum || ('İstanbul / ' + capTR(k)) };
     }
     for (const [k, ll] of Object.entries(TR_YER)) {
-      if (raw.includes(k)) return { lat: ll[0], lon: ll[1], ist: ll[2] === 'İstanbul', il: ll[2], ilce: capTR(k), label: konum || ll[2] };
+      if (hasWord(raw, k)) return { lat: ll[0], lon: ll[1], ist: ll[2] === 'İstanbul', il: ll[2], ilce: capTR(k), label: konum || ll[2] };
     }
     return null;
   }
 
-  const TR_POLY = [
-    [[26.15,39.55],[26.35,40.05],[26.70,40.40],[27.30,40.30],[28.00,40.40],[28.80,40.40],[29.30,40.75],[29.10,41.15],[29.65,41.18],[30.50,41.12],[31.30,41.15],[31.80,41.55],[32.70,41.80],[33.90,42.02],[35.15,42.05],[35.60,41.68],[36.45,41.32],[37.10,41.15],[37.85,41.05],[38.75,40.98],[39.75,41.02],[40.65,41.08],[41.55,41.52],[42.70,41.55],[43.45,41.12],[43.75,40.15],[44.78,39.68],[44.35,39.00],[44.50,37.85],[44.78,37.15],[43.50,37.30],[42.40,37.15],[41.10,37.08],[39.80,36.85],[38.40,36.75],[37.20,36.68],[36.60,36.40],[36.15,35.85],[35.95,36.20],[36.15,36.75],[35.60,36.65],[34.70,36.78],[33.80,36.18],[32.85,36.05],[32.10,36.50],[31.20,36.80],[30.65,36.85],[30.40,36.22],[29.60,36.18],[28.95,36.65],[28.15,36.68],[27.45,36.95],[27.55,37.35],[27.15,37.85],[26.35,38.25],[26.65,38.60],[27.05,38.45],[26.75,38.95],[26.60,39.35],[26.15,39.55]],
-    [[26.05,40.65],[26.35,41.25],[26.60,41.80],[27.20,41.98],[28.00,41.95],[28.55,41.45],[29.08,41.22],[29.00,41.00],[28.45,41.02],[27.60,40.98],[27.10,40.60],[26.55,40.35],[26.20,40.08],[26.05,40.65]]
-  ];
-  const VAN_GOLU = [[42.30,38.48],[42.75,38.75],[43.35,38.95],[43.45,38.62],[43.25,38.36],[42.65,38.30],[42.30,38.48]];
-  const TUZ_GOLU = [[33.20,38.95],[33.55,38.80],[33.65,38.48],[33.35,38.42],[33.12,38.72],[33.20,38.95]];
-  const IST_POLY = [
-    [[28.52,41.29],[29.11,41.24],[29.07,41.16],[29.05,41.09],[29.01,41.04],[28.98,41.01],[28.93,40.99],[28.86,40.97],[28.78,40.97],[28.70,40.98],[28.60,40.98],[28.52,41.02],[28.52,41.29]],
-    [[29.14,41.24],[29.58,41.22],[29.58,40.82],[29.32,40.81],[29.27,40.86],[29.21,40.88],[29.15,40.91],[29.10,40.95],[29.03,40.98],[29.01,41.02],[29.05,41.06],[29.09,41.13],[29.14,41.24]]
-  ];
-
-  // Görünüm çerçeveleri: [minLon, maxLon, minLat, maxLat]
-  const VIEWS = {
-    tr:  { ad: 'Türkiye', box: [25.4, 45.2, 35.45, 42.55], polys: TR_POLY, lakes: [VAN_GOLU, TUZ_GOLU], labels: [['İstanbul',41.02,28.98],['Ankara',39.93,32.86],['İzmir',38.42,27.14],['Antalya',36.90,30.71],['Bursa',40.19,29.06],['Adana',37.00,35.32],['Gaziantep',37.07,37.38],['Konya',37.87,32.49],['Samsun',41.29,36.33],['Trabzon',41.00,39.72],['Muğla',37.21,28.36],['Kayseri',38.73,35.48],['Malatya',38.35,38.31],['Van',38.50,43.37],['Diyarbakır',37.91,40.23]] },
-    ist: { ad: 'İstanbul', box: [28.52, 29.56, 40.81, 41.29], polys: IST_POLY, lakes: [], labels: [['Beşiktaş',41.055,29.005],['Şişli',41.068,28.982],['Sarıyer',41.155,29.045],['Başakşehir',41.105,28.795],['Bakırköy',40.982,28.865],['Esenyurt',41.035,28.675],['Ümraniye',41.032,29.115],['Ataşehir / İFM',40.990,29.120],['Kadıköy',40.985,29.035],['Beykoz',41.135,29.105],['Sancaktepe',41.008,29.235],['Maltepe',40.935,29.160],['Kartal',40.892,29.190],['Pendik',40.882,29.260],['Tuzla',40.845,29.310]] },
-    ank: { ad: 'Ankara', box: [32.45, 33.15, 39.72, 40.18], polys: null, lakes: [], labels: [['Çankaya',39.900,32.860],['Oran / Güneypark',39.852,32.842],['İncek',39.825,32.725],['Gölbaşı',39.792,32.807],['Yenimahalle',39.972,32.810],['Etimesgut',39.946,32.675],['Keçiören',39.985,32.866],['Esenboğa',40.128,32.995],['Alacaatlı',39.865,32.688]] },
-    ege: { ad: 'İzmir & Ege', box: [26.05, 29.60, 36.45, 39.85], polys: TR_POLY, lakes: [], labels: [['İzmir',38.423,27.142],['Çeşme',38.324,26.303],['Manisa',38.619,27.428],['Balıkesir',39.648,27.882],['Edremit',39.596,27.024],['Aydın',37.856,27.841],['Denizli',37.776,29.086],['Bodrum',37.034,27.430],['Marmaris',36.855,28.274],['Fethiye',36.651,29.126]] }
+  // Bölge önayarları: [minLon, maxLon, minLat, maxLat]
+  const REGIONS = {
+    tr:  { ad: 'Türkiye',      box: [25.6, 44.8, 35.8, 42.2], bounds: [[35.85, 25.85], [42.15, 44.70]] },
+    ist: { ad: 'İstanbul',     box: [28.45, 29.65, 40.78, 41.32], bounds: [[40.82, 28.56], [41.25, 29.42]] },
+    ank: { ad: 'Ankara',       box: [32.40, 33.20, 39.70, 40.20], bounds: [[39.77, 32.56], [40.14, 33.05]] },
+    ege: { ad: 'İzmir & Ege',  box: [26.05, 29.60, 36.45, 39.85], bounds: [[36.55, 26.20], [39.72, 29.35]] },
+    ant: { ad: 'Akdeniz',      box: [29.40, 36.50, 36.05, 37.35], bounds: [[36.25, 29.65], [37.25, 35.65]] }
   };
 
   function inBox(g, b) { return g && !g.abroad && g.lon >= b[0] && g.lon <= b[1] && g.lat >= b[2] && g.lat <= b[3]; }
-  function mkProj(b, W, H) {
-    return (lon, lat) => [(lon - b[0]) / (b[1] - b[0]) * W, (b[3] - lat) / (b[3] - b[2]) * H];
-  }
-  function pathOf(pts, proj) {
-    return pts.map((p, i) => { const [x, y] = proj(p[0], p[1]); return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }).join(' ') + ' Z';
-  }
 
-  // Yakın noktaları akıllı kümele (cluster): aynı yerde çok pin varsa tek net küme balonu!
-  function buildClusters(items, proj, distPx) {
-    const pts = items.map(it => { const [x, y] = proj(it.geo.lon, it.geo.lat); return { it, x, y }; });
-    const clusters = [];
-    for (const p of pts) {
-      let best = null, bd = distPx;
-      for (const c of clusters) {
-        const d = Math.hypot(c.x - p.x, c.y - p.y);
-        if (d < bd) { bd = d; best = c; }
-      }
-      if (best) {
-        const n = best.items.length;
-        best.x = (best.x * n + p.x) / (n + 1);
-        best.y = (best.y * n + p.y) / (n + 1);
-        best.items.push(p.it);
-        best.deger += (p.it.deger || 0);
+  // Aynı ilçe koordinatına düşen varlıkları yakınlaşınca altın açıyla ayır (üst üste binmesin!)
+  function prepareCoords(pins) {
+    const groups = new Map();
+    for (const p of pins) {
+      if (!p.geo || p.geo.lat == null || p.geo.lon == null) continue;
+      const key = p.geo.lat.toFixed(4) + ',' + p.geo.lon.toFixed(4);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(p);
+    }
+    const golden = 2.399963229728653;
+    for (const arr of groups.values()) {
+      if (arr.length === 1) {
+        arr[0]._lat = arr[0].geo.lat;
+        arr[0]._lon = arr[0].geo.lon;
       } else {
-        clusters.push({ x: p.x, y: p.y, items: [p.it], deger: p.it.deger || 0 });
+        arr.sort((a, b) => (b.deger || 0) - (a.deger || 0));
+        arr.forEach((p, idx) => {
+          if (idx === 0) {
+            p._lat = p.geo.lat;
+            p._lon = p.geo.lon;
+          } else {
+            const rad = 0.0042 * Math.sqrt(idx);
+            const ang = idx * golden;
+            p._lat = p.geo.lat + Math.sin(ang) * rad;
+            p._lon = p.geo.lon + Math.cos(ang) * rad * 1.32;
+          }
+        });
       }
     }
-    return clusters;
+  }
+
+  function kisaPara(v, tl) {
+    if (!v || v <= 0) return '';
+    return tl(v).replace(/\s*TL$/i, '').replace(/\s*\$$/, '$');
+  }
+
+  function hexAlpha(col, a) {
+    if (!col || !col.startsWith('#') || col.length !== 7) return col || '#3b82f6';
+    const r = parseInt(col.slice(1, 3), 16), g = parseInt(col.slice(3, 5), 16), b = parseInt(col.slice(5, 7), 16);
+    return `rgba(${r},${g},${b},${a})`;
   }
 
   function renderMap(container, pins, opts) {
     if (!container) return;
-    const { turR, turA, tl, esc, yz0, onClick, defaultView } = opts;
-    const trPins = pins.filter(p => p.geo && !p.geo.abroad);
-    const istPins = trPins.filter(p => inBox(p.geo, VIEWS.ist.box));
-    const ankPins = trPins.filter(p => inBox(p.geo, VIEWS.ank.box));
-    const egePins = trPins.filter(p => inBox(p.geo, VIEWS.ege.box));
-    const abroadPins = pins.filter(p => p.geo && p.geo.abroad);
-    const unmapped = pins.filter(p => !p.geo);
+    // Önceki Leaflet haritası ve gözlemciyi temizle
+    if (container._gmapCleanup) { try { container._gmapCleanup(); } catch (_) {} container._gmapCleanup = null; }
 
-    if (!trPins.length && !abroadPins.length) {
+    const { turR, turA, tl, esc, yz0, onClick, defaultView } = opts;
+    const mapped = pins.filter(p => p.geo && p.geo.lat != null && p.geo.lon != null);
+    const trPins = mapped.filter(p => !p.geo.abroad);
+    const istPins = trPins.filter(p => inBox(p.geo, REGIONS.ist.box));
+    const ankPins = trPins.filter(p => inBox(p.geo, REGIONS.ank.box));
+    const egePins = trPins.filter(p => inBox(p.geo, REGIONS.ege.box));
+    const antPins = trPins.filter(p => inBox(p.geo, REGIONS.ant.box));
+    const abroadPins = mapped.filter(p => p.geo.abroad);
+    const unmapped = pins.filter(p => !p.geo || p.geo.lat == null);
+
+    if (!mapped.length) {
       container.innerHTML = '<p class="mut sm">Bu portföyde haritalanabilir konum bilgisi bulunamadı.</p>';
       return;
     }
 
+    prepareCoords(mapped);
+
     const istRatio = trPins.length ? istPins.length / trPins.length : 0;
     let mode = defaultView || (istPins.length >= 2 && istRatio >= 0.72 ? 'ist' : 'tr');
     let turFilter = 'tumu';
-    let selCluster = null; // seçili küme / il yan listede açılır
+    let basemap = 'auto'; // 'auto' (Dark/Light tema uyumlu) | 'sat' (Uydu)
+    let selItems = null;
     let selTitle = '';
-    let zoom = 1, panX = 0, panY = 0;
+    let sideQuery = '';
 
-    // Şehir derin bağlantısı (Ctrl+K arama veya harita kısayolundan)
     if (opts.focusCity) {
       const fc = norm(opts.focusCity);
       if (fc.includes('istanbul') && istPins.length) mode = 'ist';
       else if (fc.includes('ankara') && ankPins.length >= 2) mode = 'ank';
       else if (/izmir|mugla|bodrum|marmaris|fethiye|aydin|denizli|manisa|balikesir|cesme/.test(fc) && egePins.length >= 2) mode = 'ege';
-      const esles = pins.filter(p => p.geo && (norm(p.geo.il).includes(fc) || norm(p.geo.ilce || '').includes(fc) || norm(p.konum || '').includes(fc)));
-      if (esles.length) { selCluster = esles; selTitle = opts.focusCity; }
+      else if (/antalya|mersin|adana|belek|kemer|alanya/.test(fc) && antPins.length >= 2) mode = 'ant';
+      const esles = mapped.filter(p => norm(p.geo.il).includes(fc) || norm(p.geo.ilce || '').includes(fc) || norm(p.konum || '').includes(fc));
+      if (esles.length) { selItems = esles; selTitle = opts.focusCity; }
     }
 
-    const turlar = [...new Set(pins.map(p => p.tur || 'diger'))];
+    const turlar = [...new Set(mapped.map(p => p.tur || 'diger'))];
 
-    const clampPan = (W, H) => {
-      const maxX = Math.max(0, (W - W / zoom) / 2), maxY = Math.max(0, (H - H / zoom) / 2);
-      panX = Math.max(-maxX, Math.min(maxX, panX));
-      panY = Math.max(-maxY, Math.min(maxY, panY));
+    // Ana iskeleti kur (Leaflet tuvali bir kez oluşturulur; filtre/arama değişince harita sıfırlanmadan güncellenir!)
+    container.innerHTML = `
+      <div class="gmap-sum" id="gmSum"></div>
+      <div class="gmap-bar">
+        <div class="seg gmap-mod" id="gmMods"></div>
+        <div class="pfil gmap-tf" id="gmTurs" style="margin:0"></div>
+      </div>
+      <div class="gmap-split">
+        <div class="gmap-wrap">
+          <div class="gmap-canvas" id="gmCanvas"></div>
+          <div class="gmap-flt-tr">
+            <div class="gmap-style-seg" id="gmStyle">
+              <button type="button" class="on" data-bs="auto" title="Tema uyumlu sade harita">Harita</button>
+              <button type="button" data-bs="street" title="Detaylı yol ve mahalle haritası">Sokak</button>
+              <button type="button" data-bs="sat" title="Gerçek uydu görüntüsü + yer adları">Uydu</button>
+            </div>
+            <button type="button" class="gmap-ico-btn" id="gmFit" title="Tüm aktif varlıkları ekrana sığdır">⌖</button>
+          </div>
+          <div class="gmap-zctl">
+            <button type="button" id="gmZin" title="Yakınlaştır">+</button>
+            <button type="button" id="gmZout" title="Uzaklaştır">−</button>
+          </div>
+          <div class="gmap-hint-bl" id="gmZoomLbl"></div>
+        </div>
+        <aside class="gmap-side">
+          <div class="gmap-shd" id="gmSideHd"></div>
+          <div class="gmap-ssearch"><input type="search" id="gmSearch" placeholder="İl, ilçe, proje veya hisse ara…" autocomplete="off"></div>
+          <div class="gmap-slist" id="gmSideList"></div>
+        </aside>
+      </div>
+      <div id="gmAbroad"></div>
+      <p class="sm mut" style="margin:8px 0 0">Fare tekerleği ile yakınlaştırın, <b>Uydu</b> görünümüyle gerçek araziyi inceleyin. Kümeye tıklayınca hem yakınlaşır hem sağ listede fotoğraflı varlıklar açılır; tekli noktaya tıklayınca değerleme ve stok kartı açılır.${unmapped.length ? ` (${unmapped.length} kalemde konum belirtilmemiş)` : ''}</p>
+    `;
+
+    const elSum = container.querySelector('#gmSum');
+    const elMods = container.querySelector('#gmMods');
+    const elTurs = container.querySelector('#gmTurs');
+    const elCanvas = container.querySelector('#gmCanvas');
+    const elStyle = container.querySelector('#gmStyle');
+    const elFit = container.querySelector('#gmFit');
+    const elZin = container.querySelector('#gmZin');
+    const elZout = container.querySelector('#gmZout');
+    const elZoomLbl = container.querySelector('#gmZoomLbl');
+    const elSideHd = container.querySelector('#gmSideHd');
+    const elSearch = container.querySelector('#gmSearch');
+    const elSideList = container.querySelector('#gmSideList');
+    const elAbroad = container.querySelector('#gmAbroad');
+
+    // Leaflet yüklü değilse güvenli uyarı
+    if (!global.L) {
+      elCanvas.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--mut);padding:24px;text-align:center">Harita motoru yüklenemedi. Sayfayı yenileyin.</div>';
+      return;
+    }
+
+    const L = global.L;
+    const isDark = () => document.documentElement.getAttribute('data-tema') === 'koyu';
+
+    const map = L.map(elCanvas, {
+      zoomControl: false,
+      attributionControl: true,
+      preferCanvas: false,
+      minZoom: 3,
+      maxZoom: 18,
+      zoomSnap: 0.5,
+      wheelPxPerZoomLevel: 90
+    });
+    map.attributionControl.setPrefix('');
+
+    const TILES = {
+      darkBase: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 16, attribution: '© Esri · HERE · Garmin · OSM'
+      }),
+      darkRef: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 16, pane: 'overlayPane', opacity: 0.92
+      }),
+      lightBase: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 16, attribution: '© Esri · HERE · Garmin · OSM'
+      }),
+      lightRef: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 16, pane: 'overlayPane', opacity: 0.92
+      }),
+      street: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 17, attribution: '© Esri · World Street Map'
+      }),
+      satImg: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 17, attribution: '© Esri · World Imagery'
+      }),
+      satLbl: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18, maxNativeZoom: 16, pane: 'overlayPane', opacity: 0.95
+      })
     };
 
-    const draw = () => {
-      const filt = p => turFilter === 'tumu' || (p.tur || 'diger') === turFilter;
-      const activeAll = pins.filter(p => p.geo && filt(p));
-      const activeTR = trPins.filter(filt);
-      const activeIST = istPins.filter(filt);
-      const activeANK = ankPins.filter(filt);
-      const activeEGE = egePins.filter(filt);
-      const activeAbroad = abroadPins.filter(filt);
-
-      const vw = VIEWS[mode] || VIEWS.tr;
-      const list = mode === 'ist' ? activeIST : mode === 'ank' ? activeANK : mode === 'ege' ? activeEGE : activeTR;
-      const W = 760, H = 400;
-      const proj = mkProj(vw.box, W, H);
-      clampPan(W, H);
-
-      // Bölge/İl özet tablosu (değer + adet)
-      const ilMap = {};
-      let totVal = 0;
-      for (const p of activeAll) {
-        const k = mode === 'ist' ? (p.geo.ilce || 'İstanbul') : (p.geo.il || 'Diğer');
-        if (!ilMap[k]) ilMap[k] = { ad: k, items: [], deger: 0 };
-        ilMap[k].items.push(p);
-        ilMap[k].deger += (p.deger || 0);
-        totVal += (p.deger || 0);
+    let activeTileLayers = [];
+    const applyBasemap = () => {
+      activeTileLayers.forEach(ly => map.removeLayer(ly));
+      activeTileLayers = [];
+      if (basemap === 'sat') {
+        activeTileLayers = [TILES.satImg().addTo(map), TILES.satLbl().addTo(map)];
+      } else if (basemap === 'street') {
+        activeTileLayers = [TILES.street().addTo(map)];
+      } else {
+        activeTileLayers = isDark()
+          ? [TILES.darkBase().addTo(map), TILES.darkRef().addTo(map)]
+          : [TILES.lightBase().addTo(map), TILES.lightRef().addTo(map)];
       }
-      const ilList = Object.values(ilMap).sort((a, b) => (b.deger - a.deger) || (b.items.length - a.items.length));
-      const top3 = ilList.slice(0, 3);
+      elStyle.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.bs === basemap));
+    };
+    applyBasemap();
 
-      // Kümeleme yarıçapı (çok pinli haritalarda daha düzenli)
-      const cDist = list.length > 80 ? 22 / zoom : list.length > 25 ? 16 / zoom : 11 / zoom;
-      const clusters = buildClusters(list, proj, cDist);
-      const maxVal = Math.max(1, ...clusters.map(c => c.deger || 0));
+    // Tema (Koyu / Açık) değişince harita katmanını da anında senkronize et
+    const themeObs = new MutationObserver(() => { if (basemap === 'auto') applyBasemap(); });
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
-      const vbW = W / zoom, vbH = H / zoom;
-      const vbX = (W - vbW) / 2 + panX, vbY = (H - vbH) / 2 + panY;
+    const markerLayer = L.layerGroup().addTo(map);
+    const pinMarkerMap = new Map(); // pin -> leaflet marker (yan panelden odaklamak için)
 
-      const svg = `<svg viewBox="${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}" class="gmap-svg${zoom > 1 ? ' pan-on' : ''}" role="img" aria-label="Portföy haritası">
-        <rect x="-100" y="-100" width="${W + 200}" height="${H + 200}" class="${vw.polys ? 'gmap-sea' : 'gmap-land'}"/>
-        ${vw.polys ? vw.polys.map(pl => `<path d="${pathOf(pl, proj)}" class="gmap-land"/>`).join('') : ''}
-        ${vw.lakes.map(lk => `<path d="${pathOf(lk, proj)}" class="gmap-lake"/>`).join('')}
-        ${mode === 'ist' ? `<text x="${W * 0.49}" y="${H * 0.45}" class="gmap-water-lbl" transform="rotate(-62 ${W * 0.49} ${H * 0.45})">İSTANBUL BOĞAZI</text><text x="${W * 0.35}" y="${H * 0.89}" class="gmap-water-lbl">MARMARA DENİZİ</text>` : ''}
-        ${clusters.map((c, idx) => {
-          const n = c.items.length;
-          const r = (n > 1 ? Math.min(18, 9 + Math.log2(n) * 3.1) : (c.deger > 0 ? Math.max(5.5, Math.min(13.5, 5.5 + Math.sqrt(c.deger / maxVal) * 8)) : 6.2)) / Math.sqrt(zoom);
-          // Kümede baskın türün rengi
-          const tc = {}; for (const it of c.items) { const t = it.tur || 'diger'; tc[t] = (tc[t] || 0) + (it.deger || 1); }
-          const domTur = Object.entries(tc).sort((a, b) => b[1] - a[1])[0]?.[0] || 'diger';
-          const fill = turR(domTur);
-          return `<g class="gmap-cl" data-cidx="${idx}">
-            <circle class="gmap-pin" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}"/>
-            ${n > 1 ? `<text x="${c.x.toFixed(1)}" y="${(c.y + 3.5 / Math.sqrt(zoom)).toFixed(1)}" text-anchor="middle" class="gmap-cnt" style="font-size:${(10 / Math.sqrt(zoom)).toFixed(1)}px">${n}</text>` : ''}
-          </g>`;
-        }).join('')}
-        ${vw.labels.map(([ad, la, lo]) => {
-          const [x, y] = proj(lo, la);
-          return `<g class="gmap-lbl"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.7 / Math.sqrt(zoom)).toFixed(1)}"/><text x="${(x + 4 / Math.sqrt(zoom)).toFixed(1)}" y="${(y + 3 / Math.sqrt(zoom)).toFixed(1)}" style="font-size:${(9.8 / Math.sqrt(zoom)).toFixed(1)}px">${esc(ad)}</text></g>`;
-        }).join('')}
-      </svg>`;
+    const getFiltered = () => {
+      const filt = p => turFilter === 'tumu' || (p.tur || 'diger') === turFilter;
+      return {
+        all: mapped.filter(filt),
+        tr: trPins.filter(filt),
+        ist: istPins.filter(filt),
+        ank: ankPins.filter(filt),
+        ege: egePins.filter(filt),
+        ant: antPins.filter(filt),
+        abroad: abroadPins.filter(filt)
+      };
+    };
 
-      // Yan panel içeriği: seçili küme/il varsa varlık listesi, yoksa bölge özeti
-      const selTot = selCluster ? selCluster.reduce((a, x) => a + (x.deger || 0), 0) : 0;
-      const sideHtml = selCluster ? `
-        <div class="gmap-shd">
-          <div style="min-width:0"><b>${esc(selTitle)} · ${selCluster.length} varlık</b>${selTot > 0 ? `<div class="mut" style="font-size:11px;font-weight:400">toplam ${tl(selTot)}</div>` : ''}</div>
-          <button type="button" class="mini" id="gmBack" style="flex:0 0 auto">← Bölgeler</button>
-        </div>
-        <div class="gmap-slist">
-          ${selCluster.slice().sort((a, b) => (b.deger || 0) - (a.deger || 0)).slice(0, 60).map((it, idx) => `
-            <button type="button" class="gmap-sitem" data-sidx="${idx}">
-              ${it.img ? `<img class="gmap-sthumb" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="gmap-sdot" style="background:${turR(it.tur || 'diger')}"></span>`}
-              <div class="gmap-stxt">
-                <b>${it.kod ? `<span class="gmap-skod">${esc(it.kod)}</span> ` : ''}${esc(it.ad)}</b>
-                <small>${esc(it.konum || it.geo.label)} · ${esc(turA(it.tur || 'diger'))}${it.deger > 0 ? ' · ' + tl(it.deger) : ''}</small>
-              </div>
-            </button>`).join('')}
-        </div>` : `
-        <div class="gmap-shd">
-          <b>${mode === 'ist' ? 'İstanbul ilçeleri' : 'İllere göre dağılım'} (${ilList.length})</b>
-          <span class="mut sm">Tıkla: listele</span>
-        </div>
-        <div class="gmap-slist">
-          ${ilList.slice(0, 30).map((il, idx) => `
-            <button type="button" class="gmap-sitem" data-ilidx="${idx}">
-              <div class="gmap-stxt">
-                <b>${esc(il.ad)}</b>
-                <small>${il.items.length} varlık / proje${il.deger > 0 ? ' · ' + tl(il.deger) : ''}${totVal > 0 && il.deger > 0 && yz0 ? ' (' + yz0(il.deger / totVal) + ')' : ''}</small>
-              </div>
-              <span class="mut">›</span>
-            </button>`).join('')}
-        </div>`;
+    const fitPins = (arr, maxZ, animate) => {
+      if (!arr || !arr.length) return;
+      if (arr.length === 1) {
+        map.setView([arr[0]._lat, arr[0]._lon], Math.min(maxZ || 13, 13), { animate: !!animate, duration: 0.65 });
+        return;
+      }
+      const b = L.latLngBounds(arr.map(p => [p._lat, p._lon]));
+      if (!b.isValid()) return;
+      if (b.getNorthEast().distanceTo(b.getSouthWest()) < 400) {
+        map.setView(b.getCenter(), Math.min(maxZ || 13, 13), { animate: !!animate, duration: 0.65 });
+      } else {
+        const optsFit = { padding: [36, 36], maxZoom: maxZ || 13, animate: !!animate, duration: 0.65 };
+        animate ? map.flyToBounds(b, optsFit) : map.fitBounds(b, optsFit);
+      }
+    };
 
-      const sumBar = totVal > 0 && top3.length ? `<div class="gmap-sum">
-        <span><b>${activeAll.length}</b> konum · toplam <b>${tl(totVal)}</b></span>
-        <span class="mut">En yoğun: ${top3.map(x => `${esc(x.ad)} <b>${yz0 ? yz0(x.deger / totVal) : x.items.length}</b>`).join(' · ')}</span>
-      </div>` : '';
+    const flyToMode = (m, animate) => {
+      const f = getFiltered();
+      if (m === 'abroad' && f.abroad.length) { fitPins(f.abroad, 6, animate); return; }
+      if (m === 'ist') { animate ? map.flyToBounds(REGIONS.ist.bounds, { padding: [20, 20], duration: 0.65 }) : map.fitBounds(REGIONS.ist.bounds, { padding: [20, 20] }); return; }
+      if (m === 'ank') { animate ? map.flyToBounds(REGIONS.ank.bounds, { padding: [24, 24], duration: 0.65 }) : map.fitBounds(REGIONS.ank.bounds, { padding: [24, 24] }); return; }
+      if (m === 'ege') { animate ? map.flyToBounds(REGIONS.ege.bounds, { padding: [20, 20], duration: 0.65 }) : map.fitBounds(REGIONS.ege.bounds, { padding: [20, 20] }); return; }
+      if (m === 'ant') { animate ? map.flyToBounds(REGIONS.ant.bounds, { padding: [20, 20], duration: 0.65 }) : map.fitBounds(REGIONS.ant.bounds, { padding: [20, 20] }); return; }
+      // Türkiye görünümü: eğer tek şirket seçili ve az il varsa yine Türkiye çerçevesini dengeli göster
+      animate ? map.flyToBounds(REGIONS.tr.bounds, { padding: [18, 18], duration: 0.65 }) : map.fitBounds(REGIONS.tr.bounds, { padding: [18, 18] });
+    };
 
-      container.innerHTML = `
-        ${sumBar}
-        <div class="gmap-bar">
-          <div class="seg gmap-mod">
-            <button type="button" class="${mode === 'tr' ? 'on' : ''}" data-gm="tr">Türkiye (${activeTR.length})</button>
-            ${istPins.length ? `<button type="button" class="${mode === 'ist' ? 'on' : ''}" data-gm="ist">İstanbul (${activeIST.length})</button>` : ''}
-            ${ankPins.length >= 2 ? `<button type="button" class="${mode === 'ank' ? 'on' : ''}" data-gm="ank">Ankara (${activeANK.length})</button>` : ''}
-            ${egePins.length >= 2 ? `<button type="button" class="${mode === 'ege' ? 'on' : ''}" data-gm="ege">İzmir & Ege (${activeEGE.length})</button>` : ''}
+    const makeSingleTip = p => `
+      <div class="gmap-pop">
+        ${p.img ? `<img class="gmap-pop-img" src="${esc(p.img)}" alt="" onerror="this.remove()">` : ''}
+        <div class="gmap-pop-body">
+          <div class="gmap-pop-top">
+            ${p.kod ? `<span class="gmap-skod">${esc(p.kod)}</span>` : ''}
+            <span class="gmap-pop-tur"><i style="background:${turR(p.tur || 'diger')}"></i>${esc(turA(p.tur || 'diger'))}</span>
           </div>
-          ${turlar.length > 1 ? `<div class="pfil gmap-tf" style="margin:0"><button type="button" class="${turFilter === 'tumu' ? 'on' : ''}" data-gt="tumu">Tümü</button>${turlar.map(t => `<button type="button" class="${turFilter === t ? 'on' : ''}" data-gt="${t}"><i class="dot" style="background:${turR(t)};margin-right:4px"></i>${esc(turA(t))}</button>`).join('')}</div>` : ''}
+          <b>${esc(p.ad)}</b>
+          <div class="gmap-pop-loc">${esc(p.konum || p.geo.label)}</div>
+          ${p.deger > 0 || p.alt ? `<div class="gmap-pop-val">${p.deger > 0 ? `<b>${tl(p.deger)}</b>` : ''}${p.alt ? `<span>${esc(p.alt)}</span>` : ''}</div>` : ''}
+          <div class="gmap-pop-cta">Detay ve fotoğraf için tıkla →</div>
         </div>
-        <div class="gmap-split">
-          <div class="gmap-wrap">
-            ${svg}
-            <div class="gmap-zctl">
-              <button type="button" id="gmZin" title="Yakınlaştır">+</button>
-              <button type="button" id="gmZout" title="Uzaklaştır">−</button>
-              ${zoom > 1 ? '<button type="button" id="gmZrst" title="Sıfırla">⟲</button>' : ''}
-            </div>
-            <div class="tip gmap-tip"></div>
-          </div>
-          <aside class="gmap-side">${sideHtml}</aside>
-        </div>
-        ${activeAbroad.length ? `<div class="gmap-abroad"><span class="mut sm"><b>Yurtdışı varlıklar (${activeAbroad.length}):</b></span> ${activeAbroad.map((p, i) => `<button type="button" class="mini gmap-ab" data-ab="${i}"><i class="dot" style="background:${turR(p.tur || 'diger')};margin-right:4px"></i>${esc(p.kod ? p.kod + ' · ' : '')}${esc(p.ad.slice(0, 34))} (${esc(p.geo.abroad)})${p.deger > 0 ? ' · ' + tl(p.deger) : ''}</button>`).join(' ')}</div>` : ''}
-        <p class="sm mut" style="margin:8px 0 0">Fare tekerleği veya +/− ile yakınlaştırıp sürükleyerek gezebilirsiniz. Sayı içeren dairelere tıklayınca sağdaki listede tüm varlıklar açılır; tekli noktalar doğrudan fotoğraf ve stok kartını açar.${unmapped.length ? ` (${unmapped.length} kalemde konum belirtilmemiş)` : ''}</p>`;
+      </div>`;
 
-      const tip = container.querySelector('.gmap-tip');
-      const wrap = container.querySelector('.gmap-wrap');
-      const svgEl = container.querySelector('.gmap-svg');
-      // Fare tekerleği ile yakınlaştırma + yakınlaştırılmışken sürükle-kaydır (pan)
-      let dragged = false;
-      if (wrap && svgEl) {
-        wrap.onwheel = e => {
-          e.preventDefault();
-          const factor = e.deltaY < 0 ? 1.25 : 0.8;
-          const next = Math.max(1, Math.min(4, +(zoom * factor).toFixed(2)));
-          if (next === zoom) return;
-          if (next === 1) { panX = 0; panY = 0; }
-          zoom = next;
-          draw();
-        };
-        if (zoom > 1) {
-          let sx = 0, sy = 0, ox = 0, oy = 0, down = false;
-          svgEl.onpointerdown = e => {
-            if (e.button !== 0) return;
-            down = true; dragged = false; sx = e.clientX; sy = e.clientY; ox = panX; oy = panY;
-            svgEl.setPointerCapture?.(e.pointerId);
-          };
-          svgEl.onpointermove = e => {
-            if (!down) return;
-            const dx = e.clientX - sx, dy = e.clientY - sy;
-            if (Math.hypot(dx, dy) > 4) dragged = true;
-            if (!dragged) return;
-            const r = svgEl.getBoundingClientRect();
-            panX = ox - dx * (vbW / Math.max(1, r.width));
-            panY = oy - dy * (vbH / Math.max(1, r.height));
-            clampPan(W, H);
-            const nvx = (W - vbW) / 2 + panX, nvy = (H - vbH) / 2 + panY;
-            svgEl.setAttribute('viewBox', `${nvx.toFixed(1)} ${nvy.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
-          };
-          svgEl.onpointerup = () => { down = false; };
-          svgEl.onpointercancel = () => { down = false; };
+    const makeClusterTip = (c, lbl) => {
+      const top = c.items.slice().sort((a, b) => (b.deger || 0) - (a.deger || 0)).slice(0, 4);
+      return `<div class="gmap-pop gmap-pop-cl">
+        <div class="gmap-pop-body">
+          <b>${esc(lbl)} · ${c.items.length} varlık</b>
+          ${c.deger > 0 ? `<div class="gmap-pop-val"><b>Toplam ${tl(c.deger)}</b></div>` : ''}
+          <div class="gmap-pop-list">${top.map(x => `<div>${x.kod ? `<span class="gmap-skod">${esc(x.kod)}</span> ` : ''}${esc(x.ad.slice(0, 30))}${x.deger > 0 ? ` <em>${kisaPara(x.deger, tl)}</em>` : ''}</div>`).join('')}</div>
+          ${c.items.length > 4 ? `<div class="gmap-pop-loc">+${c.items.length - 4} diğer varlık</div>` : ''}
+          <div class="gmap-pop-cta">Yakınlaşmak & listelemek için tıkla →</div>
+        </div>
+      </div>`;
+    };
+
+    const drawMarkers = () => {
+      markerLayer.clearLayers();
+      pinMarkerMap.clear();
+      const f = getFiltered();
+      const active = f.all;
+      if (!active.length) return;
+
+      const z = map.getZoom();
+      elZoomLbl.textContent = z >= 12 ? 'İlçe / Sokak düzeyi' : z >= 9 ? 'Şehir düzeyi' : 'Ülke / Bölge düzeyi';
+
+      // Piksel bazlı akıllı kümeleme: yakınlaşınca (z >= 13) her pin tek tek açılır!
+      const distPx = z >= 13 ? 0 : z >= 11 ? 28 : z >= 9 ? 38 : z >= 7 ? 52 : 66;
+      const clusters = [];
+      if (distPx === 0) {
+        for (const p of active) clusters.push({ lat: p._lat, lon: p._lon, items: [p], deger: p.deger || 0 });
+      } else {
+        for (const p of active) {
+          const pt = map.latLngToContainerPoint([p._lat, p._lon]);
+          let best = null, bd = distPx;
+          for (const c of clusters) {
+            const d = Math.hypot(c.px - pt.x, c.py - pt.y);
+            if (d < bd) { bd = d; best = c; }
+          }
+          if (best) {
+            const n = best.items.length;
+            best.px = (best.px * n + pt.x) / (n + 1);
+            best.py = (best.py * n + pt.y) / (n + 1);
+            best.lat = (best.lat * n + p._lat) / (n + 1);
+            best.lon = (best.lon * n + p._lon) / (n + 1);
+            best.items.push(p);
+            best.deger += (p.deger || 0);
+          } else {
+            clusters.push({ px: pt.x, py: pt.y, lat: p._lat, lon: p._lon, items: [p], deger: p.deger || 0 });
+          }
         }
       }
-      container.querySelectorAll('.gmap-cl').forEach(el => {
-        const c = clusters[+el.dataset.cidx];
-        el.onmouseenter = () => {
-          if (c.items.length === 1) {
-            const p = c.items[0];
-            tip.innerHTML = `${p.kod ? `<span class="tag" style="font-size:11px;margin-right:4px">${esc(p.kod)}</span>` : ''}<b>${esc(p.ad)}</b><br><span class="mut">${esc(p.konum || p.geo.label)} · ${esc(turA(p.tur || 'diger'))}</span>${p.deger > 0 ? `<br>Değer: <b>${tl(p.deger)}</b>` : ''}${p.alt ? `<br>${esc(p.alt)}` : ''}<br><span class="mut">Ayrıntı için tıkla</span>`;
-          } else {
-            const top = c.items.slice().sort((a, b) => (b.deger || 0) - (a.deger || 0)).slice(0, 4);
-            tip.innerHTML = `<b>${esc(c.items[0].geo.ilce || c.items[0].geo.il)} (${c.items.length} varlık)</b>${c.deger > 0 ? ` · <b>${tl(c.deger)}</b>` : ''}<br>${top.map(x => `<span class="mut">${x.kod ? x.kod + ' · ' : ''}${esc(x.ad.slice(0, 32))}</span>`).join('<br>')}${c.items.length > 4 ? `<br><span class="mut">+${c.items.length - 4} diğer · listelemek için tıkla</span>` : '<br><span class="mut">Listelemek için tıkla</span>'}`;
+
+      const maxVal = Math.max(1, ...clusters.map(c => c.deger || 0));
+
+      for (const c of clusters) {
+        const n = c.items.length;
+        const tc = {};
+        for (const it of c.items) { const t = it.tur || 'diger'; tc[t] = (tc[t] || 0) + (it.deger || 1); }
+        const domTur = Object.entries(tc).sort((a, b) => b[1] - a[1])[0]?.[0] || 'diger';
+        const col = turR(domTur);
+
+        if (n === 1) {
+          const p = c.items[0];
+          const sz = p.deger > 0 ? Math.round(Math.max(14, Math.min(24, 14 + Math.sqrt(p.deger / maxVal) * 10))) : 15;
+          const icon = L.divIcon({
+            className: 'gmap-mwrap',
+            html: `<div class="gmap-dot" style="width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 0 4px ${hexAlpha(col, 0.28)},0 2px 10px rgba(0,0,0,.45)"></div>`,
+            iconSize: [sz, sz],
+            iconAnchor: [sz / 2, sz / 2]
+          });
+          const m = L.marker([p._lat, p._lon], { icon, riseOnHover: true }).addTo(markerLayer);
+          m.bindTooltip(makeSingleTip(p), { direction: 'top', offset: [0, -sz / 2 - 4], opacity: 1, className: 'gmap-ltip' });
+          m.on('click', () => { if (onClick) onClick(p); });
+          pinMarkerMap.set(p, m);
+        } else {
+          // Baskın il / ilçe etiketi
+          const lc = {};
+          for (const it of c.items) {
+            const k = z >= 9 ? (it.geo.ilce || it.geo.il) : it.geo.il;
+            lc[k] = (lc[k] || 0) + 1;
           }
-          tip.style.opacity = 1;
-        };
-        el.onmousemove = e => {
-          const r = wrap.getBoundingClientRect();
-          let x = e.clientX - r.left + 12, y = e.clientY - r.top - 14;
-          if (x + 250 > r.width) x = e.clientX - r.left - 250;
-          if (y < 4) y = 8;
-          tip.style.left = x + 'px';
-          tip.style.top = y + 'px';
-        };
-        el.onmouseleave = () => { tip.style.opacity = 0; };
-        el.onclick = () => {
-          if (dragged) { dragged = false; return; }
-          if (c.items.length === 1) { if (onClick) onClick(c.items[0]); }
-          else { selCluster = c.items; selTitle = c.items[0].geo.ilce || c.items[0].geo.il || 'Seçili bölge'; draw(); }
-        };
-      });
-      container.querySelectorAll('[data-ilidx]').forEach(b => {
-        b.onclick = () => { const il = ilList[+b.dataset.ilidx]; if (il) { selCluster = il.items; selTitle = il.ad; draw(); } };
-      });
-      container.querySelectorAll('[data-sidx]').forEach(b => {
-        b.onclick = () => {
-          const sorted = selCluster.slice().sort((a, b) => (b.deger || 0) - (a.deger || 0));
-          const it = sorted[+b.dataset.sidx];
-          if (it && onClick) onClick(it);
-        };
-      });
-      const bk = container.querySelector('#gmBack'); if (bk) bk.onclick = () => { selCluster = null; draw(); };
-      const zi = container.querySelector('#gmZin'); if (zi) zi.onclick = () => { zoom = Math.min(4, +(zoom * 1.4).toFixed(2)); draw(); };
-      const zo = container.querySelector('#gmZout'); if (zo) zo.onclick = () => { zoom = Math.max(1, +(zoom / 1.4).toFixed(2)); if (zoom === 1) { panX = 0; panY = 0; } draw(); };
-      const zr = container.querySelector('#gmZrst'); if (zr) zr.onclick = () => { zoom = 1; panX = 0; panY = 0; draw(); };
-      container.querySelectorAll('.gmap-ab').forEach(b => { b.onclick = () => { const p = activeAbroad[+b.dataset.ab]; if (p && onClick) onClick(p); }; });
-      container.querySelectorAll('[data-gm]').forEach(b => { b.onclick = () => { mode = b.dataset.gm; zoom = 1; panX = 0; panY = 0; selCluster = null; draw(); }; });
-      container.querySelectorAll('[data-gt]').forEach(b => { b.onclick = () => { turFilter = b.dataset.gt; selCluster = null; draw(); }; });
+          const lbl = Object.entries(lc).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Bölge';
+          const sz = Math.round(Math.min(44, Math.max(28, 24 + Math.log2(n) * 3.8)));
+          const valBadge = c.deger >= 1e7 && z <= 8 ? `<span class="gmap-csub">${esc(kisaPara(c.deger, tl))}</span>` : '';
+          const icon = L.divIcon({
+            className: 'gmap-mwrap',
+            html: `<div class="gmap-orb" style="width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 0 6px ${hexAlpha(col, 0.25)},0 4px 16px rgba(0,0,0,.45)"><b>${n}</b></div>${valBadge}`,
+            iconSize: [sz, sz],
+            iconAnchor: [sz / 2, sz / 2]
+          });
+          const m = L.marker([c.lat, c.lon], { icon, riseOnHover: true }).addTo(markerLayer);
+          m.bindTooltip(makeClusterTip(c, lbl), { direction: 'top', offset: [0, -sz / 2 - 4], opacity: 1, className: 'gmap-ltip' });
+          m.on('click', () => {
+            selItems = c.items;
+            selTitle = lbl;
+            renderSide();
+            // Eğer noktalar yayılmışsa veya yeterince yakın değilse pürüzsüzce yakınlaş!
+            const b = L.latLngBounds(c.items.map(x => [x._lat, x._lon]));
+            if (map.getZoom() < 12) {
+              if (b.getNorthEast().distanceTo(b.getSouthWest()) > 600) {
+                map.flyToBounds(b, { padding: [55, 55], maxZoom: 13.5, duration: 0.65 });
+              } else {
+                map.flyTo([c.lat, c.lon], Math.min(13.5, Math.max(map.getZoom() + 2.5, 11.5)), { duration: 0.6 });
+              }
+            }
+          });
+        }
+      }
     };
-    draw();
+
+    const renderSide = () => {
+      const f = getFiltered();
+      const active = f.all;
+      const q = norm(sideQuery.trim());
+
+      // Arama yazıldıysa doğrudan tüm eşleşen varlıkları fotoğraflı listele
+      if (q) {
+        const matches = active.filter(p =>
+          norm(p.ad).includes(q) || norm(p.kod || '').includes(q) ||
+          norm(p.geo.il).includes(q) || norm(p.geo.ilce || '').includes(q) ||
+          norm(p.konum || '').includes(q) || norm(turA(p.tur || 'diger')).includes(q)
+        ).sort((a, b) => (b.deger || 0) - (a.deger || 0));
+        elSideHd.innerHTML = `<b>Arama: "${esc(sideQuery.trim())}" (${matches.length})</b><button type="button" class="mini" id="gmClrQ">Temizle</button>`;
+        const clr = elSideHd.querySelector('#gmClrQ');
+        if (clr) clr.onclick = () => { sideQuery = ''; elSearch.value = ''; renderSide(); };
+        renderAssetList(matches);
+        return;
+      }
+
+      if (selItems) {
+        const filtSet = new Set(active);
+        const list = selItems.filter(x => filtSet.has(x)).sort((a, b) => (b.deger || 0) - (a.deger || 0));
+        const tot = list.reduce((a, x) => a + (x.deger || 0), 0);
+        elSideHd.innerHTML = `<div style="min-width:0"><b>${esc(selTitle)} · ${list.length} varlık</b>${tot > 0 ? `<div class="mut" style="font-size:11px;font-weight:400">toplam ${tl(tot)}</div>` : ''}</div><button type="button" class="mini" id="gmBack" style="flex:0 0 auto">← Bölgeler</button>`;
+        elSideHd.querySelector('#gmBack').onclick = () => { selItems = null; renderSide(); };
+        renderAssetList(list);
+        return;
+      }
+
+      // Varsayılan görünüm: İllere (veya İstanbul modunda ilçelere) göre pay çubuklu dağılım
+      const byIl = {};
+      let totVal = 0;
+      const inIstView = mode === 'ist' || map.getZoom() >= 10 && map.getBounds().intersects(REGIONS.ist.bounds) && active.filter(p => p.geo.ist).length >= active.length * 0.6;
+      for (const p of active) {
+        const k = inIstView && p.geo.ist ? (p.geo.ilce || 'İstanbul') : (p.geo.il || 'Diğer');
+        if (!byIl[k]) byIl[k] = { ad: k, items: [], deger: 0, tc: {} };
+        byIl[k].items.push(p);
+        byIl[k].deger += (p.deger || 0);
+        const t = p.tur || 'diger';
+        byIl[k].tc[t] = (byIl[k].tc[t] || 0) + (p.deger || 1);
+        totVal += (p.deger || 0);
+      }
+      const ilList = Object.values(byIl).sort((a, b) => (b.deger - a.deger) || (b.items.length - a.items.length));
+      const maxDeger = Math.max(1, ...ilList.map(x => x.deger || x.items.length));
+
+      elSideHd.innerHTML = `<b>${inIstView ? 'İstanbul ilçeleri' : 'İllere göre dağılım'} (${ilList.length})</b><span class="mut sm">Tıkla: odaklan</span>`;
+      elSideList.innerHTML = ilList.slice(0, 40).map((il, idx) => {
+        const domTur = Object.entries(il.tc).sort((a, b) => b[1] - a[1])[0]?.[0] || 'diger';
+        const col = turR(domTur);
+        const pay = totVal > 0 && il.deger > 0 ? il.deger / totVal : (active.length ? il.items.length / active.length : 0);
+        const barW = Math.max(4, Math.round(((il.deger > 0 ? il.deger : il.items.length) / maxDeger) * 100));
+        return `<button type="button" class="gmap-sitem gmap-ilitem" data-ilidx="${idx}">
+          <span class="gmap-sdot" style="background:${col};box-shadow:0 0 0 3px ${hexAlpha(col, 0.22)}"></span>
+          <div class="gmap-stxt">
+            <div class="gmap-ilrow"><b>${esc(il.ad)}</b><span class="gmap-ilpct">${yz0 ? yz0(pay) : il.items.length}</span></div>
+            <small>${il.items.length} varlık / proje${il.deger > 0 ? ' · ' + tl(il.deger) : ''}</small>
+            <div class="gmap-barw"><i style="width:${barW}%;background:${col}"></i></div>
+          </div>
+        </button>`;
+      }).join('');
+
+      elSideList.querySelectorAll('[data-ilidx]').forEach(b => {
+        b.onclick = () => {
+          const il = ilList[+b.dataset.ilidx];
+          if (!il) return;
+          selItems = il.items;
+          selTitle = il.ad;
+          renderSide();
+          fitPins(il.items, 12.5, true);
+        };
+      });
+    };
+
+    const renderAssetList = (list) => {
+      if (!list.length) {
+        elSideList.innerHTML = '<div class="mut sm" style="padding:18px 10px;text-align:center">Eşleşen varlık bulunamadı.</div>';
+        return;
+      }
+      elSideList.innerHTML = list.slice(0, 80).map((it, idx) => `
+        <div class="gmap-acard" data-sidx="${idx}">
+          <button type="button" class="gmap-acard-main">
+            ${it.img ? `<img class="gmap-sthumb" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="gmap-sdot" style="background:${turR(it.tur || 'diger')}"></span>`}
+            <div class="gmap-stxt">
+              <b>${it.kod ? `<span class="gmap-skod">${esc(it.kod)}</span> ` : ''}${esc(it.ad)}</b>
+              <small>${esc(it.konum || it.geo.label)} · ${esc(turA(it.tur || 'diger'))}</small>
+              ${it.deger > 0 || it.alt ? `<div class="gmap-aval">${it.deger > 0 ? `<b>${tl(it.deger)}</b>` : ''}${it.alt ? `<span>${esc(it.alt)}</span>` : ''}</div>` : ''}
+            </div>
+          </button>
+          <button type="button" class="gmap-afly" title="Haritada göster" aria-label="Haritada göster">⌖</button>
+        </div>`).join('');
+
+      elSideList.querySelectorAll('.gmap-acard').forEach(row => {
+        const it = list[+row.dataset.sidx];
+        row.querySelector('.gmap-acard-main').onclick = () => { if (it && onClick) onClick(it); };
+        row.querySelector('.gmap-afly').onclick = e => {
+          e.stopPropagation();
+          if (!it) return;
+          map.flyTo([it._lat, it._lon], 14, { duration: 0.65 });
+          map.once('moveend', () => {
+            const mk = pinMarkerMap.get(it);
+            if (mk) mk.openTooltip();
+          });
+        };
+      });
+    };
+
+    const renderChrome = () => {
+      const f = getFiltered();
+      const ilMap = {};
+      let totVal = 0;
+      for (const p of f.all) {
+        const k = p.geo.il || 'Diğer';
+        if (!ilMap[k]) ilMap[k] = { ad: k, deger: 0, n: 0 };
+        ilMap[k].deger += (p.deger || 0);
+        ilMap[k].n++;
+        totVal += (p.deger || 0);
+      }
+      const top3 = Object.values(ilMap).sort((a, b) => (b.deger - a.deger) || (b.n - a.n)).slice(0, 3);
+      if (totVal > 0 && top3.length) {
+        elSum.style.display = '';
+        elSum.innerHTML = `<span><b>${f.all.length}</b> haritalı varlık · toplam <b>${tl(totVal)}</b></span><span class="mut">En yoğun: ${top3.map(x => `${esc(x.ad)} <b>${yz0 ? yz0(x.deger / totVal) : x.n}</b>`).join(' · ')}</span>`;
+      } else {
+        elSum.style.display = 'none';
+      }
+
+      const modBtns = [
+        ['tr', `Türkiye (${f.tr.length})`],
+        istPins.length ? ['ist', `İstanbul (${f.ist.length})`] : null,
+        ankPins.length >= 2 ? ['ank', `Ankara (${f.ank.length})`] : null,
+        egePins.length >= 2 ? ['ege', `İzmir & Ege (${f.ege.length})`] : null,
+        antPins.length >= 2 ? ['ant', `Akdeniz (${f.ant.length})`] : null,
+        abroadPins.length ? ['abroad', `Yurtdışı (${f.abroad.length})`] : null
+      ].filter(Boolean);
+      elMods.innerHTML = modBtns.map(([k, ad]) => `<button type="button" class="${mode === k ? 'on' : ''}" data-gm="${k}">${ad}</button>`).join('');
+      elMods.querySelectorAll('[data-gm]').forEach(b => {
+        b.onclick = () => {
+          mode = b.dataset.gm;
+          selItems = null;
+          renderChrome();
+          flyToMode(mode, true);
+          renderSide();
+        };
+      });
+
+      if (turlar.length > 1) {
+        elTurs.style.display = '';
+        elTurs.innerHTML = `<button type="button" class="${turFilter === 'tumu' ? 'on' : ''}" data-gt="tumu">Tümü</button>` +
+          turlar.map(t => `<button type="button" class="${turFilter === t ? 'on' : ''}" data-gt="${t}"><i class="dot" style="background:${turR(t)};margin-right:4px"></i>${esc(turA(t))}</button>`).join('');
+        elTurs.querySelectorAll('[data-gt]').forEach(b => {
+          b.onclick = () => {
+            turFilter = b.dataset.gt;
+            selItems = null;
+            renderChrome();
+            drawMarkers();
+            renderSide();
+          };
+        });
+      } else {
+        elTurs.style.display = 'none';
+      }
+
+      if (f.abroad.length) {
+        const ulkeler = [...new Set(f.abroad.map(p => p.geo.abroad))];
+        const chipsHtml = f.abroad.map((p, i) => `<button type="button" class="mini gmap-ab" data-ab="${i}"><i class="dot" style="background:${turR(p.tur || 'diger')};margin-right:4px"></i>${esc(p.kod ? p.kod + ' · ' : '')}${esc(p.ad.slice(0, 32))} (${esc(p.geo.abroad)})${p.deger > 0 ? ' · ' + tl(p.deger) : ''}</button>`).join(' ');
+        elAbroad.innerHTML = f.abroad.length > 6
+          ? `<details class="gmap-ab-det"><summary><span><b>Yurtdışı varlıklar (${f.abroad.length})</b> · <span class="mut">${esc(ulkeler.join(', '))}</span></span><span class="mut sm">Listeyi aç / haritada odakla ▾</span></summary><div class="gmap-abroad">${chipsHtml}</div></details>`
+          : `<div class="gmap-abroad"><span class="mut sm"><b>Yurtdışı varlıklar (${f.abroad.length}):</b></span> ${chipsHtml}</div>`;
+        elAbroad.querySelectorAll('.gmap-ab').forEach(b => {
+          b.onclick = () => {
+            const p = f.abroad[+b.dataset.ab];
+            if (!p) return;
+            mode = 'abroad';
+            renderChrome();
+            map.flyTo([p._lat, p._lon], 11, { duration: 0.7 });
+            map.once('moveend', () => {
+              const mk = pinMarkerMap.get(p);
+              if (mk) mk.openTooltip();
+            });
+          };
+        });
+      } else {
+        elAbroad.innerHTML = '';
+      }
+    };
+
+    // Olay bağlantıları
+    elStyle.querySelectorAll('button').forEach(b => { b.onclick = () => { basemap = b.dataset.bs; applyBasemap(); }; });
+    elFit.onclick = () => {
+      const f = getFiltered();
+      fitPins(f.tr.length ? f.tr : f.all, 12, true);
+    };
+    elZin.onclick = () => map.zoomIn();
+    elZout.onclick = () => map.zoomOut();
+    elSearch.oninput = () => { sideQuery = elSearch.value; renderSide(); };
+
+    let zt = null;
+    map.on('zoomend', () => { clearTimeout(zt); zt = setTimeout(drawMarkers, 30); });
+
+    // İlk çizim ve konumlandırma
+    renderChrome();
+    if (opts.focusCity && selItems && selItems.length) {
+      fitPins(selItems, 12, false);
+    } else if (defaultView === 'tr' || (!defaultView && trPins.length > 40)) {
+      flyToMode(mode, false);
+    } else {
+      // Tek şirket görünümünde: varlıkların tümüne akıllıca odaklan
+      const f = getFiltered();
+      if (mode === 'ist' && f.ist.length) fitPins(f.ist, 12, false);
+      else if (f.tr.length) fitPins(f.tr, 10, false);
+      else fitPins(f.all, 6, false);
+    }
+    drawMarkers();
+    renderSide();
+
+    // Container gizli sekmeden görünür olunca Leaflet boyutunu yenile
+    const ro = new ResizeObserver(() => { map.invalidateSize({ animate: false }); });
+    ro.observe(elCanvas);
+    setTimeout(() => map.invalidateSize({ animate: false }), 120);
+
+    container._gmapCleanup = () => {
+      clearTimeout(zt);
+      themeObs.disconnect();
+      ro.disconnect();
+      map.remove();
+    };
   }
 
   global.GYO_GEO = { geocode, renderMap };
