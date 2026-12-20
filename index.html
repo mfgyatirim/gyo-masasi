@@ -616,7 +616,17 @@ nav.sub,nav.sub.tabs{top:55px}
 .eko-mstats>div{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:6px 8px}
 .eko-mstats .ml{font-size:10.5px;color:var(--mut);line-height:1.2}
 .eko-mstats .mv{font-family:"Inter Tight",Inter,sans-serif;font-size:13.8px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.tfrs-tbl th,table.tfrs-tbl td{padding:7px 6px;font-size:12.5px}
+table.tfrs-tbl th,table.tfrs-tbl td{padding:7px 5px;font-size:12.2px}
+/* Anlık Finansal Terim & Metrik Açıklama Balonu (v5.3) */
+.ftip{position:fixed;z-index:9999;pointer-events:none;max-width:315px;padding:10px 13px;border-radius:10px;background:var(--tipbg);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));box-shadow:0 10px 28px rgba(0,0,0,.34);font:400 12.2px/1.48 Inter,system-ui,sans-serif;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
+.ftip.on{opacity:1;transform:translateY(0)}
+.ftip b{display:block;font-size:12.6px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.ftip .fform{display:block;margin-top:6px;padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--acc) 11%,var(--card2));color:var(--acc);font-size:11px;font-weight:500;line-height:1.38}
+.tip-h{cursor:help}
+th.tip-h{cursor:pointer}
+.tip-i{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin-left:3px;border-radius:999px;font:600 9px/1 Inter,sans-serif;font-style:normal;color:var(--mut);border:1px solid color-mix(in srgb,var(--mut) 45%,transparent);vertical-align:middle;opacity:.75;transition:color .12s,border-color .12s,opacity .12s}
+.tip-h:hover .tip-i,.jrg:hover .tip-i{color:var(--acc);border-color:var(--acc);opacity:1}
+abbr.jrg{text-decoration:underline dotted color-mix(in srgb,var(--acc) 60%,transparent);text-underline-offset:3px;cursor:help}
 .eko-mchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:2px}
 .eko-pane[hidden]{display:none!important}
 .tfrs-card{margin-top:22px;padding:18px 20px;border-radius:11px;border:1px solid color-mix(in srgb,var(--org) 34%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--org) 6%,var(--card)) 0%,var(--card) 100%)}
@@ -633,7 +643,84 @@ table.tfrs-tbl th,table.tfrs-tbl td{padding:7px 6px;font-size:12.5px}
 .tsim-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:5px 8px;border-radius:6px;background:var(--card2);font-variant-numeric:tabular-nums}
 .tsim-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;width:fit-content}
 </style>
-<script>(()=>{let bek=0;const parseTR=raw=>{const s=String(raw||'').replace(/\u00a0/g,' ').trim();if(!s||s==='–'||s==='-'||s==='—')return null;if(/^≤\s*0/.test(s))return -1e-6;let m;if((m=s.match(/^(\d{2})\.(\d{2})\.(\d{4})/)))return +m[3]*10000+ +m[2]*100+ +m[1];if((m=s.match(/^([1-4])\s*Ç\s*(\d{2,4})/i))){const y=+m[2]<100?2000+ +m[2]:+m[2];return y*10+ +m[1]}if((m=s.match(/^(\d{1,2})\s*A\s*(\d{2,4})/i))){const y=+m[2]<100?2000+ +m[2]:+m[2];return y*100+ +m[1]}const ilk=s.split(/\n/)[0].trim();const mul=/\bmlr\b|\bmilyar\b/i.test(ilk)?1e9:/\bmn\b|\bmilyon\b/i.test(ilk)?1e6:/\bbin\b/i.test(ilk)?1e3:1;const cl=ilk.replace(/−/g,'-').replace(/≈/g,'').replace(/[%$₺*]/g,'').replace(/\b(TL|USD|EUR|mlr|mn|bin|yıl|m²|oda|adet|BB|x)\b/gi,'').trim();const nm=cl.match(/^([+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[+-]?\d+(?:,\d+)?)/);if(nm&&cl.replace(nm[0],'').trim().length<=4){const v=parseFloat(nm[1].replace(/\./g,'').replace(',','.'));if(isFinite(v))return v*mul}return s.toLocaleLowerCase('tr')};const baglaSort=t=>{if(t._srt||t.id==='tbl'||t.id==='rTbl'||t.matches('.hmat,.kxt,.kxsen')||t.closest('#k-kontrol'))return;const ths=t.tHead?.rows?.[0]?.cells,tb=t.tBodies?.[0];if(!ths||!tb||tb.rows.length<2)return;t._srt=1;[...ths].forEach((th,ci)=>{const tx=(th.textContent||'').trim();if(!tx||tx==='⇄'||/▮|PD\/DD 1 yıl/i.test(tx))return;const ornek=[...tb.rows].slice(0,5).map(r=>r.cells[ci]).filter(Boolean);if(ornek.length&&ornek.every(c=>c.querySelector('svg,.kcb,.arl')&&!c.textContent.trim()))return;th.classList.add('srt');if(!th.title)th.title='Sıralamak için tıkla';th.addEventListener('click',()=>{const rows=[...tb.rows];const tops=rows.filter(r=>r.classList.contains('top'));const data=rows.filter(r=>!r.classList.contains('top'));const vals=data.map(r=>({r,v:parseTR(r.cells[ci]?.innerText||r.cells[ci]?.textContent||'')}));const numCnt=vals.filter(x=>typeof x.v==='number').length,strCnt=vals.filter(x=>typeof x.v==='string').length;const isNum=numCnt>=strCnt;const cur=th.classList.contains('desc')?-1:th.classList.contains('asc')?1:0;const dir=cur? -cur : (isNum?-1:1);[...ths].forEach(h=>h.classList.remove('asc','desc'));th.classList.add(dir>0?'asc':'desc');vals.sort((a,b)=>{if(a.v==null&&b.v==null)return 0;if(a.v==null)return 1;if(b.v==null)return -1;if(typeof a.v==='number'&&typeof b.v==='number')return(a.v-b.v)*dir;return String(a.v).localeCompare(String(b.v),'tr')*dir});const frag=document.createDocumentFragment();vals.forEach(x=>frag.appendChild(x.r));tops.forEach(r=>frag.appendChild(r));tb.appendChild(frag)})})};const et=()=>{bek=0;for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}for(const t of document.querySelectorAll('table'))baglaSort(t);for(const sc of document.querySelectorAll('.scroll')){const ov=sc.scrollWidth>sc.clientWidth+8;sc.classList.toggle('can-scroll',ov&&sc.scrollLeft<12);if(!sc._sh){sc._sh=1;sc.addEventListener('scroll',()=>{sc.classList.toggle('can-scroll',sc.scrollWidth>sc.clientWidth+8&&sc.scrollLeft<12)},{passive:true})}}};new MutationObserver(M=>{if(bek)return;for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('table,.scroll')||n.querySelector?.('table,.stack,.scroll'))){bek=requestAnimationFrame(et);return}}).observe(document,{childList:true,subtree:true});addEventListener('resize',()=>{if(!bek)bek=requestAnimationFrame(et)})})()</script>
+<script>(()=>{let bek=0;const TIPS=[
+  [/^(kapsama|kapsama süresi|teslim bekleyen)$/i,'Kapsama Süresi (Teslim Bekleyen)','Mevcut 12 aylık teslim hızıyla şirketin pasifinde kaç yıllık satılmış iş beklediğini gösterir.','Ertelenmiş Gelir ÷ Son 12A Hasılat · 2,0 yıl = 2 yıllık hasılat önden satılmış'],
+  [/^(ert\.?\s*gelir|ertelenmiş gelir(\s*\(pasifte\))?|tfrs\s*15\s*bekleyen gelir|sektör toplam ertelenmiş gelir)$/i,'Ertelenmiş Gelir (TFRS 15)','Ön satışı yapılıp parası tahsil edilen ancak anahtar teslimi henüz gerçekleşmediği için gelir tablosuna yazılmayan satış havuzu. Pasifte durur ama bankaya ödenecek borç değildir.','Anahtar teslimi / geçici kabul anında doğrudan hasılata dönüşür'],
+  [/^(ert\.?\s*(gelir\s*)?\/\s*pd|piyasa değerine oranı)$/i,'Ertelenmiş Gelir / Piyasa Değeri','Teslim bekleyen ertelenmiş gelirin şirketin bugünkü borsa piyasa değerine oranı.','%100 üzeri = şirket bugünkü piyasa değerinden fazla ön satışı kasasında bekletiyor'],
+  [/^(pasif\s*%|pasifteki payı?)$/i,'Pasifteki Ertelenmiş Gelir Payı','Toplam pasif yükümlülüklerin yüzde kaçının banka borcu değil, müşteriden önden tahsil edilmiş satış avansı olduğunu gösterir.','Yüksek oran = görünürdeki borçluluk aslında gelecek hasılat ("sahte borç")'],
+  [/^(son çeyrek\s*Δ|çeyrek\s*Δ)$/i,'Son Çeyrek Ertelenmiş Gelir Değişimi (Δ)','Ertelenmiş gelir tutarının bir önceki çeyreğe göre net değişimi. Pozitif (+) olması yeni ön satışların teslimlerden daha hızlı büyüdüğünü gösterir.','Muhasebe hasılatı düşerken Δ pozitifse satışlar durmamış, birikime yazılmıştır'],
+  [/^(tfrs\s*15\s*12a(\s*ekonomik)?\s*satış)$/i,'TFRS 15 Düzeltmeli 12A Ekonomik Satış','Teslim gecikmesi yüzünden dalgalanan muhasebe hasılatı yerine şirketin son 12 aydaki gerçek satış temposunu ölçer.','Son 12A Muhasebe Hasılatı + Son 12A Ertelenmiş Gelir Net Değişimi'],
+  [/^(gömülü brüt kâr|tahmini gömülü brüt kâr)$/i,'Tahmini Gömülü Brüt Kâr','Pasifte bekleyen ertelenmiş gelirler teslim edilip gelir tablosuna girdiğinde ortaya çıkması beklenen tahmini brüt kâr potansiyeli.','Ertelenmiş Gelir × Şirketin Cari Brüt Kâr Marjı'],
+  [/^(stoklar(\s*\(maliyet\))?)$/i,'Stoklar (Maliyet Bedeli)','İnşaatı süren veya satışta bekleyen konut/arsa projelerinin bilançodaki tarihsel maliyet değeri. Piyasa ekspertiz değerinin genellikle altındadır.'],
+  [/^(pd\/dd|medyan pd\/dd)$/i,'PD / DD (Piyasa / Defter Değeri)','Hissenin piyasa değerinin ana ortaklık özkaynağına oranı.','1,00 altı = şirket defter değerinin altında (iskontolu) fiyatlanıyor'],
+  [/^(nav|nav isk\.?|nav iskontosu|medyan nav isk\.?)$/i,'NAV İskontosu (Net Aktif Değer)','Piyasa değerinin düzeltilmiş özkaynaktan (ertelenmiş vergi senaryosu + derin incelenenlerde stok ekspertiz farkı dahil) yüzde kaç ucuz veya pahalı olduğu.','−%60 = şirket düzeltilmiş net aktif değerinin %60 altında işlem görüyor'],
+  [/^(yüzdelik)$/i,'Tarihsel PD/DD Yüzdeliği','Bugünkü PD/DD çarpanının şirketin kendi son 2,5 yıllık geçmişindeki sırası.','0 = son 2,5 yılın en ucuz dibi · 100 = en pahalı zirvesi'],
+  [/^(fd\s*\/\s*kira|kira ağırlıklı medyan fd\s*\/\s*kira)$/i,'FD / Kira (Kaç Yıllık Kira?)','Firma Değerinin (Piyasa Değeri + Net Borç + Azınlık) son 12 aylık kira gelirine oranı. Şirketin kaç yıllık kirasına fiyatlandığını gösterir.','Düşük yıl = daha ucuz değerleme (amortisman süresi daha kısa)'],
+  [/^(ekspertiz|ekspertiz değeri|ekspertiz kira çarpanı)$/i,'Ekspertiz Değeri / Çarpanı','SPK lisanslı bağımsız değerleme kuruluşunun gayrimenkul için tespit ettiği piyasa değeri (veya bu değerin yıllık kiraya oranı).'],
+  [/^(piyasa\s*\/\s*eksp\.?)$/i,'Piyasa / Ekspertiz Oranı','Borsanın biçtiği FD/kira çarpanının değerleme raporlarındaki ekspertiz kira çarpanına oranı.','%50 = piyasa varlıklara ekspertiz değerinin yarısını ödüyor'],
+  [/^(kira getirisi|piyasa kira getirisi|ekspertiz getirisi)$/i,'Kira Getirisi (Net Verim)','Kira bölümlerinin son 12 aylık brüt kârının Firma Değerine (veya YAG değerine) oranı. Cari fiyattan kazanılan yıllık kira verimini gösterir.'],
+  [/^(ima edilen getiri|getiri)$/,'İma Edilen Yıllık Getiri (Cap Rate)','Gayrimenkulün yıllık kira gelirinin ekspertiz değerine oranı.','Yıllık Kira ÷ Ekspertiz Değeri · Yüksek oran = daha hızlı kendini amorti eder'],
+  [/^(yıllık kira(\s*\/\s*gelir)?|12a?\s*kira(\s*geliri)?|kira geliri)$/,'Yıllık Kira / Gelir','Gayrimenkulün (veya şirketin) son 12 aylık kira / operasyonel gelir tutarı. Ekspertiz değerine bölünerek ima edilen getiri hesaplanır.'],
+  [/^(gla\s*\/\s*kapasite|m²|kapasite)$/,'GLA / Kapasite (Brüt Kiralanabilir Alan)','AVM, ofis veya lojistik tesiste kiracılara kiralanabilen toplam alan (m²); otellerde oda kapasitesi.'],
+  [/^(doluluk)$/i,'Doluluk Oranı','Kiralanabilir alanın veya otel odalarının kiracılı/dolu olan yüzdesi. "~" işareti şirketin açıkladığı portföy ortalamasını belirtir.'],
+  [/^(fd\s*\/\s*hasılat)$/i,'FD / Hasılat','Firma Değerinin son 12 aylık teslim edilmiş hasılata oranı. Konut şirketlerinde teslim dönemine göre sert oynayabilir; Ertelenmiş Gelirle birlikte okuyun.'],
+  [/^(fd\s*\/\s*brüt kâr)$/i,'FD / Brüt Kâr','Firma Değerinin son 12 aylık brüt kâra oranı. Farklı kâr marjına sahip konut geliştiricileri kıyaslamada FD/hasılattan daha sağlıklıdır.'],
+  [/^(fd\s*\/\s*stok)$/i,'FD / Stok Çarpanı','Firma Değerinin bilançodaki stok maliyet değerine oranı.','1,0x altı = piyasa şirkete elindeki stokların maliyetinden bile az değer biçiyor'],
+  [/^(fd\s*\/\s*açıklanan satış)$/i,'FD / Açıklanan Ön Satış','Firma Değerinin şirketin faaliyet raporunda duyurduğu son 12 aylık ön satış tutarına oranı (TFRS 15 gecikmesini aşar).'],
+  [/^(net borç|net nakit|net borç\s*\/\s*pd)$/i,'Net Borç / Net Nakit','Finansal Borç − (Nakit + Kısa Vadeli Finansal Yatırımlar + teyitli uzun vadeli nakit benzerleri). Eksi değer şirketin borcundan fazla nakdi olduğunu gösterir.'],
+  [/^(brüt marj|brüt marj \(12 ay\))$/i,'Brüt Kâr Marjı','Brüt Kâr ÷ Hasılat. Her 100 TL satıştan doğrudan maliyetler düşüldükten sonra kalan faaliyet kârı yüzdesi.'],
+  [/^(reel büyüme|12a reel|medyan 12a reel|reel değişim|medyan reel değişim)$/i,'Reel Büyüme (TMS 29)','Enflasyon muhasebesiyle geçmiş dönemler bugünkü TL\'ye taşındıktan sonra hesaplanan enflasyondan arındırılmış gerçek büyüme oranı.'],
+  [/^(temettü|temettü verimi|verim)$/i,'Temettü Verimi','Son 12 ayda ödenen hisse başı brüt nakit temettünün güncel hisse fiyatına oranı. GYO\'larda taşınmaz kazancının ≥%50 nakit dağıtımı vergi istisnası şartıdır.'],
+  [/^(toplam bb|satılan|kalan stok|satılmamış stok)$/i,'Bağımsız Bölüm (BB) Stok Takibi','Projedeki tekil daire/ofis/dükkân adedi: Toplam BB = projenin tamamı, Satılan = sözleşmesi yapılmış üniteler, Kalan stok = şirketin elinde satış bekleyen üniteler.'],
+  [/^(pd|piyasa değeri|sektör piyasa değeri)$/i,'Piyasa Değeri (PD)','Güncel Hisse Fiyatı × Ödenmiş Sermaye. Şirketin borsadaki toplam piyasa değeri.'],
+  [/^(firma değeri|fd)$/i,'Firma Değeri (FD)','Piyasa Değeri + Net Borç + Azınlık Payları. Şirketi tüm borçlarıyla birlikte devralma bedeli.'],
+  [/^(kira payı)$/i,'Kira Geliri Payı','Şirketin son 12 aylık toplam hasılatının yüzde kaçının düzenli kira gelirlerinden oluştuğunu gösterir.'],
+  [/^(yag\s*\/\s*varlık)$/i,'YAG / Toplam Varlık','Yatırım Amaçlı Gayrimenkullerin (AVM, ofis, otel, depo, arsa) şirketin toplam varlıkları içindeki ağırlığı.'],
+  [/^(ert\.?\s*gelir\s*\/\s*12 ay hasılat)$/i,'Kapsama (Ertelenmiş Gelir / 12A Hasılat)','Mevcut 12 aylık teslim hızıyla bilançoda kaç yıllık satılmış konutun teslim beklediğini gösterir.','1,0x üzeri = bir yıllık hasılattan fazlası önden tahsil edilmiş'],
+  [/^(pd\'sinden fazla bekleyen gelir)$/i,'PD\'sinden Fazla Bekleyen Gelir','Pasifindeki teslim bekleyen ertelenmiş geliri bugünkü borsa piyasa değerinden büyük (Ert/PD ≥ %100) şirketlerin sayısı.'],
+  [/^(sahte borçluluk illüzyonu)$/i,'Sahte Borçluluk İllüzyonu','Pasif yükümlülüklerinin en az %40\'ı banka borcu değil, müşteriden önden tahsil edilmiş satış avansı (ertelenmiş gelir) olan şirketler.'],
+  [/^(52h konum|zirveden uzaklık)$/i,'52 Haftalık Fiyat Konumu','Hissenin son 1 yıldaki en düşük ve en yüksek fiyatı arasındaki yeri (%0 = 52H dip, %100 = 52H zirve).']
+];
+let ftipEl=null,ftipCur=null;
+const ensureTip=()=>{if(!ftipEl){ftipEl=document.createElement('div');ftipEl.className='ftip';ftipEl.setAttribute('role','tooltip');document.body.appendChild(ftipEl)}return ftipEl};
+const showTip=(el,bas,acik,form)=>{
+  const t=ensureTip();
+  t.innerHTML=`<b>${bas}</b>${acik}${form?`<span class="fform">${form}</span>`:''}`;
+  t.classList.add('on');
+  const r=el.getBoundingClientRect(),tw=t.offsetWidth,th=t.offsetHeight;
+  let x=r.left+r.width/2-tw/2; x=Math.max(10,Math.min(window.innerWidth-tw-10,x));
+  let y=r.top-th-10; if(y<10) y=r.bottom+10;
+  t.style.left=x+'px'; t.style.top=y+'px'; ftipCur=el;
+};
+const hideTip=()=>{if(ftipEl)ftipEl.classList.remove('on');ftipCur=null};
+document.addEventListener('pointerover',e=>{
+  const el=e.target.closest?.('[data-tip-b]');
+  if(el){showTip(el,el.dataset.tipB,el.dataset.tipA||'',el.dataset.tipF||'');return}
+  const jr=e.target.closest?.('abbr.jrg');
+  if(jr&&(jr.dataset.tipA||jr.getAttribute('title'))){
+    if(!jr.dataset.tipA){jr.dataset.tipA=jr.getAttribute('title');jr.removeAttribute('title')}
+    showTip(jr,jr.textContent.trim(),jr.dataset.tipA,'');
+  }
+});
+document.addEventListener('pointerout',e=>{if(ftipCur&&!e.relatedTarget?.closest?.('[data-tip-b],abbr.jrg'))hideTip()});
+document.addEventListener('scroll',hideTip,{passive:true,capture:true});
+const baglaTip=el=>{
+  if(el._tip)return; el._tip=1;
+  if(el.querySelector('abbr.jrg'))return;
+  const raw=(el.textContent||'').replace(/[↑↓⇅ⓘ?]/g,'').replace(/\s+/g,' ').trim();
+  if(!raw||raw.length>48)return;
+  const norm=raw.toLocaleLowerCase('tr'), normBase=norm.replace(/\s*\([^)]*\)\s*$/,'').trim();
+  for(const [re,bas,acik,form] of TIPS){
+    if(re.test(norm)||(normBase!==norm&&re.test(normBase))){
+      el.dataset.tipB=bas; el.dataset.tipA=acik; if(form)el.dataset.tipF=form;
+      el.classList.add('tip-h');
+      if(el.getAttribute('title')==='Sıralamak için tıkla')el.removeAttribute('title');
+      if(!el.querySelector('.tip-i')){const sp=document.createElement('i');sp.className='tip-i';sp.setAttribute('aria-hidden','true');sp.textContent='i';el.appendChild(sp)}
+      break;
+    }
+  }
+};
+const parseTR=raw=>{const s=String(raw||'').replace(/\u00a0/g,' ').trim();if(!s||s==='–'||s==='-'||s==='—')return null;if(/^≤\s*0/.test(s))return -1e-6;let m;if((m=s.match(/^(\d{2})\.(\d{2})\.(\d{4})/)))return +m[3]*10000+ +m[2]*100+ +m[1];if((m=s.match(/^([1-4])\s*Ç\s*(\d{2,4})/i))){const y=+m[2]<100?2000+ +m[2]:+m[2];return y*10+ +m[1]}if((m=s.match(/^(\d{1,2})\s*A\s*(\d{2,4})/i))){const y=+m[2]<100?2000+ +m[2]:+m[2];return y*100+ +m[1]}const ilk=s.split(/\n/)[0].trim();const mul=/\bmlr\b|\bmilyar\b/i.test(ilk)?1e9:/\bmn\b|\bmilyon\b/i.test(ilk)?1e6:/\bbin\b/i.test(ilk)?1e3:1;const cl=ilk.replace(/−/g,'-').replace(/≈/g,'').replace(/[%$₺*]/g,'').replace(/\b(TL|USD|EUR|mlr|mn|bin|yıl|m²|oda|adet|BB|x)\b/gi,'').trim();const nm=cl.match(/^([+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[+-]?\d+(?:,\d+)?)/);if(nm&&cl.replace(nm[0],'').trim().length<=4){const v=parseFloat(nm[1].replace(/\./g,'').replace(',','.'));if(isFinite(v))return v*mul}return s.toLocaleLowerCase('tr')};const baglaSort=t=>{if(t._srt||t.id==='tbl'||t.id==='rTbl'||t.matches('.hmat,.kxt,.kxsen')||t.closest('#k-kontrol'))return;const ths=t.tHead?.rows?.[0]?.cells,tb=t.tBodies?.[0];if(!ths||!tb||tb.rows.length<2)return;t._srt=1;[...ths].forEach((th,ci)=>{const tx=(th.textContent||'').trim();if(!tx||tx==='⇄'||/▮|PD\/DD 1 yıl/i.test(tx))return;const ornek=[...tb.rows].slice(0,5).map(r=>r.cells[ci]).filter(Boolean);if(ornek.length&&ornek.every(c=>c.querySelector('svg,.kcb,.arl')&&!c.textContent.trim()))return;th.classList.add('srt');if(!th.title&&!th.dataset.tipB)th.title='Sıralamak için tıkla';th.addEventListener('click',()=>{const rows=[...tb.rows];const tops=rows.filter(r=>r.classList.contains('top'));const data=rows.filter(r=>!r.classList.contains('top'));const vals=data.map(r=>({r,v:parseTR(r.cells[ci]?.innerText||r.cells[ci]?.textContent||'')}));const numCnt=vals.filter(x=>typeof x.v==='number').length,strCnt=vals.filter(x=>typeof x.v==='string').length;const isNum=numCnt>=strCnt;const cur=th.classList.contains('desc')?-1:th.classList.contains('asc')?1:0;const dir=cur? -cur : (isNum?-1:1);[...ths].forEach(h=>h.classList.remove('asc','desc'));th.classList.add(dir>0?'asc':'desc');vals.sort((a,b)=>{if(a.v==null&&b.v==null)return 0;if(a.v==null)return 1;if(b.v==null)return -1;if(typeof a.v==='number'&&typeof b.v==='number')return(a.v-b.v)*dir;return String(a.v).localeCompare(String(b.v),'tr')*dir});const frag=document.createDocumentFragment();vals.forEach(x=>frag.appendChild(x.r));tops.forEach(r=>frag.appendChild(r));tb.appendChild(frag)})})};const et=()=>{bek=0;for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}for(const t of document.querySelectorAll('table'))baglaSort(t);for(const el of document.querySelectorAll('th,.figs .l,.eko-mstats .ml'))baglaTip(el);for(const jr of document.querySelectorAll('abbr.jrg[title]')){jr.dataset.tipA=jr.getAttribute('title');jr.removeAttribute('title')}for(const sc of document.querySelectorAll('.scroll')){const ov=sc.scrollWidth>sc.clientWidth+8;sc.classList.toggle('can-scroll',ov&&sc.scrollLeft<12);if(!sc._sh){sc._sh=1;sc.addEventListener('scroll',()=>{sc.classList.toggle('can-scroll',sc.scrollWidth>sc.clientWidth+8&&sc.scrollLeft<12)},{passive:true})}}};new MutationObserver(M=>{if(bek)return;for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('table,.scroll,.figs,.eko-mgrid')||n.querySelector?.('table,.stack,.scroll,.figs,.eko-mgrid'))){bek=requestAnimationFrame(et);return}}).observe(document,{childList:true,subtree:true});addEventListener('resize',()=>{if(!bek)bek=requestAnimationFrame(et)})})()</script>
 </head>
 <body>
 <div class="ust"><div class="ust-in"><span>Veriler Fintables ve ForInvest'ten karşılaştırmalı; operasyonel rakamlar şirketlerin KAP raporlarından. Yatırım tavsiyesi değildir.</span><span class="ust-live" id="ustLive"><i></i><span id="ustZaman">Fintables MCP</span></span></div></div>
@@ -729,7 +816,10 @@ const SOZLUK = {
   'FD / hasılat': 'Firma Değeri / Son 12 Ay Hasılat: Konut geliştiricilerde şirketin kaç yıllık satışına fiyatlandığını gösterir.',
   'TMS 29': 'Enflasyon Muhasebesi: Geçmiş dönem mali verilerini bugünkü TL satın alma gücüne taşır; büyüme oranları reeldir.',
   'TFRS 15': 'Hasılat Standardı: Konut satışları sözleşme anında değil, tapu veya anahtar tesliminde gelir tablosuna yazılır.',
-  'Ertelenmiş gelir': 'Satışı yapılmış ancak henüz teslim edilmediği için hasılata dönmemiş konut avansları (gelecek teslim havuzu).',
+  'Ertelenmiş gelir': 'Satışı yapılmış ancak henüz teslim edilmediği için hasılata dönmemiş konut avansları (pasifte durur ama banka borcu değildir).',
+  'Kapsama Süresi': 'Ertelenmiş Gelir ÷ Son 12A Hasılat: Mevcut teslim hızıyla kasada kaç yıllık satılmış konutun teslim beklediğini gösterir.',
+  'TFRS 15 Ekonomik Satış': 'Son 12A Muhasebe Hasılatı + Son 12A Ertelenmiş Gelir Değişimi: Teslim gecikmesinden arındırılmış gerçek satış temposu.',
+  'Gömülü Brüt Kâr': 'Ertelenmiş Gelir × Brüt Marj: Pasifte bekleyen ön satışlar teslim edildiğinde oluşması beklenen tahmini brüt kâr.',
   'KV': 'Kısa Vadeli: 1 yıl içinde vadesi dolacak nakit, finansal yatırım, borç veya yükümlülükler.',
   'UV': 'Uzun Vadeli: Vadesi 1 yıldan uzun borçlar veya dipnotta teyitli uzun vadeli nakit benzerleri (ör. Eurobond).',
   'Yüzdelik': 'Bugünkü PD/DD çarpanının şirketin son 2,5 yıllık kendi geçmişindeki sırası (0 = en ucuz, 100 = en pahalı).'
@@ -3778,7 +3868,7 @@ SAY.kesif.sonra = () => {
           <td><b style="color:var(--org)">${tl(tf.ert)}</b></td>
           <td class="${tf.ertPd >= 1 ? 'pos' : ''}"><b>%${nf(tf.ertPd * 100, 0)}</b></td>
           <td><b>%${nf(tf.ertPasifPay * 100, 0)}</b></td>
-          <td class="${tf.sonDelta > 0 ? 'pos' : tf.sonDelta < 0 ? 'neg' : 'mut'}">${tf.sonDelta != null ? (tf.sonDelta >= 0 ? '+' : '') + tl(tf.sonDelta) + (tf.sonDeltaPct != null ? `<br><span class="sm">${yz(tf.sonDeltaPct)}</span>` : '') : '–'}</td>
+          <td class="${tf.sonDelta > 10 ? 'pos' : tf.sonDelta < -10 ? 'neg' : 'mut'}">${tf.sonDelta != null ? (Math.abs(tf.sonDelta) < 10 ? '0 TL' : (tf.sonDelta > 0 ? '+' : '') + tl(tf.sonDelta)) + (tf.sonDeltaPct != null && Math.abs(tf.sonDelta) >= 10 ? `<br><span class="sm">${yz(tf.sonDeltaPct)}</span>` : '') : '–'}</td>
           <td>${tf.ttmEkoSatis != null ? `<b>${tl(tf.ttmEkoSatis)}</b><br><span class="sm mut">muh. ${tl(tf.ttmHas)}</span>` : '–'}</td>
           <td>${tf.kapsama != null ? nf(tf.kapsama, 1) + ' yıl' : '–'}</td>
           <td class="pos">${tf.gomuluBrut ? '<b>' + tl(tf.gomuluBrut) + '</b><br><span class="sm mut">marj %' + nf(tf.marj * 100, 0) + '</span>' : '<span class="mut">–</span>'}</td>
