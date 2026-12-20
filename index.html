@@ -574,17 +574,127 @@ table.hmat td.cur{outline:2px solid var(--acc);outline-offset:-1px}
 .pf-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card2);margin:14px 0}
 .pf-form input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:14px Inter;min-height:36px}
 .fmod-ta{width:100%;min-height:130px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px ui-monospace,Consolas,monospace;resize:vertical}
-/* Temiz PDF / Yazdırma Analist Raporu */
+/* Kurumsal A4 PDF / Yazdırma Analist Raporu (v2) */
+.print-mast{display:none}
+@page{size:A4 portrait;margin:11mm 10mm 13mm 10mm}
 @media print{
-  :root,[data-tema=koyu]{--bg:#fff;--card:#fff;--card2:#f7f7f5;--ink:#111;--ink2:#333;--mut:#555;--line:#d8d8d4;--line2:#e6e6e2;--acc:#1b64be;--pos:#0a7a1f;--red:#c92a2a;--org:#d96b1f}
-  body{background:#fff!important;color:#111!important;font-size:11pt}
-  .ust,nav.top,nav.sub,.hero-act,.vk-det,.vlink,.whatif,.vmod-bg,.pfil,.opara,.strat-bar,.kbar{display:none!important}
+  html,body,*,*::before,*::after{
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+    color-adjust:exact!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+    filter:none!important;
+  }
+  :root,[data-tema=koyu],[data-tema=acik]{
+    --bg:#ffffff;--card:#ffffff;--card2:#f6f7f9;--bg2:#ffffff;--bg3:#f6f7f9;
+    --ink:#111827;--ink2:#374151;--mut:#5b6472;--line:#d5dbe5;--line2:#e5e9f0;
+    --acc:#1456c4;--acc2:#dbeafe;--rose:#1456c4;--blue:#1967e2;--aqua:#0d9488;
+    --gold:#b45309;--org:#d95b16;--pos:#0a7a1f;--grn:#0a7a1f;--red:#c92a2a;
+    --gri:#94a3b8;--dusk:#64748b;--grid:#e2e8f0;--zero:#64748b;
+    --chipbg:#e8f1fc;--chipink:#0d3d78;--subbg:#f1f5f9;--warnbg:#fffbeb;
+    --shadow:none;
+  }
+  html,body{background:#fff!important;color:#111827!important;font-size:9.5pt!important;line-height:1.42!important;margin:0!important;padding:0!important;width:100%!important;overflow:visible!important}
+  main{padding:0!important}
+  /* Kurumsal Rapor Üst Anteti */
+  .print-mast{
+    display:flex!important;align-items:center;justify-content:space-between;gap:12px;
+    padding:0 0 8px 0;margin:0 0 10px 0;border-bottom:2px solid #1456c4;
+    font-family:Inter,system-ui,sans-serif;
+  }
+  .print-mast .pm-l{display:flex;align-items:center;gap:8px}
+  .print-mast .pm-ico{width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#0d3580 0%,#1967e2 60%,#2ea8f7 100%);display:inline-flex;align-items:center;justify-content:center}
+  .print-mast .pm-brand{font:700 11.5pt "Inter Tight",Inter,sans-serif;color:#0f172a;letter-spacing:-.01em}
+  .print-mast .pm-sub{font-size:8pt;color:#475569;margin-left:6px;padding-left:8px;border-left:1px solid #cbd5e1}
+  .print-mast .pm-r{text-align:right;font-size:7.8pt;color:#475569;line-height:1.35}
+  .print-mast .pm-r b{color:#0f172a}
+  /* Etkileşimli kontrolleri ve kalabalığı gizle */
+  .ust,nav.top,nav.sub,.snav-bar,.hero-act,.vk-det,.vk-foot,.vlink,.whatif,.vmod-bg,.pfil,.opara,.strat-bar,.kbar,.not-toc,.tsim-wrap,.kcalc,#k-harita,.ynot-card,.ftip,.cmd-bg,.eko-tabs,.kesif-bar,.gmap-qbar,.gmap-bar,.gmap-flt-tr,.gmap-zctl,.gmap-ssearch,.chart-ctl,details.yontem,details:not([open]),.seg,.tip-i,th.srt::after,.scroll-hint,.kesif-strip,.eko-quick{display:none!important}
+  abbr.jrg{border-bottom:0!important}
   .spane[hidden]{display:block!important}
-  .band{padding:4px 0!important}
-  .band>.in{border:0!important;padding:10px 0!important;box-shadow:none!important}
-  .hero-bg,.hero-cap{opacity:.22!important}
-  .vk,.figs>div,table{break-inside:avoid}
-  a{color:#111!important;text-decoration:none!important}
+  .band{padding:4px 0!important;margin:0!important}
+  .band>.in{border:0!important;padding:6px 0 10px!important;box-shadow:none!important;background:#fff!important;max-width:none!important;border-radius:0!important}
+  section.band+section.band>.in{border-top:1px solid #e2e8f0!important;padding-top:10px!important}
+  h1{font-size:17pt!important;line-height:1.15!important;color:#0f172a!important;break-after:avoid!important;page-break-after:avoid!important}
+  h2{font-size:12.5pt!important;line-height:1.22!important;color:#0f172a!important;margin:4px 0 4px!important;break-after:avoid!important;page-break-after:avoid!important}
+  h3{font-size:10.5pt!important;line-height:1.25!important;color:#1e293b!important;margin:8px 0 4px!important;break-after:avoid!important;page-break-after:avoid!important}
+  h4{font-size:9.5pt!important;break-after:avoid!important;page-break-after:avoid!important}
+  .lead,.vbas,.bas,.leg{break-after:avoid!important;page-break-after:avoid!important}
+  .lead{font-size:8.8pt!important;color:#475569!important;margin:2px 0 8px!important}
+  /* Kapak Görseli: Soluk arka plan yerine net, tam renkli çerçeveli rapor kapağı! */
+  .hero-in{overflow:visible!important}
+  .hero-bg{
+    position:static!important;display:block!important;width:100%!important;height:152px!important;
+    border-radius:8px!important;overflow:hidden!important;margin:0 0 10px 0!important;
+    border:1px solid #cbd5e1!important;opacity:1!important;background:#e2e8f0!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  .hero-bg::after{display:none!important}
+  .hero-bg img{width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important;display:block!important;filter:none!important}
+  .hero-cap{position:static!important;display:block!important;margin:-6px 0 8px!important;font-size:7.5pt!important;color:#64748b!important;opacity:1!important;text-align:right;background:none!important;padding:0!important}
+  .px{font-size:16pt!important}
+  .karne{margin:6px 0 4px!important;gap:4px!important}
+  .kb,.tag,.vder{font-size:7.6pt!important;padding:2px 7px!important}
+  /* A4 İçin Simetrik ve Hizalı Grid Düzenleri */
+  .figs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:8px 0!important}
+  .tfrs-card .figs,.kira .figs,.eko-kpis,.sbar-ozet{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  .figs>div,.eko-kpi{padding:7px 9px!important;border:1px solid #d5dbe5!important;border-radius:6px!important;background:#f8fafc!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .figs>div .l,.eko-kpi .l{font-size:7.5pt!important;color:#475569!important}
+  .figs>div .v,.eko-kpi .v{font-size:12.5pt!important;line-height:1.15!important}
+  .figs>div .d,.eko-kpi .d{font-size:7.3pt!important}
+  .bakis{font-size:9.2pt!important;line-height:1.5!important;padding:9px 11px!important;margin:8px 0 4px!important;background:#f8fafc!important;border-left:3px solid #1456c4!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  /* Fotoğraflı AVM / Ofis / Konut Kartları: Tam 2 Sütun Simetrik Hiza */
+  .vgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:8px!important;align-items:stretch!important}
+  .vk{border:1px solid #cbd5e1!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;display:flex!important;flex-direction:column!important}
+  .vkm{position:relative!important;height:126px!important;aspect-ratio:auto!important;overflow:hidden!important;background:#e2e8f0!important}
+  .vkm.nopic{height:82px!important}
+  .vkm img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;opacity:1!important}
+  .vkm::after{display:none!important}
+  .vbadge,.vbadge-tem{font-size:7pt!important;padding:2px 6px!important;background:#0f172a!important;color:#fff!important;border:0!important}
+  .vbadge.dol{background:#0a7a1f!important;color:#fff!important}
+  .vk-body{padding:8px 10px 9px!important}
+  .vk h4{font-size:10pt!important;line-height:1.25!important;color:#0f172a!important}
+  .vkk{font-size:7.8pt!important}
+  .vk-kpi,.vk-stok{margin:6px 0 4px!important;padding:5px 7px!important;background:#f8fafc!important;border:1px solid #e2e8f0!important}
+  .vk-kpi>div b,.vk-stok>div b{font-size:10.5pt!important}
+  .vk-kpi>div small,.vk-stok>div small{font-size:7pt!important}
+  .top5-grid,.eko-mgrid,.kgrid,.oz-grid,.kx-empty-grid,.opkl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .top5-card,.eko-mcard,.opk,.tfrs-card,.kira,.sehir-box,.chart-card,.gmc-box,.warn{break-inside:avoid!important;page-break-inside:avoid!important}
+  .tfrs-card{padding:10px 12px!important;margin-top:10px!important;background:#fffbf5!important;border:1px solid #fdba74!important}
+  .tfrs-note,.tfrs-alert{font-size:8.3pt!important;padding:7px 9px!important}
+  /* Grafikler ve Ağaç Haritası: A4 Genişliğine Kusursuz Sığdırma */
+  .chart,.tmap{break-inside:avoid!important;page-break-inside:avoid!important;width:100%!important;max-width:100%!important;overflow:hidden!important}
+  .chart svg{width:100%!important;max-width:100%!important;height:auto!important;display:block!important}
+  /* Tablolar: Kesilme Yok, Başlık Her Sayfada Tekrar, Satırlar Bölünmez */
+  .scroll{overflow:visible!important;max-height:none!important;height:auto!important;background-image:none!important}
+  .scroll::before{display:none!important}
+  table{width:100%!important;max-width:100%!important;border-collapse:collapse!important;font-size:7.8pt!important;line-height:1.3!important;break-inside:auto!important;page-break-inside:auto!important}
+  thead{display:table-header-group!important}
+  tfoot{display:table-footer-group!important}
+  tr{break-inside:avoid!important;page-break-inside:avoid!important}
+  table th{padding:4px 4px!important;font-size:7.2pt!important;background:#f1f5f9!important;color:#1e293b!important;border-bottom:1.5px solid #94a3b8!important;white-space:nowrap!important}
+  table td{padding:4px 4px!important;border-bottom:1px solid #e2e8f0!important;white-space:nowrap!important;vertical-align:middle!important}
+  table td:first-child,table th:first-child{white-space:normal!important;word-break:break-word!important}
+  table.opser th:first-child,table.opser td:first-child,table.opq th:first-child,table.opq td:first-child{white-space:nowrap!important;word-break:normal!important;width:44px!important}
+  table.opq th[style],table.opq td.sm,table.opser td:last-child,table.opser td:nth-last-child(2){min-width:0!important;white-space:normal!important;word-break:break-word!important}
+  table.opq .chip2{white-space:normal!important;display:inline-block!important;font-size:6.8pt!important;line-height:1.25!important;margin:1px 2px 1px 0!important}
+  table.kc th,table.kc td,table.tfrs-tbl th,table.tfrs-tbl td,table.pjtbl th,table.pjtbl td{padding:3.5px 4px!important;font-size:7.4pt!important}
+  .kcb{min-width:65px!important;width:72px!important}
+  .ksub{font-size:6.8pt!important}
+  .vthumb,.tthumb,.top5-img{width:34px!important;height:24px!important;object-fit:cover!important;border-radius:3px!important;display:inline-block!important;flex:0 0 34px!important;opacity:1!important}
+  .vt-row{display:flex!important;align-items:center!important;gap:6px!important}
+  .serit{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  .tk{break-inside:avoid!important;padding:6px 8px!important;border:1px solid #d5dbe5!important}
+  /* Harita sayfası yazdırılırken temiz özet görünümü */
+  .gmap-split{grid-template-columns:1fr!important}
+  .gmap-wrap{height:300px!important;min-height:280px!important;break-inside:avoid!important}
+  .gmap-side{height:auto!important;max-height:none!important;overflow:visible!important}
+  .gmap-slist{overflow:visible!important}
+  a{color:#111827!important;text-decoration:none!important}
+  img{max-width:100%!important;opacity:1!important;break-inside:avoid!important;page-break-inside:avoid!important}
 }
 @media (max-width:640px){input.opara{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;width:min(320px,100%);margin:4px 0 10px}details.opdaha summary{cursor:pointer;color:var(--acc,var(--blue));font-size:.88rem;margin-top:10px}
 .tfil{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;font-size:.84rem}.tfil label{display:inline-flex;gap:6px;align-items:center;color:var(--ink2)}.tfil select,.tfil input[type=number]{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit}.tfil .chips{margin:0}button.mini{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}button.mini:hover{border-color:var(--ink2)}
@@ -803,10 +913,12 @@ const parseTR=raw=>{const s=String(raw||'').replace(/\u00a0/g,' ').trim();if(!s|
     <span class="gsen-w"><button type="button" id="gsenBtn" class="gsen-btn" aria-haspopup="listbox" aria-expanded="false" title="NAV'daki ertelenmiş vergi varsayımı: tüm siteyi değiştirir"><span class="glbl">Vergi</span><span id="gsenLbl">Defter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><select id="gsen" class="gsen" hidden aria-hidden="true"></select></span>
     <button type="button" id="birim" class="seg-btn" aria-label="TL / USD görünümü arasında geç" title="TL / USD görünümü arasında geç"><span class="act">₺</span><span>$</span></button>
     <button type="button" id="fiyatBtn" class="nav-ico" aria-label="Fiyat ve kur ayarları" title="Hisse fiyatlarını ve USD/TL kurunu güncelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
+    <button type="button" id="pdfBtn" class="nav-ico" aria-label="PDF Raporu Yazdır" title="Bu sayfayı temiz A4 PDF analist raporu olarak yazdır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
     <button type="button" id="tema" class="nav-ico" aria-label="Açık / koyu tema" title="Açık / koyu tema"></button>
   </div>
   <datalist id="kodlar"></datalist>
 </div></nav>
+<div class="print-mast" id="printMast" aria-hidden="true"></div>
 <main id="app"><div id="yuk">Veriler yükleniyor…</div></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
@@ -2840,7 +2952,7 @@ function vitrin(s) {
       if (!meta.length && v.degerT) meta.push(`<span>Değerleme ${esc(String(v.degerT).replace(/\s*\(.*$/, '').slice(0, 16))}</span>`);
       return `<article class="vk" style="--vr:${turR(t)}">
         <div class="vkm" data-vmod="${v._i}" title="Ayrıntı için tıkla">
-          <img src="${esc(g.src)}" alt="${esc(v.ad)}" loading="lazy" style="${g.pos ? 'object-position:' + esc(g.pos) : ''}" onerror="this.parentElement.classList.add('nopic');this.remove()">
+          <img src="${esc(g.src)}" alt="${esc(v.ad)}" decoding="sync" style="${g.pos ? 'object-position:' + esc(g.pos) : ''}" onerror="this.parentElement.classList.add('nopic');this.remove()">
           <div class="vkm-top">
             <span class="vbadge">${v.tur ? turA(t) : 'Gayrimenkul'}</span>
             ${v.dol != null ? `<span class="vbadge dol">%${nf(v.dol)} dolu</span>` : ''}
@@ -2976,7 +3088,7 @@ function vitrin(s) {
       const dGrp = (p.durum === 'devam' || p.durum === 'teslimde' || p.durum === 'planlama') ? 'aktif' : 'biten';
       return `<article class="vk" data-pgrp="${dGrp}" style="--vr:${turR(pt)}">
         <div class="vkm" data-pmod="${p._pi}" title="Ayrıntı ve stok bilgisi için tıkla">
-          <img src="${esc(g.src)}" alt="${esc(p.ad)}" loading="lazy" style="${g.pos ? 'object-position:' + esc(g.pos) : ''}" onerror="this.parentElement.classList.add('nopic');this.remove()">
+          <img src="${esc(g.src)}" alt="${esc(p.ad)}" decoding="sync" style="${g.pos ? 'object-position:' + esc(g.pos) : ''}" onerror="this.parentElement.classList.add('nopic');this.remove()">
           <div class="vkm-top">
             <span class="vbadge">${esc(DUR[p.durum] || p.durum || turA(pt))}</span>
             ${p.ekspertiz > 0 ? `<span class="vbadge pay">${tl(p.ekspertiz)}</span>` : p.sirket_payi > 0 ? `<span class="vbadge pay">${tl(p.sirket_payi)} pay</span>` : p.toplam_bb ? `<span class="vbadge pay">${nf(p.toplam_bb)} BB</span>` : ''}
@@ -3215,7 +3327,7 @@ function sirket(kod) {
         const gt = varlikGetiri(v), g = v.gorsel || defGorsel(v.tur, v.ad);
         const ak = v.kira > 0 ? tl(v.kira) : v.ltm > 0 ? tl(v.ltm) : v.gelir > 0 ? tl(v.gelir) + ` <span class="mut sm">${esc(v.gelirD || '')}</span>` : '–';
         return `<tr data-vmod="${v._i}" data-ara="${esc((v.ad + ' ' + (v.konum || '') + ' ' + (v.kiraci || '')).toLocaleLowerCase('tr'))}" style="cursor:pointer">
-          <td><div class="vt-row"><img class="vthumb" src="${esc(g.src)}" alt="" loading="lazy" onerror="this.remove()"><div><b>${esc(v.ad)}</b>${v.konum ? `<br><span class="sm mut">${esc(v.konum)}</span>` : ''}</div></div></td>
+          <td><div class="vt-row"><img class="vthumb" src="${esc(g.src)}" alt="" decoding="sync" onerror="this.remove()"><div><b>${esc(v.ad)}</b>${v.konum ? `<br><span class="sm mut">${esc(v.konum)}</span>` : ''}</div></div></td>
           <td><i class="dot" style="background:${turR(v.tur || 'diger')}"></i>${v.tur ? turA(v.tur) : 'Gayrimenkul'}</td>
           ${m2 ? `<td>${v.m2 ? nf(v.m2) : '–'}</td>` : ''}
           ${otel ? `<td>${v.oda ? nf(v.oda) : '–'}</td>` : ''}
@@ -3259,7 +3371,7 @@ function sirket(kod) {
         ['İnşaat', p => p.tamamlanma_yuzde != null ? '%' + nf(p.tamamlanma_yuzde) : '–', p => p.tamamlanma_yuzde != null],
         ['Ekspertiz', p => p.ekspertiz > 0 ? `<b>${tl(p.ekspertiz)}</b>` : p.defter > 0 ? tl(p.defter) : '–', p => p.ekspertiz > 0 || p.defter > 0]
       ].filter(c => pj.some(c[2]));
-      return `<h3 style="margin-top:22px">Projeler ve stok dökümü (${pj.length})</h3><p class="sm mut" style="margin:0 0 8px">Satıra tıklayınca proje fotoğrafları, stok/satış dağılımı ve KAP notları açılır.</p><div class="scroll" style="max-height:540px;overflow:auto"><table class="pjtbl"><thead><tr><th>Proje</th>${PK.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${pj.map(p => { const pg = p.gorsel || defGorsel(p.tur, p.ad); return `<tr data-pmod="${p._pi}" style="cursor:pointer"><td><div class="vt-row"><img class="vthumb" src="${esc(pg.src)}" alt="" loading="lazy" onerror="this.remove()"><div><b>${esc(p.ad)}</b>${p.konum ? `<br><span class="sm mut">${esc(p.konum)}</span>` : ''}</div></div></td>${PK.map(c => `<td>${c[1](p)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`;
+      return `<h3 style="margin-top:22px">Projeler ve stok dökümü (${pj.length})</h3><p class="sm mut" style="margin:0 0 8px">Satıra tıklayınca proje fotoğrafları, stok/satış dağılımı ve KAP notları açılır.</p><div class="scroll" style="max-height:540px;overflow:auto"><table class="pjtbl"><thead><tr><th>Proje</th>${PK.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${pj.map(p => { const pg = p.gorsel || defGorsel(p.tur, p.ad); return `<tr data-pmod="${p._pi}" style="cursor:pointer"><td><div class="vt-row"><img class="vthumb" src="${esc(pg.src)}" alt="" decoding="sync" onerror="this.remove()"><div><b>${esc(p.ad)}</b>${p.konum ? `<br><span class="sm mut">${esc(p.konum)}</span>` : ''}</div></div></td>${PK.map(c => `<td>${c[1](p)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`;
     })() : ''}
     ${oz?.notlar ? `<details><summary>Açıklanmayanlar ve çekinceler</summary><p class="sm">${esc(oz.notlar)}</p></details>` : ''}
   </div></section>` : '';
@@ -3654,8 +3766,9 @@ function sirketSonra(kod) {
     };
     an.onclick = e => {
       if (e.target.closest('#tab-pdf')) {
-        const once = S.stum; S.stum = true; uygula();
-        setTimeout(() => { window.print(); S.stum = once; uygula(); }, 250);
+        const pb = e.target.closest('#tab-pdf');
+        if (window._yazdirPdf) window._yazdirPdf(pb, () => { const once = S.stum; S.stum = true; uygula(); return () => { S.stum = once; uygula(); }; });
+        else window.print();
         return;
       }
       const tb = e.target.closest('#tab-tum');
@@ -4377,7 +4490,8 @@ async function git() {
   else if (hsh === 'kesif' || hsh.startsWith('kesif/')) { if (hsh.length > 6) S.ktab = hsh.slice(6); app.innerHTML = SAY.kesif(); SAY.kesif.sonra(); document.title = 'Proje & AVM Keşif · GYO Masası'; }
   else if (hsh === 'kiyas' || hsh.startsWith('kiyas/')) { if (hsh.length > 6) { S.kx = hsh.slice(6).split(',').map(x => decodeURIComponent(x).trim().toUpperCase()); kxNorm(); kaydet(); } app.innerHTML = SAY.kiyas(); SAY.kiyas.sonra(); document.title = (S.kx.length ? S.kx.join(' · ') + ' · ' : '') + 'Karşılaştırma · GYO Masası'; }
   else { const f = SAY[hsh] || SAY.genel; app.innerHTML = f(); if (f.sonra) f.sonra(); document.title = hsh === 'harita' ? 'Harita · GYO Masası' : hsh === 'portfoy' ? 'Portföyüm · GYO Masası' : 'GYO Masası'; }
-  kxBar(); pfBadge();
+  kxBar(); pfBadge(); window._stampPrintMast?.();
+  if (location.search.includes('pdf=1') && window._pdfHazirla) window._pdfHazirla();
   window.scrollTo(0, 0);
 }
 
@@ -4516,6 +4630,137 @@ async function basla() {
   };
   syncTemaIco();
   $('#tema').onclick = () => { S.tema = (S.tema || 'koyu') === 'koyu' ? 'acik' : 'koyu'; kaydet(); document.documentElement.dataset.tema = S.tema; syncTemaIco(); const y = scrollY; git(); scrollTo(0, y); };
+
+  // Kurumsal A4 PDF Yazdırma Motoru: tüm lazy görselleri önceden yükler, decode eder, grafikleri tazeler ve anteti basar
+  const stampPrintMast = () => {
+    const pm = $('#printMast');
+    if (!pm) return;
+    const bas = document.title.replace(/\s*·\s*GYO Masası$/i, '') || 'Piyasa Özeti';
+    const senAd = (SEN && SEN[S.sen]) ? SEN[S.sen] : 'Defter vergisi';
+    const birimTxt = S.birim === 'USD' ? `USD ($ · 1 USD = ${nf(fxUsd(), 2)} TL)` : `TL (1 USD = ${nf(fxUsd(), 2)} TL)`;
+    pm.innerHTML = `
+      <div class="pm-l">
+        <span class="pm-ico"><svg width="13" height="13" viewBox="0 0 64 64" fill="none"><path d="M10 51V33L21 29V51Z" fill="#bfdbfe" fill-opacity=".85"/><path d="M25 51V22L37 18V51Z" fill="#e0f2fe" fill-opacity=".95"/><path d="M41 51V14L54 10V51Z" fill="#fff"/><rect x="8" y="50.5" width="48" height="3.5" rx="1.75" fill="#7dd3fc"/></svg></span>
+        <span class="pm-brand">GYO Masası</span>
+        <span class="pm-sub">Kurumsal Analiz Raporu · ${esc(bas)}</span>
+      </div>
+      <div class="pm-r">
+        <div>Veri: <b>${esc(D.piyasa_zaman || '')}</b> · ${esc(birimTxt)}</div>
+        <div>Vergi varsayımı: <b>${esc(senAd)}</b> · Kaynak: KAP & Fintables</div>
+      </div>`;
+  };
+  const forceLoadAllImages = async (toJpeg = true) => {
+    const imgs = [...document.querySelectorAll('main img')];
+    const beklenen = imgs.map(img => new Promise(resolve => {
+      img.removeAttribute('loading');
+      img.loading = 'eager';
+      img.decoding = 'sync';
+      const bitir = () => {
+        if (img.complete && img.naturalWidth > 0 && img.decode) img.decode().catch(() => {}).finally(resolve);
+        else resolve();
+      };
+      if (img.complete && img.naturalWidth > 0) { bitir(); return; }
+      const src = img.getAttribute('src');
+      if (!src) { resolve(); return; }
+      img.addEventListener('load', bitir, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+      img.src = src;
+    }));
+    await Promise.race([Promise.all(beklenen), new Promise(r => setTimeout(r, 4500))]);
+    // WebP ve aşırı büyük görselleri PDF için hafif, keskin JPEG'e çevir (80MB -> ~1.5MB!)
+    const swapped = [];
+    if (toJpeg) {
+      const cache = new Map();
+      const cv = document.createElement('canvas');
+      const cx = cv.getContext('2d');
+      for (const img of imgs) {
+        if (!img.complete || img.naturalWidth === 0) continue;
+        const src = img.getAttribute('src') || '';
+        if (!src || src.startsWith('data:')) continue;
+        const isWebp = /\.webp(\?|$)/i.test(src);
+        const isThumb = img.classList.contains('vthumb') || img.classList.contains('tthumb') || img.classList.contains('top5-img');
+        const maxW = isThumb ? 220 : 960;
+        if (!isWebp && img.naturalWidth <= maxW) continue;
+        const key = src + '|' + maxW;
+        let durl = cache.get(key);
+        if (!durl) {
+          try {
+            const sc = Math.min(1, maxW / img.naturalWidth);
+            cv.width = Math.max(1, Math.round(img.naturalWidth * sc));
+            cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+            cx.fillStyle = '#ffffff';
+            cx.fillRect(0, 0, cv.width, cv.height);
+            cx.drawImage(img, 0, 0, cv.width, cv.height);
+            durl = cv.toDataURL('image/jpeg', isThumb ? 0.78 : 0.84);
+            cache.set(key, durl);
+          } catch (_) { durl = null; }
+        }
+        if (durl) {
+          swapped.push([img, src]);
+          img.src = durl;
+        }
+      }
+      if (swapped.length) {
+        await Promise.all(swapped.map(([img]) => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+      }
+    }
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return () => { for (const [img, orig] of swapped) img.src = orig; };
+  };
+  let pdfBusy = false;
+  const yazdirPdf = async (btn, expandFn) => {
+    if (pdfBusy) return;
+    pdfBusy = true;
+    const prevTxt = btn ? btn.innerHTML : null;
+    if (btn && btn.id === 'tab-pdf') { btn.textContent = '⏳ Görseller yükleniyor…'; btn.disabled = true; }
+    let restore = null, restoreImgs = null;
+    try {
+      if (expandFn) restore = expandFn();
+      else if (document.querySelectorAll('.spane[hidden]').length) {
+        const once = S.stum; S.stum = true;
+        document.querySelectorAll('.spane').forEach(p => { p.hidden = false; });
+        grafikleriYenile();
+        restore = () => { S.stum = once; const ak = S.stab || 'ozet'; document.querySelectorAll('.spane').forEach(p => { p.hidden = !S.stum && p.dataset.pane !== ak; }); grafikleriYenile(); };
+      }
+      stampPrintMast();
+      grafikleriYenile();
+      restoreImgs = await forceLoadAllImages(true);
+    } catch (_) {}
+    let restored = false;
+    const temizle = () => {
+      if (restored) return;
+      restored = true;
+      if (restoreImgs) { try { restoreImgs(); } catch (_) {} }
+      if (restore) { try { restore(); } catch (_) {} }
+      if (btn && btn.id === 'tab-pdf' && prevTxt != null) { btn.innerHTML = prevTxt; btn.disabled = false; }
+      pdfBusy = false;
+    };
+    const mql = window.matchMedia && window.matchMedia('print');
+    const onMql = ev => { if (!ev.matches) { mql.removeEventListener?.('change', onMql); temizle(); } };
+    if (mql && mql.addEventListener) mql.addEventListener('change', onMql);
+    window.addEventListener('afterprint', temizle, { once: true });
+    window.print();
+    // Yalnızca yazdır penceresi kapandıktan sonra kullanıcı sayfaya dönerse yedek temizlik
+    setTimeout(() => { if (!restored && (!mql || !mql.matches)) window.addEventListener('pointerdown', temizle, { once: true }); }, 1200);
+  };
+  window._stampPrintMast = stampPrintMast;
+  window._yazdirPdf = yazdirPdf;
+  window._pdfHazirla = async () => {
+    document.querySelectorAll('.spane').forEach(p => { p.hidden = false; });
+    stampPrintMast();
+    grafikleriYenile();
+    await forceLoadAllImages(true);
+  };
+  if ($('#pdfBtn')) $('#pdfBtn').onclick = () => yazdirPdf($('#pdfBtn'));
+  window.addEventListener('beforeprint', () => {
+    stampPrintMast();
+    document.querySelectorAll('main img').forEach(img => {
+      img.removeAttribute('loading'); img.loading = 'eager'; img.decoding = 'sync';
+      if ((!img.complete || img.naturalWidth === 0) && img.getAttribute('src')) img.src = img.getAttribute('src');
+    });
+    grafikleriYenile();
+  });
+
   addEventListener('claude:export', e => { if (D._rows && document.querySelector('#tbl')) e.detail.setRows('#tbl', D._rows); });
   git();
 }
