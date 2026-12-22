@@ -26,7 +26,7 @@
 
   const TR_YER = {
     'istanbul': [41.015, 28.979, 'İstanbul'],
-    'ankamall': [39.951, 32.831, 'Ankara'], 'ankara': [39.933, 32.859, 'Ankara'], 'çankaya': [39.900, 32.860, 'Ankara'], 'oran': [39.847, 32.838, 'Ankara'], 'incek': [39.825, 32.725, 'Ankara'], 'gölbaşı': [39.792, 32.807, 'Ankara'], 'yenimahalle': [39.972, 32.810, 'Ankara'], 'keçiören': [39.985, 32.866, 'Ankara'], 'etimesgut': [39.946, 32.675, 'Ankara'], 'polatlı': [39.584, 32.147, 'Ankara'], 'kızılcahamam': [40.471, 32.650, 'Ankara'], 'esenboğa': [40.128, 32.995, 'Ankara'], 'alacaatlı': [39.865, 32.688, 'Ankara'], 'çukurambar': [39.910, 32.810, 'Ankara'], 'gop': [39.898, 32.868, 'Ankara'], 'güneypark': [39.868, 32.845, 'Ankara'], 'altınoran': [39.855, 32.842, 'Ankara'], 'yaşamkent': [39.873, 32.658, 'Ankara'], 'ümitköy': [39.899, 32.705, 'Ankara'], 'mamak': [39.927, 32.918, 'Ankara'], 'sincan': [39.973, 32.581, 'Ankara'], 'akyurt': [40.133, 33.085, 'Ankara'],
+    'ankamall': [39.951, 32.831, 'Ankara'], 'ankara': [39.933, 32.859, 'Ankara'], 'çankaya': [39.900, 32.860, 'Ankara'], 'mühye': [39.874, 32.875, 'Ankara'], 'oran': [39.847, 32.838, 'Ankara'], 'incek': [39.825, 32.725, 'Ankara'], 'gölbaşı': [39.792, 32.807, 'Ankara'], 'yenimahalle': [39.972, 32.810, 'Ankara'], 'keçiören': [39.985, 32.866, 'Ankara'], 'etimesgut': [39.946, 32.675, 'Ankara'], 'polatlı': [39.584, 32.147, 'Ankara'], 'kızılcahamam': [40.471, 32.650, 'Ankara'], 'esenboğa': [40.128, 32.995, 'Ankara'], 'alacaatlı': [39.865, 32.688, 'Ankara'], 'çukurambar': [39.910, 32.810, 'Ankara'], 'gop': [39.898, 32.868, 'Ankara'], 'güneypark': [39.868, 32.845, 'Ankara'], 'altınoran': [39.855, 32.842, 'Ankara'], 'yaşamkent': [39.873, 32.658, 'Ankara'], 'ümitköy': [39.899, 32.705, 'Ankara'], 'mamak': [39.927, 32.918, 'Ankara'], 'sincan': [39.973, 32.581, 'Ankara'], 'akyurt': [40.133, 33.085, 'Ankara'],
     'izmir': [38.423, 27.142, 'İzmir'], 'alsancak': [38.438, 27.143, 'İzmir'], 'konak': [38.419, 27.128, 'İzmir'], 'bayraklı': [38.462, 27.167, 'İzmir'], 'karşıyaka': [38.460, 27.110, 'İzmir'], 'bornova': [38.469, 27.216, 'İzmir'], 'urla': [38.323, 26.764, 'İzmir'], 'çeşme': [38.324, 26.303, 'İzmir'], 'alaçatı': [38.281, 26.377, 'İzmir'], 'torbalı': [38.152, 27.362, 'İzmir'], 'gaziemir': [38.322, 27.128, 'İzmir'], 'menemen': [38.607, 27.069, 'İzmir'], 'buca': [38.387, 27.176, 'İzmir'], 'narlıdere': [38.397, 26.999, 'İzmir'], 'seferihisar': [38.196, 26.839, 'İzmir'], 'çiğli': [38.497, 27.058, 'İzmir'],
     'antalya': [36.896, 30.713, 'Antalya'], 'belek': [36.862, 31.055, 'Antalya'], 'serik': [36.916, 31.100, 'Antalya'], 'kemer': [36.597, 30.560, 'Antalya'], 'alanya': [36.544, 31.995, 'Antalya'], 'manavgat': [36.786, 31.443, 'Antalya'], 'lara': [36.854, 30.785, 'Antalya'], 'kundu': [36.857, 30.862, 'Antalya'], 'kepez': [36.937, 30.710, 'Antalya'], 'muratpaşa': [36.884, 30.705, 'Antalya'], 'konyaaltı': [36.865, 30.630, 'Antalya'], 'kaş': [36.201, 29.637, 'Antalya'], 'döşemealtı': [37.022, 30.608, 'Antalya'], 'aksu': [36.947, 30.852, 'Antalya'],
     'muğla': [37.215, 28.363, 'Muğla'], 'kızılbük': [36.809, 28.234, 'Muğla'], 'bodrum': [37.034, 27.430, 'Muğla'], 'marmaris': [36.855, 28.274, 'Muğla'], 'fethiye': [36.651, 29.126, 'Muğla'], 'milas': [37.316, 27.784, 'Muğla'], 'datça': [36.726, 27.686, 'Muğla'], 'dalaman': [36.766, 28.802, 'Muğla'], 'ortaca': [36.839, 28.764, 'Muğla'], 'köyceğiz': [36.968, 28.688, 'Muğla'], 'ula': [37.104, 28.416, 'Muğla'],
@@ -290,8 +290,11 @@
     };
     applyBasemap();
 
-    // Tema (Koyu / Açık) değişince harita katmanını da anında senkronize et
-    const themeObs = new MutationObserver(() => { if (basemap === 'auto') applyBasemap(); });
+    // Tema (Koyu / Açık) değişince harita katmanını da anında senkronize et (PDF yazdırmada gereksiz yükleme yapma)
+    const themeObs = new MutationObserver(() => {
+      if (document.documentElement.classList.contains('printing')) return;
+      if (basemap === 'auto') applyBasemap();
+    });
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
     const markerLayer = L.layerGroup().addTo(map);

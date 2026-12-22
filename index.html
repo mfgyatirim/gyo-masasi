@@ -574,9 +574,9 @@ table.hmat td.cur{outline:2px solid var(--acc);outline-offset:-1px}
 .pf-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card2);margin:14px 0}
 .pf-form input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:14px Inter;min-height:36px}
 .fmod-ta{width:100%;min-height:130px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px ui-monospace,Consolas,monospace;resize:vertical}
-/* Kurumsal A4 PDF / Yazdırma Analist Raporu (v2) */
+/* Kurumsal A4 PDF / Yazdırma Analist Raporu (v3) */
 .print-mast{display:none}
-@page{size:A4 portrait;margin:11mm 10mm 13mm 10mm}
+@page{size:A4 portrait;margin:11mm 10mm 13mm 10mm;background:#ffffff}
 @media print{
   html,body,*,*::before,*::after{
     -webkit-print-color-adjust:exact!important;
@@ -588,7 +588,8 @@ table.hmat td.cur{outline:2px solid var(--acc);outline-offset:-1px}
     text-shadow:none!important;
     filter:none!important;
   }
-  :root,[data-tema=koyu],[data-tema=acik]{
+  :root,html,body,[data-tema=koyu],[data-tema=acik]{
+    color-scheme:light!important;
     --bg:#ffffff;--card:#ffffff;--card2:#f6f7f9;--bg2:#ffffff;--bg3:#f6f7f9;
     --ink:#111827;--ink2:#374151;--mut:#5b6472;--line:#d5dbe5;--line2:#e5e9f0;
     --acc:#1456c4;--acc2:#dbeafe;--rose:#1456c4;--blue:#1967e2;--aqua:#0d9488;
@@ -597,7 +598,7 @@ table.hmat td.cur{outline:2px solid var(--acc);outline-offset:-1px}
     --chipbg:#e8f1fc;--chipink:#0d3d78;--subbg:#f1f5f9;--warnbg:#fffbeb;
     --shadow:none;
   }
-  html,body{background:#fff!important;color:#111827!important;font-size:9.5pt!important;line-height:1.42!important;margin:0!important;padding:0!important;width:100%!important;overflow:visible!important}
+  html,body{background:#ffffff!important;background-color:#ffffff!important;color:#111827!important;font-size:9.4pt!important;line-height:1.4!important;margin:0!important;padding:0!important;width:100%!important;overflow:visible!important}
   main{padding:0!important}
   /* Kurumsal Rapor Üst Anteti */
   .print-mast{
@@ -662,7 +663,13 @@ table.hmat td.cur{outline:2px solid var(--acc);outline-offset:-1px}
   .vk-kpi>div b,.vk-stok>div b{font-size:10.5pt!important}
   .vk-kpi>div small,.vk-stok>div small{font-size:7pt!important}
   .top5-grid,.eko-mgrid,.kgrid,.oz-grid,.kx-empty-grid,.opkl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-  .top5-card,.eko-mcard,.opk,.tfrs-card,.kira,.sehir-box,.chart-card,.gmc-box,.warn{break-inside:avoid!important;page-break-inside:avoid!important}
+  .top5-card,.eko-mcard,.opk,.tfrs-card,.kira,.satis,.sehir-box,.chart-card,.gmc-box,.warn,.grid3,.bars,.bwrap,.pkeep,.vsat{break-inside:avoid!important;page-break-inside:avoid!important}
+  /* Başlayan hiçbir konu başlığı sayfa altında sarkmasın: ana bölümler temiz sayfa başı, kompakt bölümler bütün kalır */
+  #k-deg,#k-pddd,#k-gelir,#k-tem,#k-kontrol{break-inside:avoid!important;page-break-inside:avoid!important}
+  #k-vitrin,#k-nav,#k-bolum,#k-ceyrek,#k-varlik,#k-op,#k-not{break-before:page!important;page-break-before:always!important}
+  #k-ozet+.spane #k-vitrin{border-top:0!important}
+  .grid3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  img{image-rendering:high-quality}
   .tfrs-card{padding:10px 12px!important;margin-top:10px!important;background:#fffbf5!important;border:1px solid #fdba74!important}
   .tfrs-note,.tfrs-alert{font-size:8.3pt!important;padding:7px 9px!important}
   /* Grafikler ve Ağaç Haritası: A4 Genişliğine Kusursuz Sığdırma */
@@ -1096,7 +1103,7 @@ function cizgi(el, o) {
   const yf = o.yf || (v => nf(v, 2));
   const gid = 'cg' + Math.random().toString(36).slice(2, 8);
   el._ciz = () => {
-    const W = el.clientWidth; if (!W) return;
+    const W = el.clientWidth > 80 ? el.clientWidth : 740;
     const H = o.h || Math.max(250, Math.min(370, W * 0.34));
     const m = { l: o.ml || 44, r: o.sonEtiket ? 54 : 18, t: 16, b: 28 };
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
@@ -1203,7 +1210,7 @@ function sutun(el, o) {
   const tip = document.createElement('div'); tip.className = 'tip'; el.appendChild(tip);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(svg);
   el._ciz = () => {
-    const W = el.clientWidth; if (!W) return;
+    const W = el.clientWidth > 80 ? el.clientWidth : 740;
     const H = o.h || 260, m = { l: 58, r: 8, t: 14, b: 26 };
     const all = o.seri.flatMap(s => s.v).filter(v => v != null);
     let y0 = Math.min(0, ...all), y1 = Math.max(0, ...all); if (y1 === y0) y1 = y0 + 1;
@@ -2982,7 +2989,7 @@ function vitrin(s) {
     blok.push({ k: 'yag', html: `<div class="vbas"><h3>${yagBas}</h3>${kiraT > 0 ? `<span class="tag">yıllık kira / gelir ${tl(kiraT)}${top ? ' · ' + yz0(kiraT / top, 1) + ' getiri' : ''}</span>` : ''}</div>
       <div class="vgrid has-pic">${ilk.map(kart).join('')}</div>
       ${kalan.length ? `<details class="opdaha" style="margin-top:12px"><summary>Diğer ${kalan.length} varlığı göster (toplam ${L.length})</summary><div class="vgrid has-pic" style="margin-top:12px">${kalan.map(kart).join('')}</div></details>` : ''}
-      ${L.length > 2 ? `<div style="margin-top:20px"><div class="vbas"><h3>Portföy ağırlık haritası</h3><span class="mut sm">kutu alanı ekspertiz değeri · ayrıntı için tıkla</span></div>${turlar.length > 1 ? `<div class="leg">${turlar.map(t => `<span><i style="background:${turR(t)}"></i>${turA(t)}</span>`).join('')}</div>` : ''}<div class="tmap" id="c-vitrin" style="height:${L.length > 12 ? 270 : 210}px"></div></div>` : ''}
+      ${L.length > 2 ? `<div class="pkeep" style="margin-top:20px"><div class="vbas"><h3>Portföy ağırlık haritası</h3><span class="mut sm">kutu alanı ekspertiz değeri · ayrıntı için tıkla</span></div>${turlar.length > 1 ? `<div class="leg">${turlar.map(t => `<span><i style="background:${turR(t)}"></i>${turA(t)}</span>`).join('')}</div>` : ''}<div class="tmap" id="c-vitrin" style="height:${L.length > 12 ? 270 : 210}px"></div></div>` : ''}
       <p class="src" style="margin-top:10px">Kaynak: ${esc(P.kay)}${L.some(v => v.ltm > 0) ? ' ve KAP bölüm gelirleri (son 12 ay)' : ''}. ${L.length > 6 ? 'Tam liste ve sıralama için "Portföy & Operasyon" sekmesine geçebilirsiniz.' : ''}</p>` });
   }
   // 2) satış, teslim & stok temposu (satis_adet, teslim_adet, stok_adet veya satis_tutar olan tüm geliştiriciler!)
@@ -3304,10 +3311,10 @@ function sirket(kod) {
       <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Çeyrek</th><th>Hasılat</th><th>Yıllık</th><th>Çeyreklik</th><th>Brüt kâr</th><th>Yıllık</th><th>Faaliyet kârı</th><th>Net kâr</th></tr></thead><tbody>
         ${son8.map(r => `<tr><td>${qAd(r.d)}</td><td>${tl(r.h)}</td><td>${pc(yoyOf(r, 'h'))}</td><td>${pc(qoqOf(r, 'h'))}</td><td>${tl(r.b)}</td><td>${pc(yoyOf(r, 'b'))}</td><td>${tl(r.f)}</td><td>${tl(r.n)}</td></tr>`).join('')}
       </tbody></table></div>
-      ${ertVar && !(opqVar && stoklu) ? `<h3 style="margin-top:26px">Teslim edilmemiş satışlar: ertelenmiş gelir ve stok</h3>
+      ${ertVar && !(opqVar && stoklu) ? `<div class="pkeep" style="margin-top:24px"><h3>Teslim edilmemiş satışlar: ertelenmiş gelir ve stok</h3>
       <p class="sm">TFRS 15'e göre konut satışı, anahtar ya da tapu teslim edilene kadar hasılata yazılmaz. <a href="#mevzuat">Ayrıntılı açıklama</a></p>
       <div class="leg"><span><i class="ln" style="background:var(--org)"></i>Ertelenmiş gelir</span><span><i class="ln" style="background:var(--aqua)"></i>Stoklar</span></div>
-      <div class="chart" id="c-ertg"></div>` : ''}
+      <div class="chart" id="c-ertg"></div></div>` : ''}
     </div></section>`;
   }
   // Portföy & Operasyon sekmesi — TEK BİRLEŞİK VARLIK TABLOSU + Stok + Projeler + Operasyon + Bilanço Riski
@@ -3346,8 +3353,8 @@ function sirket(kod) {
   const qHuc = (v, f) => v == null ? '<span class="mut">–</span>' : f(v);
   const opqHtml = opqVar ? `<h3 style="margin-top:6px">2025 başından bu yana çeyrek çeyrek</h3>
     <p class="sm mut">Her çeyrek kendi içinde (kümülatif değil); kümülatif açıklamaların farkıyla bulunanlar <sup class="hs">h</sup> ile işaretli. Stok ve ertelenmiş gelir bilançodan, reel.</p>
-    ${oq && (oq.satis_adet || oq.teslim_adet || oq.stok_adet) ? `<div class="leg">${oq.satis_adet ? '<span><i style="background:var(--blue)"></i>Satılan (adet)</span>' : ''}${oq.teslim_adet ? '<span><i style="background:var(--aqua)"></i>Teslim edilen (adet)</span>' : ''}${stokCiz(oq) ? '<span><i style="background:var(--dusk)"></i>Satılmamış stok (adet, dönem sonu)</span>' : ''}</div><div class="chart" id="c-opadet"></div>` : ''}
-    ${stoklu ? `<div class="leg" style="margin-top:12px"><span><i class="ln" style="background:var(--aqua)"></i>Stoklar (TL)</span><span><i class="ln" style="background:var(--org)"></i>Ertelenmiş gelir (TL)</span></div><div class="chart" id="c-opstok"></div>` : ''}
+    ${oq && (oq.satis_adet || oq.teslim_adet || oq.stok_adet) ? `<div class="pkeep"><div class="leg">${oq.satis_adet ? '<span><i style="background:var(--blue)"></i>Satılan (adet)</span>' : ''}${oq.teslim_adet ? '<span><i style="background:var(--aqua)"></i>Teslim edilen (adet)</span>' : ''}${stokCiz(oq) ? '<span><i style="background:var(--dusk)"></i>Satılmamış stok (adet, dönem sonu)</span>' : ''}</div><div class="chart" id="c-opadet"></div></div>` : ''}
+    ${stoklu ? `<div class="pkeep" style="margin-top:12px"><div class="leg"><span><i class="ln" style="background:var(--aqua)"></i>Stoklar (TL)</span><span><i class="ln" style="background:var(--org)"></i>Ertelenmiş gelir (TL)</span></div><div class="chart" id="c-opstok"></div></div>` : ''}
     <div class="scroll" style="margin-top:14px"><table class="opq"><thead><tr><th>Çeyrek</th>${oq?.satis_adet ? '<th>Satılan</th>' : ''}${oq?.satis_tutar ? '<th>Satış tutarı</th>' : ''}${oq?.teslim_adet ? '<th>Teslim</th>' : ''}${oq?.stok_adet ? '<th>Satılmamış stok</th>' : ''}<th>Stoklar</th><th>Değişim</th><th>Ertelenmiş gelir</th><th>Hasılat</th><th style="min-width:180px">Biten / teslimi başlayan</th>${oq?.not?.some(Boolean) ? '<th style="min-width:220px">Not</th>' : ''}</tr></thead><tbody>
     ${qL.slice().reverse().map(d => { const r = cqm[d] || {}, p = cqm[(() => { const [y, a] = d.split('/').map(Number); return a === 3 ? `${y - 1}/12` : `${y}/${a - 3}`; })()] || {}; const dst = r.stok != null && p.stok != null ? r.stok - p.stok : null; const b = bitenQ(d);
       return `<tr><td><b>${qAd(d)}</b>${hes(d)}</td>${oq?.satis_adet ? `<td>${qHuc(oqv('satis_adet', d), v => nf(v) + ' adet')}</td>` : ''}${oq?.satis_tutar ? `<td>${qHuc(oqv('satis_tutar', d), tl)}</td>` : ''}${oq?.teslim_adet ? `<td>${qHuc(oqv('teslim_adet', d), v => nf(v) + ' adet')}</td>` : ''}${oq?.stok_adet ? `<td>${qHuc(oqv('stok_adet', d), v => nf(v) + ' adet')}</td>` : ''}<td>${tl(r.stok)}</td><td>${dst == null ? '–' : `<span class="${dst < 0 ? 'neg' : 'pos'}">${dst > 0 ? '+' : ''}${tl(dst)}</span>`}</td><td>${tl(r.ertg)}</td><td>${tl(r.h)}</td><td class="sm">${b.length ? b.map(x => `<span class="chip2">${esc(x.ad)}${x.toplam_bb ? ' · ' + nf(x.toplam_bb) + ' BB' : ''}</span>`).join(' ') : '<span class="mut">–</span>'}</td>${oq?.not?.some(Boolean) ? (() => { const i = oq.ceyrekler.indexOf(d), n = i < 0 ? '' : (oq.not[i] || ''); return `<td class="sm mut" style="white-space:normal;max-width:280px" title="${esc(n)}">${esc(n.length > 150 ? n.slice(0, 148) + '…' : n)}</td>`; })() : ''}</tr>`; }).join('')}
@@ -3579,7 +3586,7 @@ function sirket(kod) {
     ${vitrin(s)}
     ${degHtml}
     ${kNotHtml}
-    <section class="band alt"><div class="in">
+    <section class="band alt" id="k-pddd"><div class="in">
       <h2>PD/DD: ${s.kod} ve sektör medyanı</h2>
       <p class="lead">Son ${GY} yıldaki iki haftalık kapanışlar; gri çizgi sektör medyanı, kesikli çizgi defter değeri (1,00).</p>
       <div class="leg"><span><i class="ln" style="background:var(--rose)"></i>${s.kod} PD/DD</span><span><i class="ln" style="background:var(--dusk)"></i>Sektör medyanı</span></div>
@@ -3592,7 +3599,7 @@ function sirket(kod) {
       <h2 style="margin-bottom:4px">Değerleme: NAV, ${s.satis && !(s.kira && s.kira.pay >= 0.3) ? 'satış' : 'kira'} çarpanı ve bilanço</h2>
       ${kiraBlok(s)}${satisBlok(s)}
       ${s.kira && s.kira.pay >= 0.3 && s.kira.carpan > 0 ? '<div id="kiraMev"></div>' : ''}
-      <div class="grid2" style="margin-top:22px">
+      <div class="grid2 pkeep" style="margin-top:22px">
         <div><h3>NAV köprüsü</h3>
           <p class="mut sm">Ertelenmiş vergi bilançoda %${nf(h.r)} ile ölçülmüş (${esc(s.ev.not)}).${!s.gyo ? ' GYO olmadığı için GYO vergi senaryoları bu şirkette oranı değiştirmez.' : ''} Senaryo:</p>
           <div class="seg" id="sen">${Object.entries(SEN).map(([k, a]) => `<button data-k="${k}" class="${S.sen === k ? 'on' : ''}">${a}</button>`).join('')}</div>
@@ -3841,6 +3848,8 @@ function sirketSonra(kod) {
     }
   }
   grafikleriYenile();
+  // Şirket sayfasındaki tüm görselleri arka planda hemen decode et (Ctrl+P'de boş kart kalmasın)
+  document.querySelectorAll('#app img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
 }
 
 // ---------- Sektör Haritası (#harita) ----------
@@ -4667,20 +4676,22 @@ async function basla() {
       img.src = src;
     }));
     await Promise.race([Promise.all(beklenen), new Promise(r => setTimeout(r, 4500))]);
-    // WebP ve aşırı büyük görselleri PDF için hafif, keskin JPEG'e çevir (80MB -> ~1.5MB!)
+    // Yalnızca WebP (PDF desteklemez, 20MB şişirir) veya 2400px üstü devasa dosyaları yüksek çözünürlüklü HD JPEG'e çevir; normal JPG'lere dokunma!
     const swapped = [];
     if (toJpeg) {
       const cache = new Map();
       const cv = document.createElement('canvas');
       const cx = cv.getContext('2d');
+      cx.imageSmoothingEnabled = true;
+      cx.imageSmoothingQuality = 'high';
       for (const img of imgs) {
         if (!img.complete || img.naturalWidth === 0) continue;
         const src = img.getAttribute('src') || '';
         if (!src || src.startsWith('data:')) continue;
         const isWebp = /\.webp(\?|$)/i.test(src);
         const isThumb = img.classList.contains('vthumb') || img.classList.contains('tthumb') || img.classList.contains('top5-img');
-        const maxW = isThumb ? 220 : 960;
-        if (!isWebp && img.naturalWidth <= maxW) continue;
+        const maxW = isThumb ? 600 : 2000;
+        if (!isWebp && img.naturalWidth <= 2400) continue;
         const key = src + '|' + maxW;
         let durl = cache.get(key);
         if (!durl) {
@@ -4691,7 +4702,7 @@ async function basla() {
             cx.fillStyle = '#ffffff';
             cx.fillRect(0, 0, cv.width, cv.height);
             cx.drawImage(img, 0, 0, cv.width, cv.height);
-            durl = cv.toDataURL('image/jpeg', isThumb ? 0.78 : 0.84);
+            durl = cv.toDataURL('image/jpeg', isThumb ? 0.92 : 0.94);
             cache.set(key, durl);
           } catch (_) { durl = null; }
         }
@@ -4714,7 +4725,11 @@ async function basla() {
     const prevTxt = btn ? btn.innerHTML : null;
     if (btn && btn.id === 'tab-pdf') { btn.textContent = '⏳ Görseller yükleniyor…'; btn.disabled = true; }
     let restore = null, restoreImgs = null;
+    const prevTema = document.documentElement.dataset.tema || S.tema || 'koyu';
     try {
+      // Koyu modda A4 kâğıt kenar boşluklarının siyah basılmasını kesin olarak önle
+      document.documentElement.classList.add('printing');
+      document.documentElement.dataset.tema = 'acik';
       if (expandFn) restore = expandFn();
       else if (document.querySelectorAll('.spane[hidden]').length) {
         const once = S.stum; S.stum = true;
@@ -4730,6 +4745,8 @@ async function basla() {
     const temizle = () => {
       if (restored) return;
       restored = true;
+      document.documentElement.dataset.tema = prevTema;
+      document.documentElement.classList.remove('printing');
       if (restoreImgs) { try { restoreImgs(); } catch (_) {} }
       if (restore) { try { restore(); } catch (_) {} }
       if (btn && btn.id === 'tab-pdf' && prevTxt != null) { btn.innerHTML = prevTxt; btn.disabled = false; }
@@ -4746,19 +4763,34 @@ async function basla() {
   window._stampPrintMast = stampPrintMast;
   window._yazdirPdf = yazdirPdf;
   window._pdfHazirla = async () => {
+    document.documentElement.classList.add('printing');
+    document.documentElement.dataset.tema = 'acik';
     document.querySelectorAll('.spane').forEach(p => { p.hidden = false; });
     stampPrintMast();
     grafikleriYenile();
     await forceLoadAllImages(true);
   };
   if ($('#pdfBtn')) $('#pdfBtn').onclick = () => yazdirPdf($('#pdfBtn'));
+  let bpPrevTema = null;
   window.addEventListener('beforeprint', () => {
+    if (!pdfBusy) {
+      bpPrevTema = document.documentElement.dataset.tema || S.tema || 'koyu';
+      document.documentElement.classList.add('printing');
+      document.documentElement.dataset.tema = 'acik';
+    }
     stampPrintMast();
     document.querySelectorAll('main img').forEach(img => {
       img.removeAttribute('loading'); img.loading = 'eager'; img.decoding = 'sync';
       if ((!img.complete || img.naturalWidth === 0) && img.getAttribute('src')) img.src = img.getAttribute('src');
     });
     grafikleriYenile();
+  });
+  window.addEventListener('afterprint', () => {
+    if (!pdfBusy && bpPrevTema) {
+      document.documentElement.dataset.tema = bpPrevTema;
+      document.documentElement.classList.remove('printing');
+      bpPrevTema = null;
+    }
   });
 
   addEventListener('claude:export', e => { if (D._rows && document.querySelector('#tbl')) e.detail.setRows('#tbl', D._rows); });
