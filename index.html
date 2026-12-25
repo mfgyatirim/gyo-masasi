@@ -826,12 +826,12 @@ abbr.jrg{text-decoration:underline dotted color-mix(in srgb,var(--acc) 60%,trans
   [/^(pd\/dd|medyan pd\/dd)$/i,'PD / DD (Piyasa / Defter Değeri)','Hissenin piyasa değerinin ana ortaklık özkaynağına oranı.','1,00 altı = şirket defter değerinin altında (iskontolu) fiyatlanıyor'],
   [/^(nav|nav isk\.?|nav iskontosu|medyan nav isk\.?)$/i,'NAV İskontosu (Net Aktif Değer)','Piyasa değerinin düzeltilmiş özkaynaktan (ertelenmiş vergi senaryosu + derin incelenenlerde stok ekspertiz farkı dahil) yüzde kaç ucuz veya pahalı olduğu.','−%60 = şirket düzeltilmiş net aktif değerinin %60 altında işlem görüyor'],
   [/^(yüzdelik)$/i,'Tarihsel PD/DD Yüzdeliği','Bugünkü PD/DD çarpanının şirketin kendi son 2,5 yıllık geçmişindeki sırası.','0 = son 2,5 yılın en ucuz dibi · 100 = en pahalı zirvesi'],
-  [/^(fd\s*\/\s*kira|kira ağırlıklı medyan fd\s*\/\s*kira)$/i,'FD / Kira (Brüt ve Net Çarpan)','Firma Değerinin (PD + Net Borç + Azınlık) son 12 aylık kira gelirine oranı. Alttaki "net" satırı ortak alan giderleri düşülmüş Net Kira / Brüt Kâr (NOI) çarpanını verir.','Ortak alan yansıtması yüksek AVM şirketlerini kıyaslarken alttaki net çarpana bakın'],
-  [/^(ekspertiz|ekspertiz değeri|ekspertiz kira çarpanı)$/i,'Ekspertiz Değeri / Çarpanı','SPK lisanslı bağımsız değerleme kuruluşunun gayrimenkul için tespit ettiği piyasa değeri (veya bu değerin yıllık kiraya oranı).'],
-  [/^(piyasa\s*\/\s*eksp\.?)$/i,'Piyasa / Ekspertiz Oranı','Borsanın biçtiği FD/kira çarpanının değerleme raporlarındaki ekspertiz kira çarpanına oranı.','%50 = piyasa varlıklara ekspertiz değerinin yarısını ödüyor'],
+  [/^(fd\s*\/\s*(net\s*)?kira(\s*\(yıl\))?|kira ağırlıklı medyan fd\s*\/\s*(net\s*)?kira)$/i,'FD / Net Kira (NOI Çarpanı)','Firma Değerinin (PD + Net Borç + Azınlık) ortak alan ve doğrudan işletme giderleri düşüldükten sonraki son 12 aylık Net Kira gelirine (Brüt Kâr / NOI) oranı.','Firma Değeri ÷ Son 12A Net Kira (NOI) · Ortak alan yansıtmalarından arındırılmış gerçek çarpan'],
+  [/^(ekspertiz|ekspertiz değeri|ekspertiz (net )?kira( çarpanı)?)$/i,'Ekspertiz Değeri / Net Kira Çarpanı','SPK lisanslı bağımsız değerleme kuruluşunun gayrimenkul için tespit ettiği piyasa değeri (veya YAG ekspertiz değerinin yıllık net kiraya / NOI\'ye oranı).','YAG Ekspertiz Değeri ÷ Son 12A Net Kira (NOI)'],
+  [/^(piyasa\s*\/\s*eksp\.?)$/i,'Piyasa / Ekspertiz Oranı','Borsanın biçtiği FD / net kira çarpanının değerleme raporlarındaki ekspertiz net kira çarpanına oranı (FD ÷ YAG).','%50 = piyasa varlıklara ekspertiz değerinin yarısını ödüyor'],
   [/^(kira getirisi|piyasa kira getirisi|ekspertiz getirisi|net getiri)$/i,'Net Kira Getirisi (NOI Verimi)','Kira bölümlerinin son 12 aylık brüt kârının (ortak alan ve doğrudan işletme giderleri düşüldükten sonraki net kiranın) Firma Değerine oranı.','Net Kira (Brüt Kâr / NOI) ÷ Firma Değeri'],
-  [/^(ima edilen getiri|getiri)$/,'İma Edilen Yıllık Getiri (Cap Rate)','Gayrimenkulün yıllık kira gelirinin ekspertiz değerine oranı.','Yıllık Kira ÷ Ekspertiz Değeri · Yüksek oran = daha hızlı kendini amorti eder'],
-  [/^(yıllık kira(\s*\/\s*gelir)?|12a?\s*kira(\s*geliri)?|kira geliri)$/,'Yıllık Kira (Brüt & Net / NOI)','Üst satır son 12 aylık brüt kira hasılatı (bazı AVM şirketlerinde elektrik/su/ortak alan yansıtmaları dahil). Alttaki soluk "net" satırı doğrudan maliyetler düşüldükten sonraki Net Kira / Brüt Kâr (NOI) tutarıdır.','Gerçek kira gücü ve kıyas için alttaki net (NOI) satırına bakın'],
+  [/^(ima edilen getiri|getiri)$/i,'İma Edilen Yıllık Getiri (Cap Rate)','Gayrimenkulün yıllık kira gelirinin ekspertiz değerine oranı.','Yıllık Kira ÷ Ekspertiz Değeri · Yüksek oran = daha hızlı kendini amorti eder'],
+  [/^(yıllık (net )?kira(\s*\/\s*gelir)?|12a?\s*(net\s*)?kira(\s*geliri)?|kira geliri)$/i,'Yıllık Net Kira (NOI)','Ortak alan ve doğrudan işletme giderleri düşüldükten sonra kalan son 12 aylık Net Kira geliri (Brüt Kâr / NOI). Alttaki soluk "brüt" satırı yansıtmalar dahil brüt kira hasılatını gösterir.','Net Kira (Brüt Kâr / NOI) · AVM ve ofis şirketlerini birebir kıyaslamak için esas tutar'],
   [/^(gla\s*\/\s*kapasite|m²|kapasite)$/,'GLA / Kapasite (Brüt Kiralanabilir Alan)','AVM, ofis veya lojistik tesiste kiracılara kiralanabilen toplam alan (m²); otellerde oda kapasitesi.'],
   [/^(doluluk)$/i,'Doluluk Oranı','Kiralanabilir alanın veya otel odalarının kiracılı/dolu olan yüzdesi. "~" işareti şirketin açıkladığı portföy ortalamasını belirtir.'],
   [/^(fd\s*\/\s*hasılat)$/i,'FD / Hasılat','Firma Değerinin son 12 aylık teslim edilmiş hasılata oranı. Konut şirketlerinde teslim dönemine göre sert oynayabilir; Ertelenmiş Gelirle birlikte okuyun.'],
@@ -986,7 +986,8 @@ const SOZLUK = {
   'GLA': 'Brüt Kiralanabilir Alan (Gross Leasable Area): AVM veya ofiste kiracılara kiralanabilen toplam m².',
   'ADR': 'Ortalama Günlük Oda Fiyatı (Average Daily Rate): Otelcilikte satılan oda başına ortalama gecelik gelir.',
   'ASKGP': 'Arsa Satışı Karşılığı Gelir Paylaşımı: Emlak Konut GYO\'nun yüklenicilerle yaptığı gelir paylaşımı ihale modeli.',
-  'FD / kira': 'Firma Değeri / Son 12 Ay Kira Geliri: Şirketin net borcu dahil kaç yıllık kirasına fiyatlandığını gösterir (düşük = ucuz).',
+  'FD / net kira': 'Firma Değeri / Son 12 Ay Net Kira (Brüt Kâr / NOI): Ortak alan ve doğrudan giderler düşüldükten sonra şirketin kaç yıllık net kirasına fiyatlandığını gösterir (düşük = ucuz).',
+  'FD / kira': 'Firma Değeri / Son 12 Ay Net Kira (NOI): Sitede ortak alan gider yansıtmalarından arındırılmış net kira (brüt kâr / NOI) çarpanı esas alınır (düşük = ucuz).',
   'FD / hasılat': 'Firma Değeri / Son 12 Ay Hasılat: Konut geliştiricilerde şirketin kaç yıllık satışına fiyatlandığını gösterir.',
   'TMS 29': 'Enflasyon Muhasebesi: Geçmiş dönem mali verilerini bugünkü TL satın alma gücüne taşır; büyüme oranları reeldir.',
   'TFRS 15': 'Hasılat Standardı: Konut satışları sözleşme anında değil, tapu veya anahtar tesliminde gelir tablosuna yazılır.',
@@ -1030,14 +1031,18 @@ const kaydet = () => { try { localStorage.setItem('gyo-masa', JSON.stringify(S))
 function fiyatlarUygula() {
   if (!D?.sirketler) return;
   for (const s of D.sirketler) {
-    if (!s._orig) s._orig = { fiyat: s.fiyat, gunluk: s.gunluk, pd: s.pd, temV: s.tem?.verim ?? null, kiraC: s.kira?.carpan ?? null, satH: s.satis?.c_h ?? null, satB: s.satis?.c_b ?? null, satS: s.satis?.c_stok ?? null };
+    if (!s._orig) s._orig = { fiyat: s.fiyat, gunluk: s.gunluk, pd: s.pd, temV: s.tem?.verim ?? null, kiraFd: s.kira?.fd ?? null, kiraC: s.kira?.carpan ?? null, kiraG: s.kira?.getiri ?? null, satH: s.satis?.c_h ?? null, satB: s.satis?.c_b ?? null, satS: s.satis?.c_stok ?? null };
     const ov = S.fiyatOvr[s.kod];
     if (ov > 0) {
       s.fiyat = ov;
       s.pd = (s.pay * ov) / 1000;
       if (s.tem && s.tem.k12 > 0) s.tem.verim = s.tem.k12 / ov;
       const fd = s.pd + (s.b.nb || 0) + Math.max(0, (s.b.top_ozk || s.b.ozk) - s.b.ozk);
-      if (s.kira && s.kira.kira > 0) s.kira.carpan = fd / s.kira.kira;
+      if (s.kira) {
+        s.kira.fd = fd;
+        if (s.kira.ltm > 0) s.kira.carpan = fd > 0 ? fd / s.kira.ltm : null;
+        if (s.kira.ltm_b > 0) s.kira.getiri = fd > 0 ? s.kira.ltm_b / fd : null;
+      }
       if (s.satis) {
         if (s.satis.ttm_h > 0) s.satis.c_h = fd / s.satis.ttm_h;
         if (s.satis.ttm_b > 0) s.satis.c_b = fd / s.satis.ttm_b;
@@ -1046,13 +1051,19 @@ function fiyatlarUygula() {
     } else {
       s.fiyat = s._orig.fiyat; s.gunluk = s._orig.gunluk; s.pd = s._orig.pd;
       if (s.tem && s._orig.temV != null) s.tem.verim = s._orig.temV;
-      if (s.kira && s._orig.kiraC != null) s.kira.carpan = s._orig.kiraC;
+      if (s.kira) {
+        if (s._orig.kiraFd != null) s.kira.fd = s._orig.kiraFd;
+        if (s._orig.kiraC != null) s.kira.carpan = s._orig.kiraC;
+        if (s._orig.kiraG != null) s.kira.getiri = s._orig.kiraG;
+      }
       if (s.satis) { s.satis.c_h = s._orig.satH; s.satis.c_b = s._orig.satB; s.satis.c_stok = s._orig.satS; }
     }
   }
 }
 
 // ---------- hesaplar ----------
+const kiraNetC = k => (!k || k.fd == null || k.fd <= 0) ? null : (k.ltm_b > 0 ? k.fd / k.ltm_b : (k.carpan ?? null));
+const kiraNetEksp = (s, k) => (s?.b?.yag > 0 && k?.ltm_b > 0) ? (s.b.yag / k.ltm_b) : (k?.ekspertiz ?? null);
 const med = a => { a = a.filter(v => v != null && isFinite(v)).sort((x, y) => x - y); if (!a.length) return null; const m = a.length / 2; return a.length % 2 ? a[m | 0] : (a[m - 1] + a[m]) / 2; };
 const q = (a, p) => { a = a.filter(v => v != null).sort((x, y) => x - y); if (!a.length) return null; const i = (a.length - 1) * p, lo = Math.floor(i); return a[lo] + (a[Math.ceil(i)] - a[lo]) * (i - lo); };
 let GY = '2,5', SON_D = '', SON_DA = '';
@@ -1470,9 +1481,12 @@ function birBakis(s, h) {
   const c = [], k = s.kira, ch = cey(s, 'h'), oq = s.ozel?.opq;
   const bolge = h.pctl == null ? '' : h.pctl < 0.2 ? '; son ' + GY + ' yılın en ucuz bölgesinde' : h.pctl > 0.8 ? '; son ' + GY + ' yılın en pahalı bölgesinde' : '';
   c.push(`Piyasa değeri <b>${tl(s.pd)}</b>; düzeltilmiş NAV'ın <b>${h.isk < 0 ? '%' + nf(-h.isk * 100) + ' altında' : '%' + nf(h.isk * 100) + ' üstünde'}</b> (PD/DD ${nf(h.pddd, 2)}${bolge}).`);
-  if (k && k.pay >= 0.3) c.push(k.carpan
-    ? `Firma değeri yıllık kira gelirinin <b>${nf(k.carpan, 1)} katı</b>, yani şirket ${nf(k.carpan, 1)} yıllık kirasına fiyatlanıyor${k.ekspertiz ? `; değerleme raporlarına göre portföy ${nf(k.ekspertiz, 1)} yıllık kira ediyor` : ''}.`
-    : 'Net nakit piyasa değerini aşıyor: <b>firma değeri sıfırın altında</b>.');
+  if (k && k.pay >= 0.3) {
+    const netC = kiraNetC(k), netE = kiraNetEksp(s, k);
+    c.push(netC
+      ? `Firma değeri yıllık net kira gelirinin (NOI) <b>${nf(netC, 1)} katı</b>, yani şirket ${nf(netC, 1)} yıllık net kirasına fiyatlanıyor${netE ? `; değerleme raporlarına göre portföy ${nf(netE, 1)} yıllık net kira ediyor` : ''}${k.carpan && Math.abs(netC - k.carpan) > 0.15 ? ` (brüt kira çarpanı ${nf(k.carpan, 1)} yıl)` : ''}.`
+      : 'Net nakit piyasa değerini aşıyor: <b>firma değeri sıfırın altında</b>.');
+  }
   if (s.satis && !(k && k.pay >= 0.3)) { const z = s.satis; c.push(`Firma değeri son 12 ayda teslim edilen satışın <b>${nf(z.c_h, 1)} katı</b>${z.c_b ? `, brüt kârın ${nf(z.c_b, 1)} katı` : z.ttm_b != null && z.ttm_b <= 0 ? '; son 12 ayda brüt zarar var' : z.marj != null ? `; brüt marj yalnız ${yz0(z.marj)}` : ''}${z.bekleyen ? `; bilançoda ${nf(z.bekleyen, 1)} yıllık teslim bekleyen satış var` : ''}.`); }
   c.push(s.b.nb < 0 ? `Net nakit <b>${tl(-s.b.nb)}</b> (piyasa değerinin %${nf(-s.b.nb / s.pd * 100)} kadarı).` : s.b.nb > 0 ? `Net borç <b>${tl(s.b.nb)}</b> (piyasa değerinin %${nf(s.b.nb / s.pd * 100)} kadarı).` : '');
   if (ch?.ttm != null) c.push(`Son 12 ay hasılat ${tl(ch.ttm)}${ch.ttmB != null ? `, bir önceki 12 aya göre reel <b>${yz(ch.ttmB)}</b>` : ''}${ch.yoy != null ? `; son çeyrek (${ch.sonAd}) yıllık ${yz(ch.yoy)}` : ''}.`);
@@ -1487,12 +1501,14 @@ function kiraBlok(s) {
   const k = s.kira; if (!k) return '';
   const zayif = k.pay < 0.3;
   if (zayif && s.satis) return '';
-  const netC = (k.fd > 0 && k.ltm_b > 0) ? (k.fd / k.ltm_b) : null;
+  const netC = kiraNetC(k), netE = kiraNetEksp(s, k);
   const gosterPay = k.dipnot_pay != null ? k.dipnot_pay : k.pay;
-  return `<div class="kira"><h3>Kaç yıllık kirasına fiyatlanıyor?</h3>
+  const brutFark = k.carpan && netC && Math.abs(netC - k.carpan) > 0.15;
+  const ekspFark = k.ekspertiz && netE && Math.abs(netE - k.ekspertiz) > 0.15;
+  return `<div class="kira"><h3>Kaç yıllık net kirasına (NOI) fiyatlanıyor?</h3>
     <div class="figs">
-      <div><div class="l">${jrg('FD / kira')}</div><div class="v">${k.carpan ? nf(k.carpan, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '≤ 0'}</div><div class="d">${netC ? `brüt kira · <b>net (NOI) ${nf(netC, 1)} yıl</b>` : 'firma değeri / son 12 ay kira geliri'}</div></div>
-      <div><div class="l">Ekspertiz kira çarpanı</div><div class="v">${k.ekspertiz ? nf(k.ekspertiz, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">${jrg('YAG')} değeri / yıllık brüt kira</div></div>
+      <div><div class="l">${jrg('FD / net kira')}</div><div class="v">${netC ? nf(netC, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '≤ 0'}</div><div class="d">${brutFark ? `NOI ${tl(k.ltm_b)} · brüt ${nf(k.carpan, 1)} yıl` : 'firma değeri / son 12 ay net kira (NOI)'}</div></div>
+      <div><div class="l">Ekspertiz net kira</div><div class="v">${netE ? nf(netE, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">${jrg('YAG')} değeri / yıllık net kira${ekspFark ? ` · brüt ${nf(k.ekspertiz, 1)} yıl` : ''}</div></div>
       <div><div class="l">Piyasa kira getirisi</div><div class="v">${k.getiri != null ? yz0(k.getiri, 1) : '–'}</div><div class="d">net kira (${k.ltm_b > 0 ? tl(k.ltm_b) : 'brüt kâr'}) / firma değeri</div></div>
       <div><div class="l">Ekspertiz getirisi</div><div class="v">${k.ekspertiz_getiri != null ? yz0(k.ekspertiz_getiri, 1) : '–'}</div><div class="d">net kira (brüt kâr) / ${jrg('YAG')} değeri</div></div>
     </div>
@@ -1525,17 +1541,20 @@ function satisTablo(el) {
 function kiraTablo(el) {
   if (!el) return;
   const L = D.sirketler.filter(s => s.kira && s.kira.pay >= 0.3);
-  const sira = s => s.kira.carpan == null ? -1 : s.kira.carpan;
+  const sira = s => { const c = kiraNetC(s.kira); return c == null ? -1 : c; };
   const G = [['Kira ağırlıklı (gelirin yarısından fazlası kira)', L.filter(s => s.kira.pay >= 0.5).sort((a, b) => sira(a) - sira(b))],
              ['Karma (gelirin %30–50\'si kira)', L.filter(s => s.kira.pay < 0.5).sort((a, b) => sira(a) - sira(b))]];
-  const ust = 40, x = v => Math.min(100, Math.max(0, v / ust * 100));
-  el.innerHTML = G.filter(g => g[1].length).map(([bas, A]) => `<h3 style="margin-top:18px">${bas}</h3><div class="scroll"><table class="kc"><thead><tr><th>Şirket</th><th>Model</th><th>Kira payı</th><th>Yıllık kira</th><th>FD</th><th style="min-width:140px;width:155px">Piyasa ▮ / eksp. │</th><th>FD / kira</th><th>Ekspertiz</th><th>Piyasa / eksp.</th><th>Net getiri</th></tr></thead><tbody>${A.map(s => { const k = s.kira;
-    const netC = (k.fd > 0 && k.ltm_b > 0) ? (k.fd / k.ltm_b) : null;
+  const ust = 50, x = v => Math.min(100, Math.max(0, v / ust * 100));
+  el.innerHTML = G.filter(g => g[1].length).map(([bas, A]) => `<h3 style="margin-top:18px">${bas}</h3><div class="scroll"><table class="kc"><thead><tr><th>Şirket</th><th>Model</th><th>Kira payı</th><th>Yıllık net kira</th><th>FD</th><th style="min-width:140px;width:155px">Piyasa ▮ / eksp. │</th><th>FD / net kira</th><th>Ekspertiz</th><th>Piyasa / eksp.</th><th>Net getiri</th></tr></thead><tbody>${A.map(s => { const k = s.kira;
+    const netC = kiraNetC(k), netE = kiraNetEksp(s, k);
     const payG = k.dipnot_pay != null ? k.dipnot_pay : k.pay;
-    const kisaNet = k.ltm_b > 0 ? tl(k.ltm_b).replace(/\s*TL$/i, '') : null;
-    return `<tr><td><a href="#s-${s.kod}"><b>${s.kod}</b></a>${yz10(s)}</td><td class="sm">${esc(MODEL_AD[modelOf(s)] || '')}</td><td>${yz0(payG)}${k.dipnot_pay != null ? '<div class="ksub" title="KAP 9A26 hasılat dipnotu saf kira payı">dipnot</div>' : ''}</td><td>${k.yaklasik ? '<span class="mut" title="yaklaşık">≈ </span>' : ''}${tl(k.ltm)}${k.isletme ? '<sup class="hs" title="Otel işletme cirosu, kira değil; brüt kâr getirisine bakın">i</sup>' : ''}${k.elle ? `<sup class="hs" title="${esc(k.elle.donem)} yıllık dipnottaki kira geliri, bugünkü TL">y</sup>` : ''}${kisaNet ? `<div class="ksub">net ${kisaNet}</div>` : ''}</td><td>${tl(k.fd)}</td>
-      <td><div class="kcb">${k.carpan ? `<span class="p" style="width:${x(k.carpan)}%"></span>` : '<span class="mut sm">FD ≤ 0</span>'}${k.ekspertiz ? `<span class="e" style="left:${x(k.ekspertiz)}%" title="Ekspertiz ${nf(k.ekspertiz, 1)} yıl"></span>` : ''}</div></td>
-      <td><b>${k.carpan ? nf(k.carpan, 1) : '≤ 0'}</b>${netC ? `<div class="ksub">net ${nf(netC, 1)}</div>` : ''}</td><td>${k.ekspertiz ? nf(k.ekspertiz, 1) : '–'}</td><td>${k.carpan && k.ekspertiz ? yz0(k.carpan / k.ekspertiz) : '–'}</td><td><b>${k.getiri != null ? yz0(k.getiri, 1) : '–'}</b></td></tr>`; }).join('')}</tbody></table></div>`).join('') + `<p class="sm mut">Ölçek 0–${ust} yıl; daha uzun çarpanlar kesildi. Bazı AVM şirketleri elektrik/su/ortak alan yansıtmalarını brüt kiraya dahil eder; birebir kıyas için alttaki soluk <b>net</b> satırı (Brüt Kâr / NOI) ve <b>FD / net kira</b> çarpanına bakın. <i>dipnot</i> etiketi KAP 9A26 hasılat dipnotundaki saf kira payını gösterir.</p>`;
+    const netGel = k.ltm_b > 0 ? k.ltm_b : k.ltm;
+    const kisaBrut = (k.ltm_b > 0 && k.ltm > k.ltm_b * 1.01) ? tl(k.ltm).replace(/\s*TL$/i, '') : null;
+    const brutCFark = k.carpan && netC && Math.abs(netC - k.carpan) > 0.15;
+    const brutEFark = k.ekspertiz && netE && Math.abs(netE - k.ekspertiz) > 0.15;
+    return `<tr><td><a href="#s-${s.kod}"><b>${s.kod}</b></a>${yz10(s)}</td><td class="sm">${esc(MODEL_AD[modelOf(s)] || '')}</td><td>${yz0(payG)}${k.dipnot_pay != null ? '<div class="ksub" title="KAP 9A26 hasılat dipnotu saf kira payı">dipnot</div>' : ''}</td><td>${k.yaklasik ? '<span class="mut" title="yaklaşık">≈ </span>' : ''}<b>${tl(netGel)}</b>${k.isletme ? '<sup class="hs" title="Otel işletme cirosu, kira değil; brüt kâr getirisine bakın">i</sup>' : ''}${k.elle ? `<sup class="hs" title="${esc(k.elle.donem)} yıllık dipnottaki kira geliri, bugünkü TL">y</sup>` : ''}${kisaBrut ? `<div class="ksub">brüt ${kisaBrut}</div>` : ''}</td><td>${tl(k.fd)}</td>
+      <td><div class="kcb">${netC ? `<span class="p" style="width:${x(netC)}%"></span>` : '<span class="mut sm">FD ≤ 0</span>'}${netE ? `<span class="e" style="left:${x(netE)}%" title="Ekspertiz net ${nf(netE, 1)} yıl"></span>` : ''}</div></td>
+      <td><b>${netC ? nf(netC, 1) : '≤ 0'}</b>${brutCFark ? `<div class="ksub">brüt ${nf(k.carpan, 1)}</div>` : ''}</td><td>${netE ? nf(netE, 1) : '–'}${brutEFark ? `<div class="ksub">brüt ${nf(k.ekspertiz, 1)}</div>` : ''}</td><td>${netC && netE ? yz0(netC / netE) : '–'}</td><td><b>${k.getiri != null ? yz0(k.getiri, 1) : '–'}</b></td></tr>`; }).join('')}</tbody></table></div>`).join('') + `<p class="sm mut">Ölçek 0–${ust} yıl; daha uzun çarpanlar kesildi. Tüm çarpanlarda ortak alan ve doğrudan işletme giderleri düşüldükten sonraki <b>Net Kira (Brüt Kâr / NOI)</b> esas alınır; alttaki soluk satır brüt tutar/çarpanı gösterir. <i>dipnot</i> etiketi KAP 9A26 hasılat dipnotundaki saf kira payını gösterir.</p>`;
 }
 const SAY = {};
 function sektorSeri() {
@@ -1698,7 +1717,7 @@ SAY.genel.sonra = () => {
     const kq = konutQ.length ? (() => { const sy = {}; for (const x of konutQ) sy[qSira(x.d)] = (sy[qSira(x.d)] || 0) + 1; const d = +Object.entries(sy).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0]; const L = konutQ.filter(x => qSira(x.d) === d); return { d: L[0]?.d, top: L.reduce((t, x) => t + x.v, 0), n: L.length, en: L.sort((a, b) => b.v - a.v).slice(0, 3) }; })() : null;
     const dip = H.filter(x => x.h.pctl != null && x.h.pctl <= 0.05);
     $('#ozet').innerHTML = `<p>Gayrimenkul hisselerinin toplam piyasa değeri bugün ${renkli(gunSek, 2)} değişti: <b>${yuk.length}</b> şirket yükseldi, <b>${dus.length}</b> şirket düştü. En çok yükselenler ${yuk.slice(0, 3).map(x => `${lk(x.s)} ${renkli(x.s.gunluk / 100)}`).join(', ') || '–'}; en çok düşenler ${dus.slice(0, 3).map(x => `${lk(x.s)} ${renkli(x.s.gunluk / 100)}`).join(', ') || '–'}.</p>
-      <p>Medyan PD/DD <b>${nf(med(H.map(x => x.h.pddd)), 2)}</b>; şirketlerin yarısı kendi ${GY} yıllık geçmişinin <b>%${nf(mdP * 100)}</b>${ekTR(mdP * 100, 'lik')} diliminin altında işlem görüyor${dip.length ? `, ${dip.length} şirket geçmişinin en ucuz %5'inde (${dip.slice(0, 5).map(x => lk(x.s)).join(', ')}${dip.length > 5 ? '…' : ''})` : ''}.${(() => { const K = H.filter(x => x.s.kira && x.s.kira.pay >= 0.5); if (K.length < 3) return ''; const c = med(K.map(x => x.s.kira.carpan || 0)), e = med(K.filter(x => x.s.kira.ekspertiz).map(x => x.s.kira.ekspertiz)); const uc = K.filter(x => x.s.kira.carpan > 0).sort((a, b) => a.s.kira.carpan - b.s.kira.carpan).slice(0, 3); return ` Kira ağırlıklı ${K.length} şirkette firma değeri medyanda <b>${nf(c, 1)} yıllık kiraya</b> eşit; değerleme raporlarına göre portföyler ${nf(e, 1)} yıllık kira ediyor. En düşük FD / kira: ${uc.map(x => lk(x.s) + ' ' + nf(x.s.kira.carpan, 1)).join(', ')} (<a href="#ekosistem">tablo</a>).`; })()}</p>
+      <p>Medyan PD/DD <b>${nf(med(H.map(x => x.h.pddd)), 2)}</b>; şirketlerin yarısı kendi ${GY} yıllık geçmişinin <b>%${nf(mdP * 100)}</b>${ekTR(mdP * 100, 'lik')} diliminin altında işlem görüyor${dip.length ? `, ${dip.length} şirket geçmişinin en ucuz %5'inde (${dip.slice(0, 5).map(x => lk(x.s)).join(', ')}${dip.length > 5 ? '…' : ''})` : ''}.${(() => { const K = H.filter(x => x.s.kira && x.s.kira.pay >= 0.5); if (K.length < 3) return ''; const c = med(K.map(x => kiraNetC(x.s.kira) || 0)), e = med(K.map(x => kiraNetEksp(x.s, x.s.kira)).filter(Boolean)); const uc = K.filter(x => kiraNetC(x.s.kira) > 0).sort((a, b) => kiraNetC(a.s.kira) - kiraNetC(b.s.kira)).slice(0, 3); return ` Kira ağırlıklı ${K.length} şirkette firma değeri medyanda <b>${nf(c, 1)} yıllık net kiraya (NOI)</b> eşit; değerleme raporlarına göre portföyler ${nf(e, 1)} yıllık net kira ediyor. En düşük FD / net kira: ${uc.map(x => lk(x.s) + ' ' + nf(kiraNetC(x.s.kira), 1)).join(', ')} (<a href="#ekosistem">tablo</a>).`; })()}</p>
       <p>${sonQ ? `${sonQ} döneminde açıklama yapan ${QQ.length} şirketten <b>${art.length}</b>${ekTR(art.length, 'i')} hasılatını geçen yılın aynı çeyreğine göre reel olarak artırdı (medyan ${renkli(med(QQ.map(x => x.c.yoy)), 0)}). ` : ''}Son 12 ay bazında medyan reel hasılat değişimi ${renkli(med(TT.map(x => x.c.ttmB)), 0)}.${kq ? ` Konut tarafında ${qAd(kq.d)}${ekTR(Number(String(qAd(kq.d)).slice(-2)), 'de')} satış adedi açıklayan ${kq.n} şirket toplam <b>${nf(kq.top)}</b> bağımsız bölüm sattı (devre mülk hariç; ${kq.en.map(x => `${lk(x.s)} ${nf(x.v)}`).join(', ')}).` : ''}</p>`;
     // uyarılar
     const U = [];
@@ -1709,8 +1728,8 @@ SAY.genel.sonra = () => {
     ekle('Son çeyrek hasılat sıçradı', H.filter(x => x.c && x.c.yoy != null && x.c.yoy > 0.6 && x.c.sonAd === sonQ).sort((a, b) => b.c.yoy - a.c.yoy), x => yz(x.c.yoy), 'var(--pos)');
     const ertA = H.map(x => { const E = (x.s.ceyrek || []).slice().sort((a, b) => qSira(a.d) - qSira(b.d)); const a = E[E.length - 1], b = E[E.length - 2]; return a && b && b.ertg > 0 && a.ertg > 1e5 ? { ...x, e: a.ertg / b.ertg - 1 } : null; }).filter(Boolean);
     ekle('Ertelenmiş gelir (satış avansı) arttı', ertA.filter(x => x.e > 0.2).sort((a, b) => b.e - a.e), x => yz(x.e), 'var(--aqua)');
-    ekle('FD / kira 4 yılın altında', H.filter(x => x.s.kira && x.s.kira.pay >= 0.5 && x.s.kira.carpan > 0 && x.s.kira.carpan < 4).sort((a, b) => a.s.kira.carpan - b.s.kira.carpan), x => nf(x.s.kira.carpan, 1) + ' yıl', 'var(--pos)');
-    ekle('Firma değeri sıfırın altında', H.filter(x => x.s.kira && x.s.kira.pay >= 0.3 && !x.s.kira.carpan), x => 'net nakit > PD', 'var(--pos)');
+    ekle('FD / net kira 6 yılın altında', H.filter(x => x.s.kira && x.s.kira.pay >= 0.5 && kiraNetC(x.s.kira) > 0 && kiraNetC(x.s.kira) < 6).sort((a, b) => kiraNetC(a.s.kira) - kiraNetC(b.s.kira)), x => nf(kiraNetC(x.s.kira), 1) + ' yıl', 'var(--pos)');
+    ekle('Firma değeri sıfırın altında', H.filter(x => x.s.kira && x.s.kira.pay >= 0.3 && !kiraNetC(x.s.kira)), x => 'net nakit > PD', 'var(--pos)');
     ekle('Net borç piyasa değerinden büyük', H.filter(x => x.s.b.nb > x.s.pd).sort((a, b) => b.s.b.nb / b.s.pd - a.s.b.nb / a.s.pd), x => nf(x.s.b.nb / x.s.pd, 1) + 'x', 'var(--org)');
     $('#uyari').innerHTML = U.join('') || '<p class="mut">Uyarı yok.</p>';
   }
@@ -1726,14 +1745,14 @@ SAY.genel.sonra = () => {
     dip: ['Geçmişinin dibinde', L => L.filter(x => x.h.pctl != null).sort((a, b) => a.h.pctl - b.h.pctl)],
     buy: ['En hızlı büyüyen (12 ay reel)', L => L.filter(x => x.c?.ttmB != null).sort((a, b) => b.c.ttmB - a.c.ttmB)],
     kuc: ['Küçülen (12 ay reel)', L => L.filter(x => x.c?.ttmB != null).sort((a, b) => a.c.ttmB - b.c.ttmB)],
-    kira: ['En düşük FD / kira', L => L.filter(x => x.s.kira && x.s.kira.pay >= 0.5).sort((a, b) => (a.s.kira.carpan ?? -1) - (b.s.kira.carpan ?? -1))],
+    kira: ['En düşük FD / net kira', L => L.filter(x => x.s.kira && x.s.kira.pay >= 0.5).sort((a, b) => (kiraNetC(a.s.kira) ?? -1) - (kiraNetC(b.s.kira) ?? -1))],
     buyuk: ['En büyükler', L => L.slice().sort((a, b) => b.s.pd - a.s.pd)],
     tumu: [`Tümü (${D.sirketler.length})`, L => L.slice().sort((a, b) => b.s.pd - a.s.pd)]
   };
   const hzCiz = () => {
     $('#hzsec').innerHTML = Object.entries(HZ).map(([k, [a]]) => `<button data-k="${k}" class="${S.hz === k ? 'on' : ''}">${a}</button>`).join('');
     const L = S.hz === 'tumu' ? HZ.tumu[1](H) : (HZ[S.hz] || HZ.yuk)[1](H).slice(0, 15);
-    $('#hztbl').innerHTML = `<table><thead><tr><th>Şirket</th><th>İş modeli</th><th>Fiyat</th><th>Bugün</th><th>PD</th><th>PD/DD</th><th>NAV isk.</th><th>Yüzdelik</th><th>FD / kira</th><th>Hasılat 12 ay reel</th><th style="width:100px">PD/DD 1 yıl</th></tr></thead><tbody>${L.map(x => `<tr><td>${lk(x.s)} <span class="mut sm">${esc(x.s.unvan)}</span></td><td class="sm"><i class="dot" style="background:${MODEL_RENK[modelOf(x.s)]}"></i>${esc(MODEL_AD[modelOf(x.s)])}</td><td>${fiyatNum(x.s.fiyat, 2)}</td><td>${renkli(x.s.gunluk / 100)}</td><td>${tl(x.s.pd)}</td><td>${nf(x.h.pddd, 2)}</td><td>${renkli(x.h.isk, 0)}</td><td>${x.h.pctl == null ? '–' : nf(x.h.pctl * 100)}</td><td>${x.s.kira && x.s.kira.pay >= 0.3 ? (x.s.kira.carpan ? nf(x.s.kira.carpan, 1) + ' yıl' : '≤ 0') : '<span class="mut">–</span>'}</td><td>${x.c?.ttmB == null ? '–' : renkli(x.c.ttmB, 0)}</td><td>${spark((D.gecmis.seri[x.s.kod] || []).slice(-26), 96, 22, 'var(--ink2)')}</td></tr>`).join('')}</tbody></table>`;
+    $('#hztbl').innerHTML = `<table><thead><tr><th>Şirket</th><th>İş modeli</th><th>Fiyat</th><th>Bugün</th><th>PD</th><th>PD/DD</th><th>NAV isk.</th><th>Yüzdelik</th><th>FD / net kira</th><th>Hasılat 12 ay reel</th><th style="width:100px">PD/DD 1 yıl</th></tr></thead><tbody>${L.map(x => { const nc = x.s.kira && x.s.kira.pay >= 0.3 ? kiraNetC(x.s.kira) : undefined; return `<tr><td>${lk(x.s)} <span class="mut sm">${esc(x.s.unvan)}</span></td><td class="sm"><i class="dot" style="background:${MODEL_RENK[modelOf(x.s)]}"></i>${esc(MODEL_AD[modelOf(x.s)])}</td><td>${fiyatNum(x.s.fiyat, 2)}</td><td>${renkli(x.s.gunluk / 100)}</td><td>${tl(x.s.pd)}</td><td>${nf(x.h.pddd, 2)}</td><td>${renkli(x.h.isk, 0)}</td><td>${x.h.pctl == null ? '–' : nf(x.h.pctl * 100)}</td><td>${nc !== undefined ? (nc ? nf(nc, 1) + ' yıl' : '≤ 0') : '<span class="mut">–</span>'}</td><td>${x.c?.ttmB == null ? '–' : renkli(x.c.ttmB, 0)}</td><td>${spark((D.gecmis.seri[x.s.kod] || []).slice(-26), 96, 22, 'var(--ink2)')}</td></tr>`; }).join('')}</tbody></table>`;
   };
   hzCiz();
   $('#hzsec').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.hz = b.dataset.k; kaydet(); hzCiz(); };
@@ -1768,9 +1787,9 @@ SAY.ekosistem = () => {
   const topHas = D.sirketler.reduce((t, s) => t + (EUR.has(s.kod) ? 0 : (cey(s, 'h')?.ttm || 0)), 0);
   const topErt = D.sirketler.reduce((t, s) => t + (s.b?.ert_gelir || 0), 0);
   const ertSay = D.sirketler.filter(s => (s.b?.ert_gelir || 0) > 0).length;
-  const kiraL = D.sirketler.filter(s => s.kira && s.kira.pay >= 0.5 && s.kira.carpan > 0);
-  const medKira = med(kiraL.map(s => s.kira.carpan));
-  const medEksp = med(kiraL.map(s => s.kira.ekspertiz));
+  const kiraL = D.sirketler.filter(s => s.kira && s.kira.pay >= 0.5 && kiraNetC(s.kira) > 0);
+  const medKira = med(kiraL.map(s => kiraNetC(s.kira)));
+  const medEksp = med(kiraL.map(s => kiraNetEksp(s, s.kira)));
   const akTab = S.ektab || 'modeller';
   const eGiz = id => (!S.ektum && akTab !== id) ? ' hidden' : '';
   const EK_TABS = [
@@ -1787,7 +1806,7 @@ SAY.ekosistem = () => {
     <div class="figs" style="margin:14px 0">
       <div><div class="l">Sektör Piyasa Değeri</div><div class="v big">${tl(topPD)}</div><div class="d">${D.sirketler.length} şirket toplamı</div></div>
       <div><div class="l">12A Sektör Hasılatı</div><div class="v">${tl(topHas)}</div><div class="d">TMS 29 güncel TL</div></div>
-      <div><div class="l">Kira Ağırlıklı Medyan ${jrg('FD / kira')}</div><div class="v">${medKira ? nf(medKira, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">ekspertiz medyanı ${medEksp ? nf(medEksp, 1) + ' yıl' : '–'}</div></div>
+      <div><div class="l">Kira Ağırlıklı Medyan ${jrg('FD / net kira')}</div><div class="v">${medKira ? nf(medKira, 1) + ' <span class="mut" style="font-size:.5em">yıl</span>' : '–'}</div><div class="d">ekspertiz net medyanı ${medEksp ? nf(medEksp, 1) + ' yıl' : '–'}</div></div>
       <div><div class="l">${jrg('TFRS 15')} Bekleyen Gelir</div><div class="v" style="color:var(--org)">${tl(topErt)}</div><div class="d">${ertSay} şirketin pasifinde teslim bekliyor</div></div>
     </div>
     <div class="eko-qgrid">
@@ -1818,8 +1837,8 @@ SAY.ekosistem = () => {
 
   <div class="eko-pane" data-epane="kira"${eGiz('kira')}>
     <section class="band" id="kiraCarpan"><div class="in">
-      <div class="bas"><h2>Kaç yıllık kirasına fiyatlanıyor?</h2><a class="mini" href="#kesif/hesap" style="text-decoration:none">⚖ Kira vs Mevduat Hesapla →</a></div>
-      <p class="lead">Firma değeri (piyasa değeri + net borç + azınlık payları) / son 12 ay kira geliri. Mavi çubuk piyasanın ödediği yıl; dikey çizgi değerleme raporlarının ima ettiği yıl (YAG / kira). Çubuk çizginin ne kadar solundaysa piyasa ekspertize o kadar az ödüyor.</p>
+      <div class="bas"><h2>Kaç yıllık net kirasına (NOI) fiyatlanıyor?</h2><a class="mini" href="#kesif/hesap" style="text-decoration:none">⚖ Kira vs Mevduat Hesapla →</a></div>
+      <p class="lead">Firma değeri (piyasa değeri + net borç + azınlık payları) / son 12 ay net kira geliri (brüt kâr / NOI). Mavi çubuk piyasanın ödediği yıl; dikey çizgi değerleme raporlarının ima ettiği yıl (YAG / net kira). Çubuk çizginin ne kadar solundaysa piyasa ekspertize o kadar az ödüyor.</p>
       <div id="kcTbl"></div>
       <details class="yontem"><summary>Nasıl hesaplandı</summary><p class="sm">Firma değeri = piyasa değeri + net borç (finansal borç − nakit − finansal yatırımlar − teyitli uzun vadeli nakit benzerleri, ör. TRGYO Eurobond) + azınlık payları. Kira geliri: bölüm raporlamasındaki kiralama satırlarının son 12 ayı, bugünkü TL'yle: AVM, ofis, lojistik, ticari ve "kira" satırları, AVM'lerde ortak alan / masraf katılım / otopark gelirleri dahil; konut ve bina satışı, enerji ve otel işletme geliri hariç (otel şirketlerinde otel geliri dahil). Kira getirisi = kira bölümlerinin son 12 ay brüt kârı / firma değeri. MRGYO tutarları nominal TL (fonksiyonel para birimi avro, enflasyon düzeltmesi yok).</p></details>
     </div></section>
@@ -1968,7 +1987,7 @@ SAY.karsilastirma = () => `
       <label>İş modeli <select id="tfm"><option value="">Hepsi</option>${[...new Set(D.sirketler.map(modelOf))].sort((a, b) => String(MODEL_AD[a]).localeCompare(String(MODEL_AD[b]), 'tr')).map(m => `<option value="${m}" ${S.tfl.m === m ? 'selected' : ''}>${esc(MODEL_AD[m] || m)}</option>`).join('')}</select></label>
       <label>Şehir <select id="tfsh"><option value="">Tüm şehirler</option>${(() => { const sc = {}; for (const x of D.sirketler) for (const c of (x.sehir?.top || [])) { const k = c.il.startsWith('Yurtdışı') ? 'Yurtdışı' : c.il; if (c.pay >= 0.05 || c.n >= 1) sc[k] = (sc[k] || 0) + 1; } return Object.entries(sc).sort((a, b) => b[1] - a[1]).slice(0, 18).map(([il, cnt]) => `<option value="${esc(il)}" ${S.tfl.sh === il ? 'selected' : ''}>${esc(il)} (${cnt})</option>`).join(''); })()}</select></label>
       <label>NAV isk. ≤ <input id="tfi" type="number" step="5" placeholder="%" value="${S.tfl.isk ?? ''}" style="width:64px"> %</label>
-      <label>FD / kira ≤ <input id="tfk" type="number" step="1" placeholder="yıl" value="${S.tfl.kc ?? ''}" style="width:56px"> yıl</label>
+      <label>FD / net kira ≤ <input id="tfk" type="number" step="1" placeholder="yıl" value="${S.tfl.kc ?? ''}" style="width:56px"> yıl</label>
       <label><input type="checkbox" id="tfn" ${S.tfl.nn ? 'checked' : ''}> Net nakit</label>
       <label><input type="checkbox" id="tfb" ${S.tfl.rb ? 'checked' : ''}> Reel büyüyen</label>
       <label><input type="checkbox" id="tfd" ${S.tfl.dr ? 'checked' : ''}> Derin incelenen</label>
@@ -1996,9 +2015,9 @@ SAY.karsilastirma.sonra = () => {
     if (f.st === 'dusuk_borc_avm' && !(['avm', 'ofis'].includes(m) && (s.b.nb / s.pd) < 0.5)) return false;
     if (f.g === 'gyo' && !s.gyo) return false; if (f.g === 'disi' && s.gyo) return false; if (f.m && m !== f.m) return false;
     if (f.sh) { const L = s.sehir?.top || []; if (f.sh === 'Yurtdışı' ? !L.some(c => c.il.startsWith('Yurtdışı')) : !L.some(c => c.il === f.sh)) return false; }
-    if (f.isk !== '' && f.isk != null && !(h.isk != null && h.isk * 100 <= +f.isk)) return false; if (f.kc !== '' && f.kc != null && !(s.kira && s.kira.pay >= 0.3 && (s.kira.carpan ?? 0) <= +f.kc)) return false;
+    if (f.isk !== '' && f.isk != null && !(h.isk != null && h.isk * 100 <= +f.isk)) return false; if (f.kc !== '' && f.kc != null && !(s.kira && s.kira.pay >= 0.3 && (kiraNetC(s.kira) ?? 0) <= +f.kc)) return false;
     if (f.nn && !(s.b.nb < 0)) return false; if (f.rb && !((EUR.has(s.kod) ? null : cey(s, 'h')?.ttmB) > 0)) return false; if (f.dr && !s.derin) return false; return true; }; };
-  const kol = [['kod', 'Şirket'], ['fiyat', 'Fiyat'], ['gunluk', 'Gün'], ['pd', 'PD'], ['pddd', 'PD/DD'], ['isk', 'NAV isk.'], ['pctl', 'Yüzdelik'], ['model', 'İş modeli'], ['sehir', 'Ana şehir'], ['yagO', 'YAG/varlık'], ['nb', 'Net borç/PD'], ['kc', 'FD / kira (yıl)'], ['sc', 'FD / hasılat (yıl)'], ['tv', 'Temettü verimi 12 ay'], ['hb', 'Hasılat 12 ay reel'], ['bb', 'Brüt kâr 12 ay reel'], ['net', 'Net kâr (dönem)'], ['donem', 'Dönem'], ['dog', 'İki kaynak']];
+  const kol = [['kod', 'Şirket'], ['fiyat', 'Fiyat'], ['gunluk', 'Gün'], ['pd', 'PD'], ['pddd', 'PD/DD'], ['isk', 'NAV isk.'], ['pctl', 'Yüzdelik'], ['model', 'İş modeli'], ['sehir', 'Ana şehir'], ['yagO', 'YAG/varlık'], ['nb', 'Net borç/PD'], ['kc', 'FD / net kira (yıl)'], ['sc', 'FD / hasılat (yıl)'], ['tv', 'Temettü verimi 12 ay'], ['hb', 'Hasılat 12 ay reel'], ['bb', 'Brüt kâr 12 ay reel'], ['net', 'Net kâr (dönem)'], ['donem', 'Dönem'], ['dog', 'İki kaynak']];
   let mxR = [];
   const mxCiz = () => { const el = $('#c-matris'); if (!el) return; const x = S.mx || 'isk', y = S.my || 'hb', mx = MET[x], my = MET[y];
     const ms = [...new Set(mxR.filter(r => r[x] != null && r[y] != null).map(r => modelOf(r.s)))].sort((a, b) => String(MODEL_AD[a]).localeCompare(String(MODEL_AD[b]), 'tr'));
@@ -2014,7 +2033,7 @@ SAY.karsilastirma.sonra = () => {
       <td class="kxc"><input type="checkbox" data-kx="${r.kod}" ${(S.kx || []).includes(r.kod) ? 'checked' : ''} aria-label="${r.kod} karşılaştır"></td><td>${r.s.link?.kapak?.src ? `<img class="tthumb" src="${esc(r.s.link.kapak.src)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<a href="#s-${r.kod}">${r.kod}</a>${yz10(r.s)} <span class="mut sm">${esc(r.s.unvan)}</span></td><td>${fiyatNum(r.fiyat, 2)}</td><td class="${r.gunluk < 0 ? 'neg' : 'pos'}">${yz(r.gunluk / 100, 1)}</td>
       <td>${tl(r.pd)}</td><td>${nf(r.pddd, 2)}</td><td class="${r.isk < 0 ? 'neg' : 'pos'}">${yz(r.isk)}</td><td>${r.pctl == null ? '–' : nf(r.pctl * 100)}</td>
       <td class="sm">${esc(r.model)}</td><td class="sm" title="${esc(r.sehirTam || '')}">${esc(r.sehir || '–')}</td><td>${yz0(r.yagO)}</td><td>${nf(r.nb, 2)}</td><td>${r.kc == null ? '<span class="mut">–</span>' : r.kc <= 0 ? '≤ 0' : nf(r.kc, 1)}</td><td>${r.sc == null ? '<span class="mut">–</span>' : nf(r.sc, 1)}</td><td>${r.tv ? yz0(r.tv, 1) : '<span class="mut">–</span>'}</td><td class="${r.hb < 0 ? 'neg' : 'pos'}">${r.hb == null ? '–' : yz(r.hb)}</td><td class="${r.bb < 0 ? 'neg' : 'pos'}">${r.bb == null ? '–' : yz(r.bb)}</td><td class="${r.net < 0 ? 'neg' : ''}">${tl(r.net)}</td><td>${esc(r.donem)}</td><td class="ok">${r.dog ? '✓' : '!'}</td></tr>`).join('')}</tbody>`;
-    D._rows = R.map(r => ({ 'Şirket': r.kod + ' ' + r.s.unvan, 'Fiyat': nf(r.fiyat, 2), 'PD': tl(r.pd), 'PD/DD': nf(r.pddd, 2), 'NAV iskontosu': yz(r.isk), 'Yüzdelik': r.pctl == null ? '' : nf(r.pctl * 100), 'İş modeli': r.model, 'Ana şehir': r.sehirTam || '', 'YAG/varlık': yz0(r.yagO), 'Net borç/PD': nf(r.nb, 2), 'FD / kira (yıl)': r.kc == null ? '' : nf(r.kc, 1), 'FD / hasılat (yıl)': r.sc == null ? '' : nf(r.sc, 1), 'Temettü verimi 12 ay': r.tv ? yz0(r.tv, 1) : '', 'Hasılat 12 ay reel': r.hb == null ? '' : yz(r.hb), 'Brüt kâr 12 ay reel': r.bb == null ? '' : yz(r.bb), 'Net kâr': tl(r.net), 'Dönem': r.donem }));
+    D._rows = R.map(r => ({ 'Şirket': r.kod + ' ' + r.s.unvan, 'Fiyat': nf(r.fiyat, 2), 'PD': tl(r.pd), 'PD/DD': nf(r.pddd, 2), 'NAV iskontosu': yz(r.isk), 'Yüzdelik': r.pctl == null ? '' : nf(r.pctl * 100), 'İş modeli': r.model, 'Ana şehir': r.sehirTam || '', 'YAG/varlık': yz0(r.yagO), 'Net borç/PD': nf(r.nb, 2), 'FD / net kira (yıl)': r.kc == null ? '' : nf(r.kc, 1), 'FD / hasılat (yıl)': r.sc == null ? '' : nf(r.sc, 1), 'Temettü verimi 12 ay': r.tv ? yz0(r.tv, 1) : '', 'Hasılat 12 ay reel': r.hb == null ? '' : yz(r.hb), 'Brüt kâr 12 ay reel': r.bb == null ? '' : yz(r.bb), 'Net kâr': tl(r.net), 'Dönem': r.donem }));
   };
   ciz();
   kxSonra = mxCiz; kxBar();
@@ -2044,7 +2063,7 @@ function satir(s) {
   const kiraVar = !!(s.kira && s.kira.pay >= 0.3);
   return { s, h, kod: s.kod, fiyat: s.fiyat, gunluk: s.gunluk, pd: s.pd, pddd: h.pddd, isk: h.isk, pctl: h.pctl,
     yagO: s.b.varlik ? s.b.yag / s.b.varlik : null, stokO: s.b.varlik ? s.b.stok / s.b.varlik : null, nb: s.b.nb / s.pd,
-    kc: kiraVar ? (s.kira.carpan ?? 0) : null, sc: s.satis && !kiraVar ? s.satis.c_h : null, scb: s.satis && !kiraVar ? s.satis.c_b ?? null : null,
+    kc: kiraVar ? (kiraNetC(s.kira) ?? 0) : null, sc: s.satis && !kiraVar ? s.satis.c_h : null, scb: s.satis && !kiraVar ? s.satis.c_b ?? null : null,
     model: MODEL_AD[modelOf(s)] || s.ozel?.model || '',
     sehir: (() => { const c = s.sehir?.top?.[0]; return c ? `${c.il.replace('Yurtdışı (', '').replace(')', '')} %${Math.round(c.pay * 100)}` : ''; })(),
     sehirTam: (s.sehir?.top || []).filter(c => c.pay >= 0.03).slice(0, 3).map(c => `${c.il} %${Math.round(c.pay * 100)}`).join(' · '),
@@ -2058,7 +2077,7 @@ const MET = {
   isk: { ad: 'NAV iskontosu', f: v => yz(v), iyi: -1, bol: 'med', iyiAd: "NAV'a göre ucuz" },
   pddd: { ad: 'PD/DD', f: v => nf(v, 2), iyi: -1, bol: 'med', iyiAd: 'PD/DD düşük' },
   pctl: { ad: 'PD/DD yüzdeliği (kendi geçmişi, 0 = en ucuz)', f: v => nf(v * 100), iyi: -1, bol: 0.5, iyiAd: 'geçmişine göre ucuz' },
-  kc: { ad: 'FD / kira (yıl)', f: v => v <= 0 ? '≤ 0' : nf(v, 1), iyi: -1, bol: 'med', iyiAd: 'kira çarpanı düşük' },
+  kc: { ad: 'FD / net kira (yıl)', f: v => v <= 0 ? '≤ 0' : nf(v, 1), iyi: -1, bol: 'med', iyiAd: 'net kira çarpanı düşük' },
   sc: { ad: 'FD / hasılat (yıl)', f: v => nf(v, 1), iyi: -1, bol: 'med', iyiAd: 'hasılat çarpanı düşük' },
   scb: { ad: 'FD / brüt kâr (yıl)', f: v => nf(v, 1), iyi: -1, bol: 'med', iyiAd: 'brüt kâr çarpanı düşük' },
   hb: { ad: 'Hasılat 12 ay reel değişim', f: v => yz(v), iyi: 1, bol: 0, iyiAd: 'hasılat reel büyüyor' },
@@ -2186,7 +2205,7 @@ SAY.kiyas = () => {
       <div class="kxbuy ${r.isk < 0 ? 'neg' : 'pos'}">${yz(r.isk)}</div><div class="mut sm">NAV iskontosu · ${esc(SEN[S.sen])}</div>
       <div class="sm" style="margin-top:8px">${fiyatStr(r.fiyat)} <span class="${r.gunluk < 0 ? 'neg' : 'pos'}">${yz(r.gunluk / 100, 1)}</span> · PD ${tl(r.pd)}</div></div>`).join('');
   const en = (k, a) => { const V = R.filter(r => r[k] != null && isFinite(r[k])); if (V.length < 2) return ''; const b = V.reduce((x, y) => (MET[k].iyi < 0 ? y[k] < x[k] : y[k] > x[k]) ? y : x); return `<li>${a}: <span class="kxnok" style="background:${kxRenk(b.kod)}"></span><b>${b.kod}</b> <span class="mut">(${MET[k].f(b[k])})</span></li>`; };
-  const one = [en('isk', "NAV'a göre en ucuz"), en('pctl', 'Kendi geçmişine göre en ucuz'), en('kc', 'En düşük FD / kira'), en('sc', 'En düşük FD / hasılat'), en('hb', 'Hasılatı reel en hızlı büyüyen'), en('nb', 'Net borcu PD\'ye göre en düşük')].filter(Boolean).join('');
+  const one = [en('isk', "NAV'a göre en ucuz"), en('pctl', 'Kendi geçmişine göre en ucuz'), en('kc', 'En düşük FD / net kira'), en('sc', 'En düşük FD / hasılat'), en('hb', 'Hasılatı reel en hızlı büyüyen'), en('nb', 'Net borcu PD\'ye göre en düşük')].filter(Boolean).join('');
   const hucre = (k, r, mx, best) => { const v = r[k]; if (v == null || !isFinite(v)) return '<td><span class="mut">–</span></td>'; const w = mx > 0 ? Math.abs(v) / mx * 100 : 0;
     return `<td class="${best ? 'best' : ''}"><div class="kxv"><span class="${(k === 'hb' || k === 'bb' || k === 'isk' || k === 'net' || k === 'd1y' || k === 'dd') && v < 0 ? 'neg' : ''}">${MET[k].f(v)}${best ? ' <span class="ok" title="Bu ölçüde en iyi">✓</span>' : ''}</span><i style="width:${w.toFixed(1)}%;background:${kxRenk(r.kod)}"></i></div></td>`; };
   const tablo = KX_GRUP.map(([ga, ks]) => { const sat = ks.filter(k => R.some(r => r[k] != null && isFinite(r[k]))).map(k => { const V = R.map(r => r[k]).filter(v => v != null && isFinite(v)); const mx = Math.max(...V.map(Math.abs));
@@ -2205,7 +2224,7 @@ SAY.kiyas = () => {
   </div></section>
   <section class="band alt"><div class="in">
     <h2>Ölçü ölçü</h2>
-    <p class="lead">Çubuk, satırdaki en büyük mutlak değere göre ölçeklenir; ✓ o ölçüde en iyi değeri gösterir (yönsüz ölçülerde işaret yok). FD / kira yalnız kira payı %30'u geçen şirketlerde, FD / hasılat ve FD / brüt kâr satış ağırlıklı şirketlerde hesaplanıyor.</p>
+    <p class="lead">Çubuk, satırdaki en büyük mutlak değere göre ölçeklenir; ✓ o ölçüde en iyi değeri gösterir (yönsüz ölçülerde işaret yok). FD / net kira (NOI) yalnız kira payı %30'u geçen şirketlerde, FD / hasılat ve FD / brüt kâr satış ağırlıklı şirketlerde hesaplanıyor.</p>
     <div class="scroll"><table class="kxt"><thead><tr><th></th>${R.map(r => `<th><span class="kxnok" style="background:${kxRenk(r.kod)}"></span><a href="#s-${r.kod}">${r.kod}</a></th>`).join('')}</tr></thead><tbody>${tablo}</tbody></table></div>
   </div></section>
   <section class="band"><div class="in">
@@ -3566,7 +3585,7 @@ function sirket(kod) {
     <div class="figs">
       <div><div class="l">${jrg('NAV')} iskontosu</div><div class="v" style="color:${h.isk < 0 ? 'var(--red)' : 'var(--pos)'}">${yz(h.isk)}${yz10(s)}</div><div class="d">${!s.gyo && (S.sen === 'gyo' || S.sen === 'ihtiyat') ? 'GYO değil · %' + nf(h.r) + ' KV' : esc(SEN[S.sen])}</div></div>
       <div><div class="l">${jrg('PD/DD')}</div><div class="v">${nf(h.pddd, 2)}</div><div class="d">${GY} yıl: ${nf(h.hmin, 2)}–${nf(h.hmax, 2)}</div></div>
-      ${s.kira && s.kira.pay >= 0.3 ? `<div><div class="l">${jrg('FD / kira')}</div><div class="v">${s.kira.carpan ? nf(s.kira.carpan, 1) + '<span class="mut" style="font-size:.5em"> yıl</span>' : '≤ 0'}</div><div class="d">ekspertiz ${s.kira.ekspertiz ? nf(s.kira.ekspertiz, 1) + ' yıl' : '–'}</div></div>` : s.satis ? `<div><div class="l">${jrg('FD / hasılat')}</div><div class="v">${s.satis.c_h ? nf(s.satis.c_h, 1) + '<span class="mut" style="font-size:.5em"> yıl</span>' : '≤ 0'}</div><div class="d">FD / brüt kâr ${s.satis.c_b ? nf(s.satis.c_b, 1) + ' yıl' : s.satis.ttm_b != null && s.satis.ttm_b <= 0 ? 'brüt zarar' : 'brüt marj ' + yz0(s.satis.marj)}</div></div>` : `<div><div class="l">${jrg('NAV')} / pay</div><div class="v">${fiyatNum(h.navPay, 2)}</div><div class="d">${S.birim === 'USD' ? 'USD' : 'TL'}</div></div>`}
+      ${s.kira && s.kira.pay >= 0.3 ? (() => { const nc = kiraNetC(s.kira), ne = kiraNetEksp(s, s.kira); const bf = s.kira.carpan && nc && Math.abs(nc - s.kira.carpan) > 0.15; return `<div><div class="l">${jrg('FD / net kira')}</div><div class="v">${nc ? nf(nc, 1) + '<span class="mut" style="font-size:.5em"> yıl</span>' : '≤ 0'}</div><div class="d">ekspertiz ${ne ? nf(ne, 1) + ' yıl' : '–'}${bf ? ` · brüt ${nf(s.kira.carpan, 1)} yıl` : ''}</div></div>`; })() : s.satis ? `<div><div class="l">${jrg('FD / hasılat')}</div><div class="v">${s.satis.c_h ? nf(s.satis.c_h, 1) + '<span class="mut" style="font-size:.5em"> yıl</span>' : '≤ 0'}</div><div class="d">FD / brüt kâr ${s.satis.c_b ? nf(s.satis.c_b, 1) + ' yıl' : s.satis.ttm_b != null && s.satis.ttm_b <= 0 ? 'brüt zarar' : 'brüt marj ' + yz0(s.satis.marj)}</div></div>` : `<div><div class="l">${jrg('NAV')} / pay</div><div class="v">${fiyatNum(h.navPay, 2)}</div><div class="d">${S.birim === 'USD' ? 'USD' : 'TL'}</div></div>`}
       <div><div class="l">${s.b.nb < 0 ? 'Net nakit' : 'Net borç'}</div><div class="v">${tl(Math.abs(s.b.nb)).replace(/ (mlr|mr|mn) (TL|\$)/, '<span class="mut" style="font-size:.5em"> $1 $2</span>')}</div><div class="d">piyasa değerinin %${nf(nbOran)}${ekTR(nbOran, 'i')}</div></div>
       <div><div class="l">Piyasa değeri</div><div class="v">${tl(s.pd).replace(/ (mlr|mr|mn) (TL|\$)/, '<span class="mut" style="font-size:.5em"> $1 $2</span>')}</div><div class="d">fiili dolaşım %${nf(s.fdo, 1)}</div></div>
       <div><div class="l">${jrg('Yüzdelik')}</div><div class="v">${h.pctl == null ? '–' : nf(h.pctl * 100)}</div><div class="d">kendi geçmişinde (0 = en ucuz)</div></div>
@@ -3598,7 +3617,7 @@ function sirket(kod) {
     <section class="band" id="k-nav"><div class="in">
       <h2 style="margin-bottom:4px">Değerleme: NAV, ${s.satis && !(s.kira && s.kira.pay >= 0.3) ? 'satış' : 'kira'} çarpanı ve bilanço</h2>
       ${kiraBlok(s)}${satisBlok(s)}
-      ${s.kira && s.kira.pay >= 0.3 && s.kira.carpan > 0 ? '<div id="kiraMev"></div>' : ''}
+      ${s.kira && s.kira.pay >= 0.3 && kiraNetC(s.kira) > 0 ? '<div id="kiraMev"></div>' : ''}
       <div class="grid2 pkeep" style="margin-top:22px">
         <div><h3>NAV köprüsü</h3>
           <p class="mut sm">Ertelenmiş vergi bilançoda %${nf(h.r)} ile ölçülmüş (${esc(s.ev.not)}).${!s.gyo ? ' GYO olmadığı için GYO vergi senaryoları bu şirkette oranı değiştirmez.' : ''} Senaryo:</p>
@@ -3663,7 +3682,7 @@ function modelKpi(s, P, pj) {
     const m2Top = L.reduce((a, v) => a + (v.m2 || 0), 0);
     const dolL = L.filter(v => v.dol != null && (v.deger || v.m2 || 1) > 0);
     const wDol = dolL.length ? dolL.reduce((a, v) => a + v.dol * (v.deger || v.m2 || 1), 0) / dolL.reduce((a, v) => a + (v.deger || v.m2 || 1), 0) : null;
-    const kiraTop = L.reduce((a, v) => a + (v.kira || v.ltm || 0), 0) || (s.kira?.kira || 0);
+    const kiraTop = L.reduce((a, v) => a + (v.kira || v.ltm || 0), 0) || (s.kira?.ltm_b || s.kira?.ltm || 0);
     const degTop = L.reduce((a, v) => a + (v.deger || 0), 0) || s.b.yag;
     if (m2Top > 0) out.push({ l: m === 'lojistik' ? 'Toplam depo alanı' : 'Toplam kiralanabilir alan', v: nf(m2Top) + ' m²', d: `${L.filter(v => v.m2 > 0).length} varlıkta açık` });
     if (wDol != null) out.push({ l: 'Ağırlıklı doluluk', v: '%' + nf(wDol, 1), d: `${dolL.length} varlık değeriyle ağırlıklı` });
@@ -3746,9 +3765,9 @@ function grafikleriYenile(kok = document) {
 function sirketSonra(kod) {
   const s = byKod[kod]; if (!s) return;
   neOlur(s); vitrinSonra(s);
-  if ($('#kiraMev') && s.kira && s.kira.carpan > 0) {
-    const h0 = hesap(s);
-    kiraMevduatWidget($('#kiraMev'), { kod: s.kod, unvan: s.unvan, carpan: s.kira.carpan, getiri: s.kira.getiri || (1 / s.kira.carpan), isk: h0.isk || 0 });
+  if ($('#kiraMev') && s.kira && kiraNetC(s.kira) > 0) {
+    const h0 = hesap(s), nc = kiraNetC(s.kira);
+    kiraMevduatWidget($('#kiraMev'), { kod: s.kod, unvan: s.unvan, carpan: nc, getiri: s.kira.getiri || (1 / nc), isk: h0.isk || 0 });
   }
   const ss = sektorSeri();
   cizgi($('#c-sirket'), { x: D.gecmis.tarih, seri: [{ ad: 'Sektör medyanı', v: ss.md, renk: 'var(--dusk)', w: 1.6 }, { ad: s.kod, v: D.gecmis.seri[s.kod] || [], renk: 'var(--acc)', w: 2.6 }], ref: 1, refAd: 'Defter değeri (1,00)', yumusak: true, alan: true, sonEtiket: true, h: 290 });
@@ -3919,7 +3938,7 @@ function kiraMevduatWidget(el, init = {}) {
   };
   const para = v => S.birim === 'USD' ? '$' + nf(v / fxUsd(), 0) : nf(v, 0) + ' TL';
   el.innerHTML = `<div class="kcalc">
-    <div class="bas"><h3>⚖ Kira Getirisi vs Alternatif Getiri (Mevduat / Reel Faiz)</h3>${init.kod ? `<span class="tag">${esc(init.kod)} · FD/kira ${nf(st.carpan, 1)} yıl</span>` : ''}</div>
+    <div class="bas"><h3>⚖ Kira Getirisi vs Alternatif Getiri (Mevduat / Reel Faiz)</h3>${init.kod ? `<span class="tag">${esc(init.kod)} · FD / net kira ${nf(st.carpan, 1)} yıl</span>` : ''}</div>
     <p class="sm mut" style="margin:2px 0 8px">İskontolu bir kira GYO'su kaç yılda kendini amorti eder? 5 yıllık bileşik reel kira + kısmi NAV iskonto kapanmasını, net reel mevduat/tahvil getirisiyle kıyaslayın. Yatırım tavsiyesi değildir.</p>
     <div class="kcalc-grid">
       <label class="kcalc-sl"><div class="top"><span>Yıllık reel kira artışı</span><b id="kc-ka">+%2</b></div><input type="range" id="kcKa" min="-5" max="10" step="0.5" value="2"></label>
@@ -4122,16 +4141,16 @@ SAY.kesif.sonra = () => {
       if (ka) ka.oninput = e => { S.kKonQ = e.target.value; ciz(); const n = $('#kKonAra'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } };
       body.querySelectorAll('[data-kp]').forEach(tr => { tr.onclick = () => { const r = filt[+tr.dataset.kp]; if (r) projeModalAc(r.s, r.p); }; });
     } else {
-      const kiralik = D.sirketler.filter(s => s.kira && s.kira.pay >= 0.3 && s.kira.carpan > 0).sort((a, b) => a.kira.carpan - b.kira.carpan);
+      const kiralik = D.sirketler.filter(s => s.kira && s.kira.pay >= 0.3 && kiraNetC(s.kira) > 0).sort((a, b) => kiraNetC(a.kira) - kiraNetC(b.kira));
       const secK = S.kHesKod && kiralik.some(x => x.kod === S.kHesKod) ? S.kHesKod : (kiralik[0]?.kod || '');
       const s = byKod[secK];
       body.innerHTML = `<div class="tfil" style="margin:0 0 12px">
-        <label><b>Kira GYO seç:</b> <select id="kHesSel">${kiralik.map(x => `<option value="${x.kod}" ${x.kod === secK ? 'selected' : ''}>${x.kod} — ${esc(x.unvan)} (FD/kira ${nf(x.kira.carpan, 1)} yıl · isk. ${yz(hesap(x).isk)})</option>`).join('')}</select></label>
+        <label><b>Kira GYO seç:</b> <select id="kHesSel">${kiralik.map(x => `<option value="${x.kod}" ${x.kod === secK ? 'selected' : ''}>${x.kod} — ${esc(x.unvan)} (FD/net kira ${nf(kiraNetC(x.kira), 1)} yıl · isk. ${yz(hesap(x).isk)})</option>`).join('')}</select></label>
         ${s ? `<a class="mini" href="#s-${s.kod}" style="text-decoration:none">${s.kod} şirket sayfası →</a>` : ''}
       </div><div id="kHesBox"></div>`;
       if (s) {
-        const h0 = hesap(s);
-        kiraMevduatWidget($('#kHesBox'), { kod: s.kod, unvan: s.unvan, carpan: s.kira.carpan, getiri: s.kira.getiri || (1 / s.kira.carpan), isk: h0.isk || 0 });
+        const h0 = hesap(s), nc = kiraNetC(s.kira);
+        kiraMevduatWidget($('#kHesBox'), { kod: s.kod, unvan: s.unvan, carpan: nc, getiri: s.kira.getiri || (1 / nc), isk: h0.isk || 0 });
       }
       if ($('#kHesSel')) $('#kHesSel').onchange = e => { S.kHesKod = e.target.value; ciz(); };
     }
