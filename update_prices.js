@@ -198,6 +198,21 @@ async function main() {
   const tradeDates = Object.values(results).map(r => r.tradeIso).filter(Boolean).sort();
   const latestTradeIso = tradeDates[tradeDates.length - 1] || now.iso;
 
+  // Gecikmeli GitHub Actions 'schedule' çalışması koruması:
+  // Eğer 18:15 tetiklemesi bugünün BIST kapanış fiyatlarını zaten yazdıysa ve hisse fiyatlarında
+  // değişiklik yoksa, gece yarısı gecikmeli çalışan schedule commit'i zaman damgasını ezmesin.
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && D.son_islem_tarihi === latestTradeIso) {
+    const degisen = D.sirketler.filter(s => {
+      const q = results[s.kod];
+      return q && Math.abs((s.fiyat || 0) - q.fiyat) > 1e-4;
+    }).length;
+    if (degisen === 0) {
+      console.log(`[GYO Masası] ${latestTradeIso} BIST kapanış fiyatları zaten güncel (0 fiyat değişimi); gecikmeli schedule yazımı atlandı.`);
+      process.exit(0);
+    }
+  }
+  D.son_islem_tarihi = latestTradeIso;
+
   // Decide whether to update last gecmis point or append a new bi-weekly point
   let appendGecmis = false;
   if (D.gecmis && Array.isArray(D.gecmis.tarih) && D.gecmis.tarih.length >= 2) {
